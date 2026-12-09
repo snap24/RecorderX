@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="app_name">RecorderX</string>
     <string name="start_recording">START RECORDING</string>
     <string name="stop_recording">STOP RECORDING</string>
@@ -39,12 +39,13 @@
     </string-array>
     
     <string-array name="bitrate_options">
-        <item>2M</item>
         <item>4M</item>
         <item>8M</item>
         <item>12M</item>
-        <item>16M</item>
         <item>18M</item>
+        <item>24M</item>
+        <item>32M</item>
+        <item>DYN</item>
     </string-array>
     
     <string-array name="fps_options">
@@ -53,6 +54,7 @@
         <item>60</item>
         <item>90</item>
         <item>120</item>
+        <item>DYN</item>
     </string-array>
 
     <string-array name="codec_options">
@@ -93,13 +95,14 @@
     <string name="title_swipe_here">SWIPE HERE</string>
     <string name="title_recorder">RECORDER</string>
     <string name="saved_in_path">Saved in: /Movies/RecorderX</string>
+    <string name="saved_in_path_format" tools:ignore="MissingTranslation">Saved in: %1$s</string>
 
     <!-- Guide Dialog Descriptions -->
     <string name="guide_codec_desc">H.264 (Most compatible with other players), H.265 (Highly efficient compression), or AV1 (Next-generation high quality).</string>
     <string name="guide_orientation_desc">Lock recorded video aspect ratios to Auto, Portrait (vertical), or Landscape (horizontal).</string>
     <string name="guide_resolution_desc">NATIVE captures at your screen\'s exact resolution. 4K, 2K, FHD, HD, and SD lock capture to standard dimensions.</string>
-    <string name="guide_fps_desc">Range of 24-60 FPS for standard video smoothness. High refresh rate devices support 90-120 FPS for ultra-smooth gaming playback.</string>
-    <string name="guide_bitrate_desc">Specifies data speed in Mbps. Higher values capture sharper details during movement but result in larger video files.</string>
+    <string name="guide_fps_desc">Range of 24-60 FPS for standard video smoothness. High refresh rate devices support 90-120+ FPS, or choose DYN to target your device\'s max display refresh rate.</string>
+    <string name="guide_bitrate_desc">Specifies data speed in Mbps (4M-32M), or choose DYN to automatically match bitrate to the active resolution, FPS, and codec.</string>
     <string name="guide_bitrate_mode_desc">VBR (Variable Bitrate) dynamically scales data rate to save storage. CBR (Constant Bitrate) forces high details regardless of movement.</string>
     <string name="guide_audio_source_desc">Choose from Silence (OFF), Microphone (MIC), System Internal Loopback (SYS), or MIX (SYS+MIC) to record both together.</string>
     <string name="guide_audio_quality_desc">Adjust audio sample rate and encoding bitrate. Higher tiers provide cleaner, noise-free sound details.</string>
@@ -126,8 +129,11 @@
     <string name="search_language_hint">Search language…</string>
     <string name="lang_system_default">System Default</string>
 
-    <!-- Naming Template Helper -->
+    <!-- Naming Template Helper & Save Location -->
     <string name="naming_template_helper">Type your preferred prefix in the template box to personalize your saved video titles.\nAdd the {timestamp} placeholder to ensure every file is organized sequentially by date.\nInvalid characters are stripped automatically, defaulting to a clean timestamp if empty.\nFormat: yyyyMMdd_HHmmss (e.g. 20260712_143000).</string>
+    <string name="save_location_label">RECORDING LOCATION</string>
+    <string name="btn_change_location" tools:ignore="MissingTranslation">CHANGE</string>
+    <string name="btn_reset" tools:ignore="MissingTranslation">RESET</string>
 
     <!-- Swipe Onboarding Overlay -->
     <string name="onboarding_swipe_title">🎨 Swipe to Recolor</string>
@@ -154,9 +160,12 @@
     <string name="channel_recording_saved">Recording Saved</string>
     <string name="notification_saved_title">Recording Saved</string>
     <string name="notification_saved_text">Tap to view your recording in /Movies/RecorderX</string>
+    <string name="notification_saved_text_format" tools:ignore="MissingTranslation">Tap to view your recording in %1$s</string>
     <string name="notification_action_delete">Delete</string>
     <string name="notification_active_title">RecorderX is active</string>
     <string name="notification_paused_title">RecorderX is paused</string>
+    <string name="notification_standby_title" tools:ignore="MissingTranslation">Floating bubble active</string>
+    <string name="notification_standby_text" tools:ignore="MissingTranslation">Tap Start Recording or open the floating bubble anytime.</string>
     <string name="notification_action_pause">Pause Recording</string>
     <string name="notification_action_resume">Resume Recording</string>
     <string name="notification_action_show">Show</string>
@@ -174,6 +183,10 @@
     <string name="toast_screen_capture_denied">Screen capture permission denied</string>
     <string name="toast_start_recorder_failed">Failed to start recorder</string>
     <string name="toast_copied_timestamp">Copied {timestamp} to clipboard</string>
+    <string name="toast_save_location_updated" tools:ignore="MissingTranslation">Recording location updated: %1$s</string>
+    <string name="toast_save_location_reset" tools:ignore="MissingTranslation">Recording location reset to /Movies/RecorderX</string>
+    <string name="toast_save_location_invalid" tools:ignore="MissingTranslation">Could not access selected folder. Please pick another.</string>
+    <string name="toast_save_location_fallback" tools:ignore="MissingTranslation">Custom folder unavailable, saving to /Movies/RecorderX</string>
     <string name="toast_accessibility_permission_mic">Please enable Accessibility permission for RecorderX to control mic</string>
     <string name="toast_camera_permission_required">Please grant Camera permission in RecorderX</string>
     <string name="toast_accessibility_permission_screenshot">Please enable Accessibility permission for RecorderX to take screenshots</string>
@@ -181,6 +194,8 @@
     <string name="toast_hardware_av1_not_found">Hardware AV1 not found. Recording in Software AV1 mode…</string>
     <string name="toast_codec_fallback">%1$s has no hardware encoder here, recording in %2$s instead.</string>
     <string name="toast_hardware_overloaded">Hardware overloaded. Auto-downgrading…</string>
+    <string name="toast_audio_failed_video_only" tools:ignore="MissingTranslation">Audio capture failed. Recording video only.</string>
+    <string name="toast_video_config_adjusted" tools:ignore="MissingTranslation">Recording adjusted to %1$dx%2$d @ %3$d FPS (%4$.1f Mbps %5$s)</string>
     <string name="toast_screenshot_saved">Screenshot saved to Pictures/RecorderX</string>
 
     <!-- Widgets -->
@@ -219,4 +234,12 @@
     <string name="whats_new_fixes_title">Minor Bug Fixes</string>
     <string name="whats_new_fixes_desc">Isolated screen capture dialog, synchronized live camera status, and stability improvements.</string>
     <string name="whats_new_btn">GOT IT</string>
+
+    <!-- Support / Buy Me a Coffee -->
+    <string name="support_title" tools:ignore="MissingTranslation">SUPPORT RECORDERX</string>
+    <string name="support_card_desc" tools:ignore="MissingTranslation">RecorderX is open source, offline, and ad-free. Support future updates if you enjoy using it.</string>
+    <string name="support_dialog_message" tools:ignore="MissingTranslation">RecorderX stays free, open source, offline, and ad-free thanks to your support.\n\nIf you find it helpful, consider buying me a coffee!</string>
+    <string name="btn_buy_me_coffee" tools:ignore="MissingTranslation">BUY ME A COFFEE</string>
+    <string name="btn_maybe_later" tools:ignore="MissingTranslation">MAYBE LATER</string>
+    <string name="toast_no_browser" tools:ignore="MissingTranslation">No browser app found</string>
 </resources>

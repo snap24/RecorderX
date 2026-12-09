@@ -23,6 +23,7 @@ public class RequestCaptureActivity extends Activity {
     private static final int REQUEST_CODE = 2000;
     private static final int REQUEST_CODE_CAMERA = 2001;
     private static boolean isRequesting = false;
+    private int overrideResolution = -1;
 
     public static boolean isRequesting() {
         return isRequesting;
@@ -39,6 +40,11 @@ public class RequestCaptureActivity extends Activity {
         super.onCreate(savedInstanceState);
 
         String action = getIntent() != null ? getIntent().getAction() : null;
+        if (savedInstanceState != null) {
+            overrideResolution = savedInstanceState.getInt(RecorderService.EXTRA_OVERRIDE_RESOLUTION, -1);
+        } else if (getIntent() != null) {
+            overrideResolution = getIntent().getIntExtra(RecorderService.EXTRA_OVERRIDE_RESOLUTION, -1);
+        }
         if (ACTION_REQUEST_CAMERA.equals(action)) {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
                 if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) {
@@ -79,6 +85,9 @@ public class RequestCaptureActivity extends Activity {
             serviceIntent.setAction(RecorderService.ACTION_START);
             serviceIntent.putExtra(RecorderService.EXTRA_RESULT_CODE, resultCode);
             serviceIntent.putExtra(RecorderService.EXTRA_DATA, data);
+            if (overrideResolution != -1) {
+                serviceIntent.putExtra(RecorderService.EXTRA_OVERRIDE_RESOLUTION, overrideResolution);
+            }
             ContextCompat.startForegroundService(this, serviceIntent);
             finish();
         } else {
@@ -115,6 +124,14 @@ public class RequestCaptureActivity extends Activity {
             Toast.makeText(this, R.string.toast_camera_armed, Toast.LENGTH_SHORT).show();
         }
         ControlCenterWidgetProvider.updateAllWidgets(this);
+    }
+
+    @Override
+    protected void onSaveInstanceState(@NonNull Bundle outState) {
+        super.onSaveInstanceState(outState);
+        if (overrideResolution != -1) {
+            outState.putInt(RecorderService.EXTRA_OVERRIDE_RESOLUTION, overrideResolution);
+        }
     }
 
     @Override

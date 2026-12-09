@@ -28,6 +28,7 @@
     <string name="audio_quality_label">CALITATE AUDIO</string>
     
     <string name="naming_template_label">ȘABLON NUME</string>
+    <string name="save_location_label">LOCAȚIE ÎNREGISTRARE</string>
 
     <string-array name="resolution_options">
         <item>NATIVĂ</item>
@@ -164,12 +165,12 @@
     <string name="toast_camera_off">Suprapunere cameră: DEZACTIVATĂ</string>
     <string name="toast_camera_armed">Cameră: PORNITĂ (Începe cu înregistrarea)</string>
     <string name="whats_new_title">CE ESTE NOU</string>
-    <string name="whats_new_version">v3.1.1</string>
-    <string name="whats_new_facecam_title">Face Cam adăugată</string>
-    <string name="whats_new_facecam_desc">Țineți apăsat 2 sec pe pictograma camerei din bulă pentru setări (comutare față/spate, redimensionare, formă cerc/dreptunghi).</string>
-    <string name="whats_new_widgets_title">2 widget-uri adăugate</string>
-    <string name="whats_new_widgets_desc">Au fost adăugate widget-urile 1×1 Înregistrare rapidă și 1×2 Centru de control cu comutatoare live pentru audio, cameră și orientare.</string>
-    <string name="whats_new_fixes_title">Remedieri minore de erori</string>
-    <string name="whats_new_fixes_desc">Caseta de dialog pentru captură ecran izolată, starea camerei live sincronizată și îmbunătățiri ale stabilității.</string>
+    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_glass_title">Interfață Liquid-Glass și folder propriu</string>
+    <string name="whats_new_glass_desc">Aplicație, dialoguri, controale plutitoare și pensulă refăcute în sticlă mată cu estompare Android 12+, bulă compactă de 40dp și locație de salvare afișată în antet.</string>
+    <string name="whats_new_engine_title">FPS și Bitrate dinamic + Corecții majore</string>
+    <string name="whats_new_engine_desc">Adăugate DYN FPS (până la Hz max ai ecranului), DYN Bitrate (până la 48 Mbps) și 4M–32M; rezolvate desincronizarea audio-video, scalarea rezoluției și scăderile de FPS.</string>
+    <string name="whats_new_controls_title">Bulă, pensulă și notificări mai inteligente</string>
+    <string name="whats_new_controls_desc">Bulă de așteptare activă permanent când e pornită, butoane reale de notificare Android (păstrează Ascunde la deschiderea aplicației) și Move/Cursor cu ascundere automată și derulare.</string>
     <string name="whats_new_btn">AM ÎNȚELES</string>
 </resources>

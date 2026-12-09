@@ -28,6 +28,7 @@
     <string name="audio_quality_label">СИФАТИ САДО</string>
     
     <string name="naming_template_label">ШАБЛОНИ НОМ</string>
+    <string name="save_location_label">МАКОНИ НАВИШТ</string>
 
     <string-array name="resolution_options">
         <item>АСЛӢ</item>
@@ -164,12 +165,12 @@
     <string name="toast_camera_off">Пӯшонидани камера: ХОМӮШ</string>
     <string name="toast_camera_armed">Камера: ФАЪОЛ (Бо сабт оғоз меёбад)</string>
     <string name="whats_new_title">НАВГОНИҲО</string>
-    <string name="whats_new_version">v3.1.1</string>
-    <string name="whats_new_facecam_title">Камераи рӯй илова шуд</string>
-    <string name="whats_new_facecam_desc">Барои танзимоти камера нишонаи камераро дар ҳубоб 2 сония нигоҳ доред (иваз кардани пеш/қафо, тағир додани андоза, шакли доира/росткунҷа).</string>
-    <string name="whats_new_widgets_title">2 виджет илова шуд</string>
-    <string name="whats_new_widgets_desc">Виджетҳои 1×1 Сабти фаврӣ ва 1×2 Маркази идоракунӣ бо гузаришҳои зиндаи садо, камера ва самт илова карда шуданд.</string>
-    <string name="whats_new_fixes_title">Ислоҳи хатогиҳои хурд</string>
-    <string name="whats_new_fixes_desc">Муколамаи ҷудогонаи сабти экран, ҳолати ҳамоҳангшудаи камераи зинда ва беҳтар кардани устуворӣ.</string>
+    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_glass_title">Интерфейси Liquid-Glass ва папкаи сабт</string>
+    <string name="whats_new_glass_desc">Барнома, равзанаҳо, идоракунии шинокунанда ва қалам бо шишаи хира ва Android 12+ blur, пуфаки хурди 40dp ва интихоби макони сабт дар сарлавҳа навсозӣ шуданд.</string>
+    <string name="whats_new_engine_title">FPS, битрейти динамикӣ ва ислоҳи сабт</string>
+    <string name="whats_new_engine_desc">DYN FPS (то Hz максималии экран), DYN Bitrate (то 48 Mbps) ва 4M–32M илова шуданд; ҳамоҳангии садову видео, андоза ва пастшавии FPS ислоҳ гардиданд.</string>
+    <string name="whats_new_controls_title">Пуфак, қалам ва огоҳиномаҳои беҳтар</string>
+    <string name="whats_new_controls_desc">Пуфаки доимии интизорӣ ҳангоми фаъол будан, тугмаҳои воқеии огоҳиномаи Android (ҳолати Пинҳон нигоҳ дошта мешавад) ва Move/Cursor-и худпичон бо лағжиши экран.</string>
     <string name="whats_new_btn">ФАҲМИДАМ</string>
 </resources>

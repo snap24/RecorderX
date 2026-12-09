@@ -28,6 +28,7 @@
     <string name="audio_quality_label">QUALITAT D\'ÀUDIO</string>
     
     <string name="naming_template_label">PLANTILLA DE NOM</string>
+    <string name="save_location_label">UBICACIÓ DE GRAVACIÓ</string>
 
     <string-array name="resolution_options">
         <item>NATIVA</item>
@@ -164,12 +165,12 @@
     <string name="toast_camera_off">Superposició de càmera: DESACTIVADA</string>
     <string name="toast_camera_armed">Càmera: ACTIVADA (Comença amb la gravació)</string>
     <string name="whats_new_title">NOVETATS</string>
-    <string name="whats_new_version">v3.1.1</string>
-    <string name="whats_new_facecam_title">S\'ha afegit càmera facial</string>
-    <string name="whats_new_facecam_desc">Mantingueu premuda 2 s la icona de la càmera a la bombolla per als paràmetres de la càmera (canvi frontal/posterior, redimensionar, forma rodona/rectangular).</string>
-    <string name="whats_new_widgets_title">S\'han afegit 2 ginys</string>
-    <string name="whats_new_widgets_desc">S\'han afegit els ginys 1×1 Gravació ràpida i 1×2 Centre de control amb controls d\'àudio en directe, càmera i orientació.</string>
-    <string name="whats_new_fixes_title">Correccions d\'errors menors</string>
-    <string name="whats_new_fixes_desc">Diàleg de captura de pantalla aïllat, estat de la càmera en directe sincronitzat i millores d\'estabilitat.</string>
+    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_glass_title">Interfície Liquid-Glass i carpeta pròpia</string>
+    <string name="whats_new_glass_desc">Aplicació, diàlegs, controls flotants i barra de pinzell redissenyats amb vidre esmerilat i desenfocament Android 12+, bombolla compacta de 40dp i ubicació de gravació a la capçalera.</string>
+    <string name="whats_new_engine_title">FPS i bitrate dinàmics i correccions</string>
+    <string name="whats_new_engine_desc">Afegits DYN FPS (fins al màxim Hz de la pantalla), DYN Bitrate (fins a 48 Mbps) i 4M–32M manuals; resolts el desfasament àudio-vídeo, l\'escala de resolució i les caigudes de FPS.</string>
+    <string name="whats_new_controls_title">Bombolla, pinzell i notificacions millorats</string>
+    <string name="whats_new_controls_desc">Bombolla en espera sempre activa si s\'habilita, botons nadius a les notificacions d\'Android (mantenint l\'estat ocult) i modes Move/Cursor amb ocultació automàtica i desplaçament.</string>
     <string name="whats_new_btn">ENTÈS</string>
 </resources>

@@ -28,6 +28,7 @@
     <string name="audio_quality_label">QUALIDADE DE ÁUDIO</string>
     
     <string name="naming_template_label">MODELO DE NOME</string>
+    <string name="save_location_label">LOCAL DE GRAVAÇÃO</string>
 
     <string-array name="resolution_options">
         <item>NATIVA</item>
@@ -164,12 +165,12 @@
     <string name="toast_camera_off">Sobreposição de câmera: DESLIGADA</string>
     <string name="toast_camera_armed">Câmera: LIGADA (Inicia com a gravação)</string>
     <string name="whats_new_title">NOVIDADES</string>
-    <string name="whats_new_version">v3.1.1</string>
-    <string name="whats_new_facecam_title">Adicionada Face Cam</string>
-    <string name="whats_new_facecam_desc">Segure 2 s o ícone de câmera na bolha para ajustes (alternar frontal/traseira, redimensionar, forma círculo/retângulo).</string>
-    <string name="whats_new_widgets_title">Adicionados 2 widgets</string>
-    <string name="whats_new_widgets_desc">Adicionados widgets 1×1 Gravação rápida e 1×2 Centro de controle com controles em tempo real de áudio, câmera e orientação.</string>
-    <string name="whats_new_fixes_title">Pequenas correções de bugs</string>
-    <string name="whats_new_fixes_desc">Diálogo de captura de tela isolado, status da câmera ao vivo sincronizado e melhorias de estabilidade.</string>
+    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_glass_title">Visual Liquid-Glass e Pasta Personalizada</string>
+    <string name="whats_new_glass_desc">App, diálogos, controles flutuantes e pincel redesenhados em vidro fosco com desfoque Android 12+, bolha compacta de 40dp e pasta de gravação personalizada no cabeçalho.</string>
+    <string name="whats_new_engine_title">FPS/Bitrate Dinâmicos e Correções Gerais</string>
+    <string name="whats_new_engine_desc">Adicionados DYN FPS (até o Hz máximo da tela), DYN Bitrate (até 48 Mbps) e 4M–32M; corrigidos atraso de áudio, escala de resolução e quedas de FPS.</string>
+    <string name="whats_new_controls_title">Bolha, Pincel e Notificações Inteligentes</string>
+    <string name="whats_new_controls_desc">Bolha em espera sempre ativa quando ligada, botões reais de notificação do Android (mantém Ocultar ao abrir o app) e Move/Cursor com recolhimento automático e rolagem.</string>
     <string name="whats_new_btn">ENTENDI</string>
 </resources>

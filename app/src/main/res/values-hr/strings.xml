@@ -28,6 +28,7 @@
     <string name="audio_quality_label">KVALITETA ZVUKA</string>
     
     <string name="naming_template_label">PREDLOŽAK NAZIVA</string>
+    <string name="save_location_label">LOKACIJA SNIMANJA</string>
 
     <string-array name="resolution_options">
         <item>IZVORNO</item>
@@ -164,12 +165,12 @@
     <string name="toast_camera_off">Preklapanje kamere: ISKLJ</string>
     <string name="toast_camera_armed">Kamera: UKLJ (Pokreće se sa snimanjem)</string>
     <string name="whats_new_title">ŠTO JE NOVO</string>
-    <string name="whats_new_version">v3.1.1</string>
-    <string name="whats_new_facecam_title">Dodana Face Cam</string>
-    <string name="whats_new_facecam_desc">Držite ikonu kamere u oblačiću 2 s za postavke (prebacivanje prednja/stražnja, veličina, oblik krug/pravokutnik).</string>
-    <string name="whats_new_widgets_title">Dodana 2 widgeta</string>
-    <string name="whats_new_widgets_desc">Dodani widgeti 1×1 Brzo snimanje i 1×2 Kontrolni centar s prekidačima zvuka, kamere i orijentacije uživo.</string>
-    <string name="whats_new_fixes_title">Manji ispravci programskih pogrešaka</string>
-    <string name="whats_new_fixes_desc">Izoliran dijaloški okvir snimanja zaslona, sinkroniziran status kamere uživo i poboljšanja stabilnosti.</string>
+    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_glass_title">Liquid-Glass UI i vlastita mapa snimanja</string>
+    <string name="whats_new_glass_desc">Redizajnirana aplikacija, dijalozi, plutajuće kontrole i alatna traka kista u mat staklu uz Android 12+ zamućenje, kompaktni 40dp mjehurić i odabir lokacije snimanja u zaglavlju.</string>
+    <string name="whats_new_engine_title">Dinamički FPS, bitrate i popravci snimanja</string>
+    <string name="whats_new_engine_desc">Dodani DYN FPS (do maks. Hz zaslona), DYN Bitrate (do 48 Mbps) i 4M–32M; popravljeni audio-video sinkronizacija, skaliranje rezolucije i padovi na niskom FPS-u.</string>
+    <string name="whats_new_controls_title">Pametniji mjehurić, kist i obavijesti</string>
+    <string name="whats_new_controls_desc">Stalni standby mjehurić kad je uključen, pravi gumbi Android obavijesti (čuva stanje Sakrij pri otvaranju aplikacije) i automatsko sklanjanje Move/Cursor uz pomicanje zaslona.</string>
     <string name="whats_new_btn">SHVAĆAM</string>
 </resources>

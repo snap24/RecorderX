@@ -28,6 +28,7 @@
     <string name="audio_quality_label">КАЧЕСТВО НА ЗВУКА</string>
     
     <string name="naming_template_label">ШАБЛОН ИМЕ</string>
+    <string name="save_location_label">МЯСТО ЗА ЗАПИС</string>
 
     <string-array name="resolution_options">
         <item>РОДНА</item>
@@ -164,12 +165,12 @@
     <string name="toast_camera_off">Наслагване на камера: ИЗКЛ</string>
     <string name="toast_camera_armed">Камера: ВКЛ (Стартира със записа)</string>
     <string name="whats_new_title">КАКВО НОВО</string>
-    <string name="whats_new_version">v3.1.1</string>
-    <string name="whats_new_facecam_title">Добавена Face Cam</string>
-    <string name="whats_new_facecam_desc">Задръжте 2 сек върху иконата на камерата в балона за настройки (смяна предна/задна, преоразмеряване, кръг/правоъгълник).</string>
-    <string name="whats_new_widgets_title">Добавени 2 уиджета</string>
-    <string name="whats_new_widgets_desc">Добавени уиджети 1×1 Бърз запис и 1×2 Контролен център с превключватели на живо за звук, камера и ориентация.</string>
-    <string name="whats_new_fixes_title">Малки корекции на грешки</string>
-    <string name="whats_new_fixes_desc">Изолиран диалогов прозорец за заснемане на екрана, синхронизирано състояние на камерата на живо и подобрения в стабилността.</string>
+    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_glass_title">Liquid-Glass UI и папка за запис</string>
+    <string name="whats_new_glass_desc">Обновен интерфейс, диалози, плаващи бутони и лента за четка с матирано стъкло и замъгляване за Android 12+, компактен 40dp балон и избор на папка за запис в горната лента.</string>
+    <string name="whats_new_engine_title">Динамични FPS, битрейт и поправки на записа</string>
+    <string name="whats_new_engine_desc">Добавени DYN FPS (до макс. Hz на екрана), DYN битрейт (до 48 Mbps) и ръчен обхват 4M–32M; поправени аудио-видео синхронизация, мащабиране на резолюцията и спадове на FPS.</string>
+    <string name="whats_new_controls_title">По-умен балон, четка и известия</string>
+    <string name="whats_new_controls_desc">Постоянен балон в готовност при включване, истински бутони в известията на Android (запазващи състоянието Скрит) и автоматично прибиране за Move/Cursor със скролиране.</string>
     <string name="whats_new_btn">РАЗБРАХ</string>
 </resources>

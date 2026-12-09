@@ -28,6 +28,7 @@
     <string name="audio_quality_label">AUDIOKVALITEET</string>
     
     <string name="naming_template_label">NIMEMALL</string>
+    <string name="save_location_label">SALVESTUSKOHT</string>
 
     <string-array name="resolution_options">
         <item>OMANE</item>
@@ -164,12 +165,12 @@
     <string name="toast_camera_off">Kaamera ülekate: VÄLJAS</string>
     <string name="toast_camera_armed">Kaamera: SEES (Käivitub salvestamisega)</string>
     <string name="whats_new_title">MIS ON UUT</string>
-    <string name="whats_new_version">v3.1.1</string>
-    <string name="whats_new_facecam_title">Lisatud näokaamera</string>
-    <string name="whats_new_facecam_desc">Hoidke 2 sekundit mulli kaameraikoonil kaamera seadete avamiseks (esi-/tagakaamera vahetamine, suuruse muutmine, ringi/ristküliku kuju).</string>
-    <string name="whats_new_widgets_title">Lisatud 2 vidinat</string>
-    <string name="whats_new_widgets_desc">Lisatud 1×1 Kiirsalvestuse ja 1×2 Juhtimiskeskuse vidinad reaalajas heli, kaamera ja suuna lülititega.</string>
-    <string name="whats_new_fixes_title">Väiksemad veaparandused</string>
-    <string name="whats_new_fixes_desc">Isoleeritud ekraanihõive dialoog, sünkroonitud reaalajas kaamera olek ja stabiilsuse täiustused.</string>
+    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_glass_title">Liquid-Glass UI ja kohandatud kaust</string>
+    <string name="whats_new_glass_desc">Rakendus, dialoogid, hõljuvad nupud ja pintsliriba said Android 12+ häguga mattklaasi ilme, kompaktse 40dp mulli ja ülaribal kuvatava salvestuskoha valija.</string>
+    <string name="whats_new_engine_title">Dünaamiline FPS, bitikiirus ja parandused</string>
+    <string name="whats_new_engine_desc">Lisatud DYN FPS (kuni ekraani maksimaalse Hz-ni), DYN bitikiirus (kuni 48 Mbps) ja 4M–32M; parandatud heli-video sünkroonimine, eraldusvõime ja madal FPS.</string>
+    <string name="whats_new_controls_title">Nutikam mull, pintsel ja teavitused</string>
+    <string name="whats_new_controls_desc">Pidev ooterežiimi mull sisselülitamisel, päris Androidi teavitusnupud (säilitab Peida oleku rakenduse avamisel) ning automaatselt dokkivad Move/Cursor režiimid koos kerimisega.</string>
     <string name="whats_new_btn">SAIN ARU</string>
 </resources>

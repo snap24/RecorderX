@@ -28,6 +28,7 @@
     <string name="audio_quality_label">ҮН СҮПАТЫ</string>
     
     <string name="naming_template_label">АТ АТЫ ҮЛГҮСҮ</string>
+    <string name="save_location_label">ЖАЗУУ ЖЕРИ</string>
 
     <string-array name="resolution_options">
         <item>ТҮПНҮСКА</item>
@@ -164,12 +165,12 @@
     <string name="toast_camera_off">Камера катмары: ӨЧҮК</string>
     <string name="toast_camera_armed">Камера: КҮЙҮК (Жазуу менен бирге башталат)</string>
     <string name="whats_new_title">ЖАҢЫЛЫКТАР</string>
-    <string name="whats_new_version">v3.1.1</string>
-    <string name="whats_new_facecam_title">Face Cam кошулду</string>
-    <string name="whats_new_facecam_desc">Камера жөндөөлөрү үчүн көбүктөгү камера сүрөтчөсүн 2 секунд басып туруңуз (алдыңкы/арткы алмаштыруу, өлчөмүн өзгөртүү, тегерек/төрт бурчтук форма).</string>
-    <string name="whats_new_widgets_title">2 виджет кошулду</string>
-    <string name="whats_new_widgets_desc">Үн, камера жана багытты түз которгучтары бар 1×1 Тез жазуу &amp; 1×2 Башкаруу борбору виджеттери кошулду.</string>
-    <string name="whats_new_fixes_title">Майда мүчүлүштүктөр оңдолду</string>
-    <string name="whats_new_fixes_desc">Экранды жаздыруу диалогу бөлүндү, жандуу камера абалы синхрондоштурулду жана туруктуулук жакшыртылды.</string>
+    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_glass_title">Liquid-Glass UI жана сактоо папкасы</string>
+    <string name="whats_new_glass_desc">Тиркеме, терезелер, калкыма баскычтар жана щетка панели Android 12+ бүдөмүктөөсү менен күңүрт айнек стилинде жаңыртылып, 40dp көбүкчө жана жогоруда көрүнгөн жазуу папкасы кошулду.</string>
+    <string name="whats_new_engine_title">Динамикалык FPS, битрейт жана оңдоолор</string>
+    <string name="whats_new_engine_desc">DYN FPS (экрандын макс. Hz чейин), DYN Bitrate (48 Mbps чейин) жана 4M–32M кошулду; үн-видео синхрондошуусу, чечилиш жана төмөн FPS төмөндөшү оңдолду.</string>
+    <string name="whats_new_controls_title">Акылдуу көбүкчө, щетка жана билдирмелер</string>
+    <string name="whats_new_controls_desc">Күйүк учурда дайыма даяр көбүкчө, чыныгы Android билдирме баскычтары (ачканда Жашыруу абалын сактайт) жана жылдырылуучу экран менен авто-жабылуучу Move/Cursor.</string>
     <string name="whats_new_btn">ТҮШҮНДҮМ</string>
 </resources>

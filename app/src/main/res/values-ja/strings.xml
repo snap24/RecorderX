@@ -28,6 +28,7 @@
     <string name="audio_quality_label">音質設定</string>
     
     <string name="naming_template_label">出力ファイル名テンプレート</string>
+    <string name="save_location_label">録画の保存先</string>
 
     <string-array name="resolution_options">
         <item>ネイティブ</item>
@@ -164,12 +165,12 @@
     <string name="toast_camera_off">カメラオーバーレイ: OFF</string>
     <string name="toast_camera_armed">カメラ: ON (録画開始と同時に起動)</string>
     <string name="whats_new_title">更新内容</string>
-    <string name="whats_new_version">v3.1.1</string>
-    <string name="whats_new_facecam_title">フェイスカメラの追加</string>
-    <string name="whats_new_facecam_desc">バブル内のカメラアイコンを2秒長押しでカメラ設定を開きます（イン/アウトカメラ切替、サイズ変更、円形/長方形）。</string>
-    <string name="whats_new_widgets_title">2つのウィジェットを追加</string>
-    <string name="whats_new_widgets_desc">音声、カメラ、画面の向きをリアルタイムで切り替えられる 1×1 クイック録画＆ 1×2 コントロールセンターウィジェットを追加しました。</string>
-    <string name="whats_new_fixes_title">軽微な不具合の修正</string>
-    <string name="whats_new_fixes_desc">画面キャプチャダイアログの分離、カメラ状態のリアルタイム同期、および動作安定性の向上。</string>
+    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_glass_title">Liquid-Glass UI &amp; 保存フォルダ選択</string>
+    <string name="whats_new_glass_desc">アプリ・ダイアログ・フローティング操作・ブラシをAndroid 12+ブラー対応のすりガラス調に刷新。40dpの小型バブルとヘッダーに表示される保存先選択を追加。</string>
+    <string name="whats_new_engine_title">動的FPS・ビットレートと録画修正</string>
+    <string name="whats_new_engine_desc">DYN FPS（画面最大Hzまで対応）、DYNビットレート（最大48 Mbps）、4M–32Mを追加。音声ズレ、解像度スケーリング、低FPS落ちを修正。</string>
+    <string name="whats_new_controls_title">バブル・ブラシ・通知の改善</string>
+    <string name="whats_new_controls_desc">ON時に常時待機バブルを表示、Android標準通知ボタンで非表示状態を維持、移動・カーソル選択時に自動格納し背面スクロールに対応。</string>
     <string name="whats_new_btn">了解</string>
 </resources>

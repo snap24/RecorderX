@@ -28,6 +28,7 @@
     <string name="audio_quality_label">སྒྲ་དབྱངས་སྤུས་ཚད།</string>
     
     <string name="naming_template_label">མིང་གི་དཔེ་བཟོ།</string>
+    <string name="save_location_label">སྒྲ་ཕབ་ཉར་གནས།</string>
 
     <string-array name="resolution_options">
         <item>རྩ་བའི།</item>
@@ -164,12 +165,12 @@
     <string name="toast_camera_off">པར་ཆས་ཐོག་བརྩེགས: ཁ་བརྒྱབ།</string>
     <string name="toast_camera_armed">པར་ཆས: ཁ་ཕྱེས། (སྒྲ་ཕབ་དང་མཉམ་དུ་འགོ་ཚུགས)</string>
     <string name="whats_new_title">གསར་སྒྱུར་ནང་དོན།</string>
-    <string name="whats_new_version">v3.1.1</string>
-    <string name="whats_new_facecam_title">གདོང་དབྱིབས་པར་ཆས་གསར་སྣོན།</string>
-    <string name="whats_new_facecam_desc">ལྦུ་བའི་ནང་གི་པར་ཆས་རྟགས་ལ་སྐར་ཆ་ ༢ མནན་ན་པར་ཆས་སྒྲིག་བཀོད་བྱེད་ཐུབ (མདུན་རྒྱབ་བརྗེ་བ། ཆེ་ཆུང་སྒྲིག་པ། སྒོར་སྒོར་དང་གྲུ་བཞིའི་དབྱིབས)།</string>
-    <string name="whats_new_widgets_title">ལྷུ་ལག་ ༢ གསར་སྣོན།</string>
-    <string name="whats_new_widgets_desc">1×1 མྱུར་དུ་སྒྲ་ཕབ་དང་ 1×2 ཚོད་འཛིན་ལྟེ་གནས་ལྷུ་ལག་གསར་སྣོན་བྱས་ཤིང་། དངོས་ཡོད་སྒྲ་དབྱངས་དང་པར་ཆས། ཕྱོགས་མཚམས་བརྗེ་སྤོར་ཐུབ།</string>
-    <string name="whats_new_fixes_title">སྐྱོན་ཆུང་ངུ་བཟོ་བཅོས།</string>
-    <string name="whats_new_fixes_desc">གསལ་ཤེལ་སྒྲ་ཕབ་གླེང་སྒྲོམ་ལོགས་སུ་བཀར་བ། དངོས་ཡོད་པར་ཆས་གནས་སྟངས་མཉམ་འགྲོས། བརྟན་བརླིང་རང་བཞིན་མཐོར་འདེགས།</string>
+    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_glass_title">Liquid-Glass མཛེས་བཟོ་དང་རང་འདེམས་སྒྲ་ཕབ་ཁུལ།</string>
+    <string name="whats_new_glass_desc">བཀོལ་ཆས་དང་གླེང་སྒྲོམ། འཕྱོ་བའི་ཚོད་འཛིན། པིར་སྒྲོམ་བཅས་Android 12+ ཤེལ་རབ་ཏུ་བསྒྱུར་ཅིང་40dpཟླུམ་ཚོམ་དང་རང་འདེམས་གནས་སྒྲོམ་བསྣན།</string>
+    <string name="whats_new_engine_title">འགུལ་རང་བཞིན་FPSདང་Bitrateདང་སྒྲ་ཕབ་བཅོས།</string>
+    <string name="whats_new_engine_desc">DYN FPSདང་DYN Bitrate (48 Mbpsབར) དང་4M–32Mབསྣན་ཅིང་སྒྲ་བརྙན་མཐུན་སྦྱོར་དང་ཤེལ་ཚད་དང་FPSདམའ་འགྲིབ་བཅོས།</string>
+    <string name="whats_new_controls_title">སྤྱང་གྲུང་འཕྱོ་ཚོམ་དང་པིར་དང་བརྡ་འཕྲིན།</string>
+    <string name="whats_new_controls_desc">ཁ་ཕྱེ་སྐབས་རྒྱུན་སྡོད་འཕྱོ་ཚོམ་དང་Androidབརྡ་འཕྲིན་མཐེབ་གནོན། འོག་ཏུ་བཤེར་ཐུབ་པའི་Move/Cursorརང་འགུལ་སྦས་པ་བསྣན།</string>
     <string name="whats_new_btn">ཧ་གོ་སོང་།</string>
 </resources>

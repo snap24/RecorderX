@@ -28,6 +28,7 @@
     <string name="audio_quality_label">အသံ အရည်အသွေး</string>
     
     <string name="naming_template_label">အမည် ပုံစံ</string>
+    <string name="save_location_label">မှတ်တမ်းတင် သိမ်းဆည်းရာ နေရာ</string>
 
     <string-array name="resolution_options">
         <item>မူလ</item>
@@ -164,12 +165,12 @@
     <string name="toast_camera_off">ကင်မရာ အလွှာ: ပိတ်ထားသည်</string>
     <string name="toast_camera_armed">ကင်မရာ: ဖွင့်ထားသည် (ဖမ်းယူမှုနှင့်အတူ စတင်မည်)</string>
     <string name="whats_new_title">အသစ်ပါဝင်မှုများ</string>
-    <string name="whats_new_version">v3.1.1</string>
-    <string name="whats_new_facecam_title">Face Cam ထည့်သွင်းထားသည်</string>
-    <string name="whats_new_facecam_desc">ကင်မရာဆက်တင်များအတွက် ပူဖောင်းရှိ ကင်မရာပုံကို ၂ စက္ကန့်ကြာ ဖိထားပါ (ရှေ့/နောက်ပြောင်း၊ အရွယ်အစားညှိ၊ စက်ဝိုင်း/စတုဂံပုံစံ)။</string>
-    <string name="whats_new_widgets_title">ဝိဂျက် ၂ ခု ထည့်သွင်းထားသည်</string>
-    <string name="whats_new_widgets_desc">တိုက်ရိုက်အသံ၊ ကင်မရာနှင့် အနေအထားခလုတ်များပါသော 1×1 အမြန်ဖမ်းယူမှုနှင့် 1×2 ထိန်းချုပ်ရေးဗဟို ဝိဂျက်များကို ထည့်သွင်းထားသည်။</string>
-    <string name="whats_new_fixes_title">အသေးစား ပြင်ဆင်မှုများ</string>
-    <string name="whats_new_fixes_desc">စခရင်ဖမ်းယူမှု ဒိုင်ယာလော့ခ်ကို ခွဲထုတ်ခြင်း၊ တိုက်ရိုက်ကင်မရာ အခြေအနေကို တစ်ပြိုင်တည်းပြုလုပ်ခြင်းနှင့် တည်ငြိမ်မှု ပိုမိုကောင်းမွန်စေခြင်း။</string>
+    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_glass_title">Liquid-Glass UI နှင့် စိတ်ကြိုက်သိမ်းဆည်းရန် နေရာ</string>
+    <string name="whats_new_glass_desc">အက်ပ်၊ ဒိုင်ယာလော့ခ်၊ ဘောလုံးခလုတ်နှင့် စုတ်တံတူးလ်ဘားကို Android 12+ မှုန်ဝါးမှုပါ ဖန်သားပုံစံသစ်၊ 40dp ဘောလုံးအသေးနှင့် အပေါ်ဘားတွင် ဖော်ပြသော မှတ်တမ်းတင်ရာနေရာဖြင့် မွမ်းမံထားသည်။</string>
+    <string name="whats_new_engine_title">Dynamic FPS, Bitrate နှင့် ရိုက်ကူးမှု ပြင်ဆင်ချက်များ</string>
+    <string name="whats_new_engine_desc">DYN FPS (မျက်နှာပြင်အမြင့်ဆုံး Hz အထိ)၊ DYN Bitrate (48 Mbps အထိ) နှင့် 4M–32M ထည့်သွင်းပြီး အသံ-ဗီဒီယို လွဲချော်မှု၊ Resolution နှင့် FPS ကျဆင်းမှုများကို ပြင်ဆင်ထားသည်။</string>
+    <string name="whats_new_controls_title">ပိုမိုစမတ်ကျသော Bubble, Brush နှင့် အသိပေးချက်များ</string>
+    <string name="whats_new_controls_desc">ဖွင့်ထားချိန် အမြဲအသင့်ရှိ Bubble၊ Android အသိပေးချက် ခလုတ်အစစ်များ (Hide အခြေအနေ ထိန်းသိမ်းသည်) နှင့် မျက်နှာပြင်ဆွဲရွှေ့နိုင်သော Auto-dock Move/Cursor များပါဝင်သည်။</string>
     <string name="whats_new_btn">နားလည်ပါပြီ</string>
 </resources>

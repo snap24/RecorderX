@@ -28,6 +28,7 @@
     <string name="audio_quality_label">ஆடியோ தரம்</string>
     
     <string name="naming_template_label">வெளியீட்டு வார்ப்புரு</string>
+    <string name="save_location_label">பதிவு இடம்</string>
 
     <string-array name="resolution_options">
         <item>சுயவிவரம்</item>
@@ -164,12 +165,12 @@
     <string name="toast_camera_off">கேமரா மேலடுக்கு: ஆஃப்</string>
     <string name="toast_camera_armed">கேமரா: ஆன் (பதிவுடன் தொடங்கும்)</string>
     <string name="whats_new_title">புதிய அம்சங்கள்</string>
-    <string name="whats_new_version">v3.1.1</string>
-    <string name="whats_new_facecam_title">ஃபேஸ் கேம் சேர்க்கப்பட்டது</string>
-    <string name="whats_new_facecam_desc">கேமரா அமைப்புகளுக்கு குமிழியில் உள்ள கேமரா ஐகானை 2 வினாடிகள் அழுத்திப் பிடிக்கவும் (முன்/பின் மாற்றுதல், அளவு மாற்றுதல், வட்டம்/செவ்வகம் வடிவம்).</string>
-    <string name="whats_new_widgets_title">2 விட்ஜெட்டுகள் சேர்க்கப்பட்டன</string>
-    <string name="whats_new_widgets_desc">நேரலை ஆடியோ, கேமரா மற்றும் திரைத் திசை மாற்றங்களுடன் 1×1 விரைவுப் பதிவு மற்றும் 1×2 கட்டுப்பாட்டு மைய விட்ஜெட்டுகள் சேர்க்கப்பட்டன.</string>
-    <string name="whats_new_fixes_title">சிறிய பிழைத் திருத்தங்கள்</string>
-    <string name="whats_new_fixes_desc">தனித்த திரை பிடிப்பு உரையாடல், ஒத்திசைக்கப்பட்ட நேரலை கேமரா நிலை மற்றும் நிலைத்தன்மை மேம்பாடுகள்.</string>
+    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_glass_title">லிக்விட்-கிளாஸ் UI &amp; தனிப்பயன் சேமிப்பு இடம்</string>
+    <string name="whats_new_glass_desc">ஆப், உரையாடல்கள், மிதக்கும் குமிழி மற்றும் பிரஷ் கருவிப்பட்டை Android 12+ மங்கலுடன் ஃப்ராஸ்டட் கிளாஸ் தோற்றம், சிறிய 40dp குமிழி மற்றும் மேல் பட்டையில் சேமிப்பு இடத்துடன் மேம்படுத்தப்பட்டன.</string>
+    <string name="whats_new_engine_title">டைனமிக் FPS, பிட்ரேட் &amp; பதிவு திருத்தங்கள்</string>
+    <string name="whats_new_engine_desc">DYN FPS (திரையின் அதிகபட்ச Hz வரை), DYN Bitrate (48 Mbps வரை) மற்றும் 4M–32M சேர்க்கப்பட்டன; ஆடியோ-வீடியோ ஒத்திசைவு, தெளிவுத்திறன் மற்றும் குறைந்த FPS பிரச்சினைகள் சரிசெய்யப்பட்டன.</string>
+    <string name="whats_new_controls_title">ஸ்மார்ட் குமிழி, பிரஷ் &amp; அறிவிப்புகள்</string>
+    <string name="whats_new_controls_desc">ஆன் செய்தால் எப்போதும் தயார் நிலையில் இருக்கும் குமிழி, அசல் Android அறிவிப்பு பொத்தான்கள் (ஆப்பை திறந்தாலும் Hide நிலை நீடிக்கும்) மற்றும் திரை நகர்த்தலுடன் தானாக மறையும் Move/Cursor.</string>
     <string name="whats_new_btn">சரி</string>
 </resources>

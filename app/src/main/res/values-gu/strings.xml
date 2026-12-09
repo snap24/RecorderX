@@ -28,6 +28,7 @@
     <string name="audio_quality_label">ઑડિઓ ગુણવત્તા</string>
     
     <string name="naming_template_label">આઉટપુટ ટેમ્પલેટ</string>
+    <string name="save_location_label">રેકોર્ડિંગ સ્થાન</string>
 
     <string-array name="resolution_options">
         <item>મૂળ</item>
@@ -164,12 +165,12 @@
     <string name="toast_camera_off">કેમેરા ઓવરલે: બંધ</string>
     <string name="toast_camera_armed">કેમેરા: ચાલુ (રેકોર્ડિંગ સાથે શરૂ થશે)</string>
     <string name="whats_new_title">નવું શું છે</string>
-    <string name="whats_new_version">v3.1.1</string>
-    <string name="whats_new_facecam_title">ફેસ કેમ ઉમેરાયું</string>
-    <string name="whats_new_facecam_desc">કેમેરા સેટિંગ્સ માટે બબલ પરના કેમેરા આઇકોન પર 2 સેકન્ડ દબાવી રાખો (આગળ/પાછળ બદલો, કદ બદલો, ગોળ/લંબચોરસ આકાર).</string>
-    <string name="whats_new_widgets_title">2 વિજેટ્સ ઉમેરાયા</string>
-    <string name="whats_new_widgets_desc">લાઇવ ઑડિઓ, કેમેરા અને ઓરિએન્ટેશન ટૉગલ સાથે 1×1 ઝડપી રેકોર્ડ અને 1×2 નિયંત્રણ કેન્દ્ર વિજેટ્સ ઉમેરાયા.</string>
-    <string name="whats_new_fixes_title">નાની ભૂલો સુધારી</string>
-    <string name="whats_new_fixes_desc">અલગ સ્ક્રીન કૅપ્ચર ડાયલોગ, સિંક્રનાઇઝ્ડ લાઇવ કેમેરા સ્થિતિ અને સ્થિરતામાં સુધારાઓ.</string>
+    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_glass_title">લિક્વિડ-ગ્લાસ UI અને કસ્ટમ સેવ ફોલ્ડર</string>
+    <string name="whats_new_glass_desc">એપ, ડાયલોગ્સ, ફ્લોટિંગ બબલ અને બ્રશ ટૂલબારને Android 12+ બ્લર સાથે ફ્રોસ્ટેડ ગ્લાસ લુક, કોમ્પેક્ટ 40dp બબલ અને હેડરમાં દેખાતું કસ્ટમ રેકોર્ડિંગ લોકેશન.</string>
+    <string name="whats_new_engine_title">ડાયનેમિક FPS, બિટરેટ અને રેકોર્ડિંગ સુધારા</string>
+    <string name="whats_new_engine_desc">DYN FPS (ડિસ્પ્લેના મહત્તમ Hz સુધી), DYN બિટરેટ (48 Mbps સુધી) અને 4M–32M ઉમેરાયા; ઓડિયો-વીડિયો સિંક, રિઝોલ્યુશન સ્કેલિંગ અને લો-FPS ડ્રોપ્સ ફિક્સ કર્યા.</string>
+    <string name="whats_new_controls_title">સ્માર્ટ બબલ, બ્રશ અને નોટિફિકેશન</string>
+    <string name="whats_new_controls_desc">ચાલુ હોય ત્યારે કાયમી સ્ટેન્ડબાય બબલ, સાચા Android નોટિફિકેશન બટનો (એપ ખોલવા પર Hide સ્થિતિ જાળવે છે) અને સ્ક્રોલેબલ સ્ક્રીન સાથે ઓટો-ડોકિંગ Move/Cursor.</string>
     <string name="whats_new_btn">સમજાયું</string>
 </resources>

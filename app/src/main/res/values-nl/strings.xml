@@ -28,6 +28,7 @@
     <string name="audio_quality_label">AUDIOKWALITEIT</string>
     
     <string name="naming_template_label">NAAMSJABLOON</string>
+    <string name="save_location_label">OPNAMELOCATIE</string>
 
     <string-array name="resolution_options">
         <item>NATIEF</item>
@@ -164,12 +165,12 @@
     <string name="toast_camera_off">Camera-overlay: UIT</string>
     <string name="toast_camera_armed">Camera: AAN (Start met opname)</string>
     <string name="whats_new_title">WAT IS ER NIEUW</string>
-    <string name="whats_new_version">v3.1.1</string>
-    <string name="whats_new_facecam_title">Face Cam toegevoegd</string>
-    <string name="whats_new_facecam_desc">Houd het camerapictogram in de bubbel 2 sec ingedrukt voor camera-instellingen (voor/achter wisselen, formaat wijzigen, cirkel/rechthoek).</string>
-    <string name="whats_new_widgets_title">2 widgets toegevoegd</string>
-    <string name="whats_new_widgets_desc">Widgets 1×1 Snelle opname en 1×2 Bedieningspaneel toegevoegd met live schakelaars voor audio, camera en oriëntatie.</string>
-    <string name="whats_new_fixes_title">Kleine foutoplossingen</string>
-    <string name="whats_new_fixes_desc">Geïsoleerd dialoogvenster voor schermopname, gesynchroniseerde live camerastatus en stabiliteitsverbeteringen.</string>
+    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_glass_title">Liquid-Glass UI &amp; Eigen Opslagmap</string>
+    <string name="whats_new_glass_desc">App, dialogen, zwevende bediening en penseelbalk vernieuwd in matglas met Android 12+ vervaging, compacte 40dp-bubbel en opnamelocatie zichtbaar in de kopbalk.</string>
+    <string name="whats_new_engine_title">Dynamische FPS, Bitrate &amp; Opnamefixes</string>
+    <string name="whats_new_engine_desc">DYN FPS (tot max scherm-Hz), DYN Bitrate (tot 48 Mbps) en 4M–32M toegevoegd; audio-videosync, resolutieschaling en lage FPS-dalingen opgelost.</string>
+    <string name="whats_new_controls_title">Slimmere Bubbel, Penseel &amp; Meldingen</string>
+    <string name="whats_new_controls_desc">Altijd actieve stand-by bubbel indien ingeschakeld, echte Android-meldingsknoppen (behoudt Verberg-status bij openen van app) en auto-dock Move/Cursor met scrollbaar scherm.</string>
     <string name="whats_new_btn">BEGREPEN</string>
 </resources>

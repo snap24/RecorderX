@@ -28,6 +28,7 @@
     <string name="audio_quality_label">LJUDKVALITET</string>
     
     <string name="naming_template_label">NAMNMALL</string>
+    <string name="save_location_label">INSPELNINGSPLATS</string>
 
     <string-array name="resolution_options">
         <item>NATIV</item>
@@ -164,12 +165,12 @@
     <string name="toast_camera_off">Kameraöverlagring: AV</string>
     <string name="toast_camera_armed">Kamera: PÅ (Startar med inspelning)</string>
     <string name="whats_new_title">VAD ÄR NYTT</string>
-    <string name="whats_new_version">v3.1.1</string>
-    <string name="whats_new_facecam_title">Lagt till Face Cam</string>
-    <string name="whats_new_facecam_desc">Håll kamerasymbolen i bubblan i 2 sek för kamerainställningar (växla fram/bak, ändra storlek, form cirkel/rektangel).</string>
-    <string name="whats_new_widgets_title">Lagt till 2 widgetar</string>
-    <string name="whats_new_widgets_desc">Lagt till widgetar för 1×1 Snabbspela in och 1×2 Kontrollcenter med direktreglage för ljud, kamera och orientering.</string>
-    <string name="whats_new_fixes_title">Mindre felkorrigeringar</string>
-    <string name="whats_new_fixes_desc">Isolerad skärminspelningsdialog, synkroniserad livekamerastatus och stabilitetsförbättringar.</string>
+    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_glass_title">Liquid-Glass UI &amp; egen sparmapp</string>
+    <string name="whats_new_glass_desc">Omdesignad app, dialoger, flytande kontroller och penselfält i frostat glas med Android 12+-oskärpa, kompakt 40dp-bubbla och anpassad inspelningsplats i sidhuvudet.</string>
+    <string name="whats_new_engine_title">Dynamisk FPS, bitrate &amp; inspelningsfixar</string>
+    <string name="whats_new_engine_desc">Lade till DYN FPS (upp till skärmens max Hz), DYN Bitrate (upp till 48 Mbps) och 4M–32M; fixade ljud-videosynk, upplösningsskalning och låga FPS-tapp.</string>
+    <string name="whats_new_controls_title">Smartare bubbla, pensel &amp; aviseringar</string>
+    <string name="whats_new_controls_desc">Alltid aktiv väntebubbla när påslagen, riktiga Android-aviseringsknappar (behåller Dölj-läget när appen öppnas) och autodockande Move/Cursor med skrollbar skärm.</string>
     <string name="whats_new_btn">FÖRSTÅTT</string>
 </resources>

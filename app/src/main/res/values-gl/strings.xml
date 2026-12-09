@@ -28,6 +28,7 @@
     <string name="audio_quality_label">CALIDADE DE AUDIO</string>
     
     <string name="naming_template_label">MODELO DE NOME</string>
+    <string name="save_location_label">LOCALIZACIÓN DA GRAVACIÓN</string>
 
     <string-array name="resolution_options">
         <item>NATIVA</item>
@@ -164,12 +165,12 @@
     <string name="toast_camera_off">Superposición de cámara: DESACTIVADA</string>
     <string name="toast_camera_armed">Cámara: ACTIVADA (Comeza coa gravación)</string>
     <string name="whats_new_title">NOVIDADES</string>
-    <string name="whats_new_version">v3.1.1</string>
-    <string name="whats_new_facecam_title">Engadiuse cámara facial</string>
-    <string name="whats_new_facecam_desc">Manteña premida 2 s a icona da cámara na burbulla para axustes da cámara (cambiar frontal/traseira, redimensionar, forma circular/rectangular).</string>
-    <string name="whats_new_widgets_title">Engadíronse 2 widgets</string>
-    <string name="whats_new_widgets_desc">Engadíronse widgets de 1×1 Gravación rápida e 1×2 Centro de control con alternadores de audio en directo, cámara e orientación.</string>
-    <string name="whats_new_fixes_title">Pequenas correccións de erros</string>
-    <string name="whats_new_fixes_desc">Cadro de diálogo de captura de pantalla illado, estado da cámara en directo sincronizado e melloras de estabilidade.</string>
+    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_glass_title">Interface Liquid-Glass e cartafol propio</string>
+    <string name="whats_new_glass_desc">Aplicación, diálogos, controis flotantes e pincel redeseñados en vidro esmerilado con desenfoque Android 12+, burbulla compacta de 40dp e cartafol de gravación na cabeceira.</string>
+    <string name="whats_new_engine_title">FPS e Bitrate dinámicos + Correccións</string>
+    <string name="whats_new_engine_desc">Engadidos DYN FPS (ata o máximo Hz da pantalla), DYN Bitrate (ata 48 Mbps) e 4M–32M; corrixidos a sincronía de audio, a resolución multidispositivo e as caídas de FPS.</string>
+    <string name="whats_new_controls_title">Burbulla, pincel e notificacións melloradas</string>
+    <string name="whats_new_controls_desc">Burbulla en espera sempre activa ao activala, botóns nativos de notificación Android (manteñen Ocultar ao abrir) e modos Move/Cursor con ocultación automática e desprazamento.</string>
     <string name="whats_new_btn">ENTENDIDO</string>
 </resources>

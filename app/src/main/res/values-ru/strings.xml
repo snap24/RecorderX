@@ -28,6 +28,7 @@
     <string name="audio_quality_label">КАЧЕСТВО ЗВУКА</string>
     
     <string name="naming_template_label">ШАБЛОН ИМЕНИ</string>
+    <string name="save_location_label">МЕСТО ЗАПИСИ</string>
 
     <string-array name="resolution_options">
         <item>РОДНОЕ</item>
@@ -164,12 +165,12 @@
     <string name="toast_camera_off">Оверлей камеры: ВЫКЛ</string>
     <string name="toast_camera_armed">Камера: ВКЛ (Запуск вместе с записью)</string>
     <string name="whats_new_title">ЧТО НОВОГО</string>
-    <string name="whats_new_version">v3.1.1</string>
-    <string name="whats_new_facecam_title">Добавлена Face Cam</string>
-    <string name="whats_new_facecam_desc">Удерживайте 2 сек. значок камеры в пузыре для настроек (смена передней/задней, размер, круг/прямоугольник).</string>
-    <string name="whats_new_widgets_title">Добавлены 2 виджета</string>
-    <string name="whats_new_widgets_desc">Добавлены виджеты 1×1 «Быстрая запись» и 1×2 «Пункт управления» с живыми переключателями звука, камеры и ориентации.</string>
-    <string name="whats_new_fixes_title">Небольшие исправления</string>
-    <string name="whats_new_fixes_desc">Изолирован диалог захвата экрана, синхронизирован статус камеры в реальном времени, улучшена стабильность.</string>
+    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_glass_title">Liquid-Glass UI и выбор папки записи</string>
+    <string name="whats_new_glass_desc">Обновлены экран, диалоги, плавающие кнопки и панель кисти с матовым стеклом и размытием Android 12+, компактный пузырь 40dp и выбор папки записи в шапке.</string>
+    <string name="whats_new_engine_title">Динамический FPS, битрейт и фиксы записи</string>
+    <string name="whats_new_engine_desc">Добавлены DYN FPS (до макс. Гц экрана), DYN битрейт (до 48 Мбит/с) и 4M–32M; исправлены рассинхрон звука и видео, масштабирование разрешения и падения FPS.</string>
+    <string name="whats_new_controls_title">Умный пузырь, кисть и уведомления</string>
+    <string name="whats_new_controls_desc">Постоянный дежурный пузырь при включении, системные кнопки уведомлений Android (сохраняют Скрыть при открытии приложения) и автоскрытие Move/Cursor со скроллом экрана.</string>
     <string name="whats_new_btn">ПОНЯТНО</string>
 </resources>

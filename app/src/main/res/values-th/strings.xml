@@ -28,6 +28,7 @@
     <string name="audio_quality_label">คุณภาพเสียง</string>
     
     <string name="naming_template_label">รูปแบบชื่อไฟล์</string>
+    <string name="save_location_label">ตำแหน่งที่บันทึก</string>
 
     <string-array name="resolution_options">
         <item>ดั้งเดิม</item>
@@ -164,12 +165,12 @@
     <string name="toast_camera_off">กล้องโอเวอร์เลย์: ปิด</string>
     <string name="toast_camera_armed">กล้อง: เปิด (เริ่มพร้อมกับการบันทึก)</string>
     <string name="whats_new_title">มีอะไรใหม่</string>
-    <string name="whats_new_version">v3.1.1</string>
-    <string name="whats_new_facecam_title">เพิ่ม Face Cam</string>
-    <string name="whats_new_facecam_desc">กดไอคอนกล้องในบับเบิ้ลค้างไว้ 2 วินาทีเพื่อตั้งค่ากล้อง (สลับกล้องหน้า/หลัง, ปรับขนาด, รูปทรงกลม/สี่เหลี่ยมผืนผ้า)</string>
-    <string name="whats_new_widgets_title">เพิ่ม 2 วิดเจ็ต</string>
-    <string name="whats_new_widgets_desc">เพิ่มวิดเจ็ต บันทึกด่วน 1×1 &amp; ศูนย์ควบคุม 1×2 พร้อมปุ่มสลับเสียง กล้อง และทิศทางหน้าจอแบบสด</string>
-    <string name="whats_new_fixes_title">แก้ไขข้อผิดพลาดเล็กน้อย</string>
-    <string name="whats_new_fixes_desc">แยกกล่องโต้ตอบบันทึกหน้าจอ ซิงค์สถานะกล้องสด และปรับปรุงความเสถียร</string>
+    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_glass_title">ดีไซน์ Liquid-Glass และเลือกโฟลเดอร์บันทึก</string>
+    <string name="whats_new_glass_desc">ปรับโฉมแอป กล่องโต้ตอบ ปุ่มลอย และแถบแปรงเป็นกระจกฝ้าพร้อมเบลอ Android 12+, ฟองอากาศเล็ก 40dp และตัวเลือกตำแหน่งบันทึกที่แสดงบนแถบด้านบน</string>
+    <string name="whats_new_engine_title">FPS/Bitrate ไดนามิก &amp; แก้ไขการบันทึก</string>
+    <string name="whats_new_engine_desc">เพิ่ม DYN FPS (สูงสุดตาม Hz หน้าจอ), DYN Bitrate (สูงสุด 48 Mbps) และ 4M–32M; แก้ปัญหาเสียงไม่ตรงภาพ ความละเอียด และการตกของ FPS ต่ำ</string>
+    <string name="whats_new_controls_title">ปุ่มลอย แปรง และการแจ้งเตือนที่ฉลาดขึ้น</string>
+    <string name="whats_new_controls_desc">แสดงปุ่มลอยสแตนด์บายตลอดเมื่อเปิดใช้, ปุ่มแจ้งเตือน Android แท้ (คงสถานะซ่อนไว้เมื่อเปิดแอป) และโหมด Move/Cursor พับเก็บอัตโนมัติพร้อมเลื่อนหน้าจอได้</string>
     <string name="whats_new_btn">เข้าใจแล้ว</string>
 </resources>

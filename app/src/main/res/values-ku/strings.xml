@@ -28,6 +28,7 @@
     <string name="audio_quality_label">ASETÊN DENGÊ</string>
     
     <string name="naming_template_label">ŞABLONA NAVÊ</string>
+    <string name="save_location_label">CIHÊ TOMARKIRINÊ</string>
 
     <string-array name="resolution_options">
         <item>XWESER</item>
@@ -164,12 +165,12 @@
     <string name="toast_camera_off">Pêveka Kamerayê: OFF</string>
     <string name="toast_camera_armed">Kamera: ON (Bi tomarkirinê re dest pê dike)</string>
     <string name="whats_new_title">ÇI NÛ YE</string>
-    <string name="whats_new_version">v3.1.1</string>
-    <string name="whats_new_facecam_title">Kameraya Rûyê Zêde Bû</string>
-    <string name="whats_new_facecam_desc">Ji bo mîhengên kamerayê (guhertina pêş/paş, mezinkirin/biçûkkirin, şiklê xelek/çargoşe) 2 çirkeyan li ser îkona kamerayê ya di bûqikê de bigirin.</string>
-    <string name="whats_new_widgets_title">2 Widget Hatine Zêdekirin</string>
-    <string name="whats_new_widgets_desc">Widgetên 1×1 Tomara Bilez û 1×2 Navenda Kontrolê bi guherkerên deng, kamera û arasteyê yên zindî hatine zêdekirin.</string>
-    <string name="whats_new_fixes_title">Sererastkirina Çewtiyên Piçûk</string>
-    <string name="whats_new_fixes_desc">Diyalogê girtina ekranê ya veqetandî, rewşa kamerayê ya zindî ya hevdengkirî û baştirkirina arambûnê.</string>
+    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_glass_title">Navbera Liquid-Glass û Peldanka Taybet</string>
+    <string name="whats_new_glass_desc">Sepan, diyalog, kontrolên herikbar û darikê firçeyê bi camê qeşagirtî û nezelaliya Android 12+, bilbila biçûk a 40dp û cihê tomarkirinê li ser sernavê hat nûkirin.</string>
+    <string name="whats_new_engine_title">FPS, Bitrate ya Dînamîk û Çareseriyên Tomarkirinê</string>
+    <string name="whats_new_engine_desc">DYN FPS (heta Hz ya herî zêde), DYN Bitrate (heta 48 Mbps) û 4M–32M hatin zêdekirin; hevahengiya deng-vîdyoyê, pîvandina rezolûsyonê û ketina FPS hatin çareserkirin.</string>
+    <string name="whats_new_controls_title">Bilbila Zîrek, Firçe û Agahdarî</string>
+    <string name="whats_new_controls_desc">Bilbila amade ya herdemî dema çalak be, bişkojkên rastîn ên agahdariya Android (rewşa Veşartinê diparêze) û Move/Cursor yên xweber tên girtin bi şemitandina ekranê.</string>
     <string name="whats_new_btn">FÊM KIR</string>
 </resources>

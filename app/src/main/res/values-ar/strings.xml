@@ -28,6 +28,7 @@
     <string name="audio_quality_label">جودة الصوت</string>
     
     <string name="naming_template_label">قالب الإخراج</string>
+    <string name="save_location_label">موقع التسجيل</string>
 
     <string-array name="resolution_options">
         <item>الأصلي</item>
@@ -164,12 +165,12 @@
     <string name="toast_camera_off">تراكب الكاميرا: إيقاف</string>
     <string name="toast_camera_armed">الكاميرا: تفعيل (تبدأ مع التسجيل)</string>
     <string name="whats_new_title">ما الجديد</string>
-    <string name="whats_new_version">v3.1.1</string>
-    <string name="whats_new_facecam_title">إضافة كاميرا الوجه</string>
-    <string name="whats_new_facecam_desc">اضغط لمدة ثانيتين على أيقونة الكاميرا في الفقاعة لإعدادات الكاميرا (تبديل الأمامية/الخلفية، تغيير الحجم، شكل دائري/مستطيل).</string>
-    <string name="whats_new_widgets_title">إضافة أداتين ذكيتين (Widgets)</string>
-    <string name="whats_new_widgets_desc">تمت إضافة أداتي 1×1 للتسجيل السريع و1×2 لمركز التحكم مع مفاتيح تبديل مباشرة للصوت والكاميرا والاتجاه.</string>
-    <string name="whats_new_fixes_title">إصلاحات أخطاء طفيفة</string>
-    <string name="whats_new_fixes_desc">نافذة التقاط شاشة معزولة، ومزامنة حالة الكاميرا المباشرة، وتحسينات في الاستقرار.</string>
+    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_glass_title">واجهة زجاج سائل ومجلد حفظ مخصص</string>
+    <string name="whats_new_glass_desc">إعادة تصميم التطبيق والنوافذ والأزرار العائمة وشريط الفرشاة بزجاج ضبابي مع تمويه Android 12+ وفقاعة دائرية مدمجة 40dp وموقع تسجيل مخصص يظهر في الشريط العلوي.</string>
+    <string name="whats_new_engine_title">FPS وبيتريت ديناميكي وإصلاحات التسجيل</string>
+    <string name="whats_new_engine_desc">إضافة DYN FPS (حتى أقصى تردد للشاشة)، وDYN Bitrate (حتى 48 Mbps) ومدى يدوي 4M–32M؛ وإصلاح تزامن الصوت والفيديو وضبط الدقة وهبوط الإطارات.</string>
+    <string name="whats_new_controls_title">فقاعة أذكى وفرشاة وإشعارات محسّنة</string>
+    <string name="whats_new_controls_desc">فقاعة استعداد دائمة عند التفعيل، وأزرار إشعارات أندرويد حقيقية تحفظ حالة الإخفاء عند فتح التطبيق، وتثبيت تلقائي لأدوات النقل والمؤشر مع إمكانية التمرير.</string>
     <string name="whats_new_btn">فهمت</string>
 </resources>

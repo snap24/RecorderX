@@ -28,6 +28,7 @@
     <string name="audio_quality_label">AUDIO KVALITĀTE</string>
     
     <string name="naming_template_label">NOSAUKUMA VEIDNE</string>
+    <string name="save_location_label">IERAKSTA VIETA</string>
 
     <string-array name="resolution_options">
         <item>SĀKOTNĒJĀ</item>
@@ -164,12 +165,12 @@
     <string name="toast_camera_off">Kameras pārklājums: IZSLĒGTS</string>
     <string name="toast_camera_armed">Kamera: IESLĒGTA (Sākas ar ierakstīšanu)</string>
     <string name="whats_new_title">JAUNUMI</string>
-    <string name="whats_new_version">v3.1.1</string>
-    <string name="whats_new_facecam_title">Pievienota sejas kamera</string>
-    <string name="whats_new_facecam_desc">Turiet 2 sekundes kameras ikonu burbulī kameras iestatījumiem (pārslēgt priekšējo/aizmugurējo, mainīt izmēru, apļa/taisnstūra formu).</string>
-    <string name="whats_new_widgets_title">Pievienoti 2 logrīki</string>
-    <string name="whats_new_widgets_desc">Pievienoti 1×1 Ātrā ieraksta un 1×2 Vadības centra logrīki ar tiešo audio, kameras un orientācijas pārslēgšanu.</string>
-    <string name="whats_new_fixes_title">Nelieli kļūdu labojumi</string>
-    <string name="whats_new_fixes_desc">Izolēts ekrāna uzņemšanas dialogs, sinhronizēts tiešais kameras statuss un stabilitātes uzlabojumi.</string>
+    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_glass_title">Liquid-Glass UI un pielāgota mape</string>
+    <string name="whats_new_glass_desc">Lietotne, dialogi, peldošās vadīklas un otas josla pārveidota matēta stikla stilā ar Android 12+ izpludināšanu, kompaktu 40dp burbuli un galvenē redzamu ieraksta vietu.</string>
+    <string name="whats_new_engine_title">Dinamisks FPS, bitu pārraide un labojumi</string>
+    <string name="whats_new_engine_desc">Pievienots DYN FPS (līdz ekrāna maks. Hz), DYN Bitrate (līdz 48 Mbps) un 4M–32M; novērsta audio-video sinhronizācijas nobīde, izšķirtspējas mērogošana un zems FPS.</string>
+    <string name="whats_new_controls_title">Gudrāks burbulis, ota un paziņojumi</string>
+    <string name="whats_new_controls_desc">Pastāvīgs gaidstāves burbulis kad ieslēgts, īstas Android paziņojumu pogas (saglabā Paslēpt stāvokli atverot lietotni) un automātiski paslēpjami Move/Cursor rīki ar ritināšanu.</string>
     <string name="whats_new_btn">SAPRATU</string>
 </resources>

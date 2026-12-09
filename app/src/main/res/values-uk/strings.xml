@@ -28,6 +28,7 @@
     <string name="audio_quality_label">ЯКІСТЬ ЗВУКУ</string>
     
     <string name="naming_template_label">ШАБЛОН НАЗВИ</string>
+    <string name="save_location_label">МІСЦЕ ЗАПИСУ</string>
 
     <string-array name="resolution_options">
         <item>РІДНА</item>
@@ -164,12 +165,12 @@
     <string name="toast_camera_off">Накладення камери: ВИМК</string>
     <string name="toast_camera_armed">Камера: УВІМК (Запуск разом із записом)</string>
     <string name="whats_new_title">ЩО НОВОГО</string>
-    <string name="whats_new_version">v3.1.1</string>
-    <string name="whats_new_facecam_title">Додано Face Cam</string>
-    <string name="whats_new_facecam_desc">Утримуйте 2 с піктограму камери в бульбашці для налаштувань (перемикання передня/задня, зміна розміру, коло/прямокутник).</string>
-    <string name="whats_new_widgets_title">Додано 2 віджети</string>
-    <string name="whats_new_widgets_desc">Додано віджети 1×1 «Швидкий запис» та 1×2 «Центр керування» з перемикачами звуку, камери та орієнтації.</string>
-    <string name="whats_new_fixes_title">Незначні виправлення помилок</string>
-    <string name="whats_new_fixes_desc">Ізольовано діалог захоплення екрана, синхронізовано статус камери в реальному часі, підвищено стабільність.</string>
+    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_glass_title">Liquid-Glass UI та власна папка запису</string>
+    <string name="whats_new_glass_desc">Оновлено інтерфейс, діалоги, плаваючу кнопку та пензель у стилі матового скла з розмиттям Android 12+, компактна бульбашка 40dp і вибір папки в шапці.</string>
+    <string name="whats_new_engine_title">Динамічні FPS, бітрейт і фікси запису</string>
+    <string name="whats_new_engine_desc">Додано DYN FPS (до макс. Гц екрана), DYN Bitrate (до 48 Мбіт/с) та 4M–32M; виправлено розсинхрон аудіо/відео, масштабування роздільності та просідання FPS.</string>
+    <string name="whats_new_controls_title">Розумніша бульбашка, пензель і сповіщення</string>
+    <string name="whats_new_controls_desc">Постійна чергова бульбашка при увімкненні, нативні кнопки сповіщень Android (зберігають Приховати при відкритті) та авто-згортання Move/Cursor із прокруткою екрана.</string>
     <string name="whats_new_btn">ЗРОЗУМІЛО</string>
 </resources>

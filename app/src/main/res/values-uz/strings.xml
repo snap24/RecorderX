@@ -28,6 +28,7 @@
     <string name="audio_quality_label">OVOZ SIFATI</string>
     
     <string name="naming_template_label">NOMI SHABLONI</string>
+    <string name="save_location_label">YOZUV JOYLASHUVI</string>
 
     <string-array name="resolution_options">
         <item>ASLIY</item>
@@ -164,12 +165,12 @@
     <string name="toast_camera_off">Kamera qoplamasi: OʻCHIK</string>
     <string name="toast_camera_armed">Kamera: YONIQ (Yozish bilan birga boshlanadi)</string>
     <string name="whats_new_title">YANGILIKLAR</string>
-    <string name="whats_new_version">v3.1.1</string>
-    <string name="whats_new_facecam_title">Face Cam qoʻshildi</string>
-    <string name="whats_new_facecam_desc">Kamera sozlamalari uchun pufakchadagi kamera belgisini 2 soniya bosib turing (old/orqa almashtirish, oʻlchamni oʻzgartirish, doira/toʻrtburchak shakl).</string>
-    <string name="whats_new_widgets_title">2 ta vidjet qoʻshildi</string>
-    <string name="whats_new_widgets_desc">Jonli audio, kamera va yoʻnalishni almashtiruvchi 1×1 Tezkor yozish va 1×2 Boshqaruv markazi vidjetlari qoʻshildi.</string>
-    <string name="whats_new_fixes_title">Kichik xatolar tuzatildi</string>
-    <string name="whats_new_fixes_desc">Ekranni yozib olish dialogi ajratildi, jonli kamera holati sinxronlandi va barqarorlik yaxshilandi.</string>
+    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_glass_title">Liquid-Glass UI va Maxsus Saqlash Papkasi</string>
+    <string name="whats_new_glass_desc">Ilova, oynalar, suzuvchi tugma va cho\'tka paneli Android 12+ xiralashtirishli muzli shisha uslubiga, ixcham 40dp pufakchaga va yuqoridagi maxsus saqlash joyiga yangilandi.</string>
+    <string name="whats_new_engine_title">Dinamik FPS, Bitreyt va Yozuv Tuzatishlari</string>
+    <string name="whats_new_engine_desc">DYN FPS (ekranning maksimal Hz igacha), DYN Bitrate (48 Mbps gacha) va 4M–32M qo\'shildi; audio-video sinxronizatsiyasi, o\'lcham va past FPS tushishi tuzatildi.</string>
+    <string name="whats_new_controls_title">Aqlliroq Pufakcha, Cho\'tka va Bildirishnomalar</string>
+    <string name="whats_new_controls_desc">Yoqilganda doimiy kutish pufakchasi, haqiqiy Android bildirishnoma tugmalari (ilova ochilganda Yashirish holatini saqlaydi) va aylantiriladigan ekran bilan avto-yopiluvchi Move/Cursor.</string>
     <string name="whats_new_btn">TUSHUNDIM</string>
 </resources>

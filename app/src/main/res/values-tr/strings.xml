@@ -28,6 +28,7 @@
     <string name="audio_quality_label">SES KALİTESİ</string>
     
     <string name="naming_template_label">ÇIKTI ŞABLONU</string>
+    <string name="save_location_label">KAYIT KONUMU</string>
 
     <string-array name="resolution_options">
         <item>YEREL</item>
@@ -164,12 +165,12 @@
     <string name="toast_camera_off">Kamera Katmanı: KAPALI</string>
     <string name="toast_camera_armed">Kamera: AÇIK (Kayıtla birlikte başlar)</string>
     <string name="whats_new_title">YENİLİKLER</string>
-    <string name="whats_new_version">v3.1.1</string>
-    <string name="whats_new_facecam_title">Ön Kamera Eklendi</string>
-    <string name="whats_new_facecam_desc">Kamera ayarları için kabarcıktaki kamera simgesine 2 saniye basılı tutun (ön/arka değiştir, yeniden boyutlandır, daire/dikdörtgen şekli).</string>
-    <string name="whats_new_widgets_title">2 Widget Eklendi</string>
-    <string name="whats_new_widgets_desc">Canlı ses, kamera ve yönlendirme geçişlerine sahip 1×1 Hızlı Kayıt ve 1×2 Kontrol Merkezi widget\'ları eklendi.</string>
-    <string name="whats_new_fixes_title">Küçük Hata Düzeltmeleri</string>
-    <string name="whats_new_fixes_desc">Yalıtılmış ekran yakalama iletişim kutusu, senkronize canlı kamera durumu ve kararlılık iyileştirmeleri.</string>
+    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_glass_title">Liquid-Glass Arayüzü ve Özel Klasör</string>
+    <string name="whats_new_glass_desc">Uygulama, pencereler, yüzen balon ve fırça çubuğu Android 12+ bulanıklıklı buzlu cam tasarımı, kompakt 40dp balon ve üst çubukta görünen özel kayıt konumuyla yenilendi.</string>
+    <string name="whats_new_engine_title">Dinamik FPS, Bit Hızı ve Kayıt Düzeltmeleri</string>
+    <string name="whats_new_engine_desc">DYN FPS (ekranın maks. Hz hızına kadar), DYN Bitrate (48 Mbps’ye kadar) ve 4M–32M eklendi; ses-görüntü senkronizasyonu, çözünürlük ölçekleme ve düşük FPS düşüşleri düzeltildi.</string>
+    <string name="whats_new_controls_title">Daha Akıllı Balon, Fırça ve Bildirimler</string>
+    <string name="whats_new_controls_desc">Açıkken her zaman hazır bekleme balonu, gerçek Android bildirim düğmeleri (Gizle durumunu korur) ve kaydırılabilir ekranlı otomatik gizlenen Move/Cursor araçları.</string>
     <string name="whats_new_btn">ANLADIM</string>
 </resources>

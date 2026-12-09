@@ -28,6 +28,7 @@
     <string name="audio_quality_label">ՁԱՅՆԻ ՈՐԱԿ</string>
     
     <string name="naming_template_label">ԱՆՎԱՆ ՁԵՎԱՆՄՈՒՇ</string>
+    <string name="save_location_label">ՁԱՅՆԱԳՐՄԱՆ ՎԱՅՐԸ</string>
 
     <string-array name="resolution_options">
         <item>ԲՆՈՐՈՇ</item>
@@ -164,12 +165,12 @@
     <string name="toast_camera_off">Տեսախցիկի շերտ: ԱՆՋԱՏՎԱԾ</string>
     <string name="toast_camera_armed">Տեսախցիկ: ՄԻԱՑՎԱԾ (Սկսվում է ձայնագրման հետ)</string>
     <string name="whats_new_title">ԻՆՉՆ Է ՆՈՐ</string>
-    <string name="whats_new_version">v3.1.1</string>
-    <string name="whats_new_facecam_title">Ավելացվել է դեմքի տեսախցիկ</string>
-    <string name="whats_new_facecam_desc">Սեղմած պահեք 2 վրկ պղպջակի տեսախցիկի պատկերակին՝ կարգավորումների համար (փոխել առջևի/հետևի, չափափոխել, շրջան/ուղղանկյուն ձև):</string>
-    <string name="whats_new_widgets_title">Ավելացվել է 2 վիջեթ</string>
-    <string name="whats_new_widgets_desc">Ավելացվել են 1×1 Արագ ձայնագրում և 1×2 Կառավարման կենտրոն վիջեթներ՝ ձայնի, տեսախցիկի և ուղղվածության անջատիչներով:</string>
-    <string name="whats_new_fixes_title">Աննշան սխալների շտկումներ</string>
-    <string name="whats_new_fixes_desc">Էկրանի գրավման մեկուսացված պատուᱦան, ուղիղ տեսախցիկի սինխրონիզացված կարգավիճակ և կայունության բարելավումներ:</string>
+    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_glass_title">Liquid-Glass UI և հատուկ պահպանման պանակ</string>
+    <string name="whats_new_glass_desc">Թարմացված դիզայն՝ Android 12+ մշուշով ապակե էֆեկտով, կոմպակտ 40dp պղպջակով և վերնագրում ցուցադրվող ձայնագրման վայրի ընտրիչով։</string>
+    <string name="whats_new_engine_title">Դինամիկ FPS, բիթռեյթ և ձայնագրման ուղղումներ</string>
+    <string name="whats_new_engine_desc">Ավելացվել են DYN FPS (մինչև էկրանի առավելագույն Hz), DYN Bitrate (մինչև 48 Mbps) և 4M–32M; ուղղված են ձայնի սինխրոնիզացիան, թույլտվությունը և ցածր FPS-ի անկումները։</string>
+    <string name="whats_new_controls_title">Ավելի խելացի պղպջակ, վրձին և ծանուցումներ</string>
+    <string name="whats_new_controls_desc">Միացված վիճակում մշտական պղպջակ, իրական Android ծանուցման կոճակներ (պահում է Թաքցնել վիճակը) և էկրանի ոլորմամբ ավտոմատ թաքնվող Move/Cursor գործիքներ։</string>
     <string name="whats_new_btn">ՊԱՐԶ Է</string>
 </resources>

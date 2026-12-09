@@ -28,6 +28,7 @@
     <string name="audio_quality_label">अडियो गुणस्तर</string>
     
     <string name="naming_template_label">ढाँचा नाम</string>
+    <string name="save_location_label">रेकर्डिङ स्थान</string>
 
     <string-array name="resolution_options">
         <item>मूल</item>
@@ -164,12 +165,12 @@
     <string name="toast_camera_off">क्यामेरा ओभरले: अफ</string>
     <string name="toast_camera_armed">क्यामेरा: अन (रेकर्डिङसँगै सुरु हुन्छ)</string>
     <string name="whats_new_title">नयाँ के छ</string>
-    <string name="whats_new_version">v3.1.1</string>
-    <string name="whats_new_facecam_title">फेस क्याम थपियो</string>
-    <string name="whats_new_facecam_desc">क्यामेरा सेटिङका लागि बबलको क्यामेरा प्रतिमामा २ सेकेन्ड थिच्नुहोस् (अगाडि/पछाडि बदल्नुहोस्, रिसाइज, वृत्त/आयत आकार)।</string>
-    <string name="whats_new_widgets_title">२ विजेटहरू थपिए</string>
-    <string name="whats_new_widgets_desc">प्रत्यक्ष अडियो, क्यामेरा र ओरिएन्टेसन टगलहरूको साथ १×१ द्रुत रेकर्ड र १×२ नियन्त्रण केन्द्र विजेटहरू थपिए।</string>
-    <string name="whats_new_fixes_title">साना बग सुधारहरू</string>
-    <string name="whats_new_fixes_desc">पृथक स्क्रिन क्याप्चर संवाद, सिङ्क्रोनाइज्ड प्रत्यक्ष क्यामेरा स्थिति र स्थिरता सुधारहरू।</string>
+    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_glass_title">लिक्विड-ग्लास UI र कस्टम सेभ फोल्डर</string>
+    <string name="whats_new_glass_desc">एप, डायलग, फ्लोटिङ बबल र ब्रश टुलबारलाई Android 12+ ब्लर सहित फ्रस्टेड ग्लास लुक, सानो 40dp बबल र हेडरमा देखिने कस्टम रेकर्डिङ लोकेशन सहित अपडेट गरियो।</string>
+    <string name="whats_new_engine_title">डायनामिक FPS, बिटरेट र रेकर्डिङ सुधार</string>
+    <string name="whats_new_engine_desc">DYN FPS (डिस्प्लेको अधिकतम Hz सम्म), DYN Bitrate (48 Mbps सम्म) र 4M–32M थपियो; अडियो-भिडियो सिङ्क, रिजोलुसन स्केलिङ र कम FPS ड्रप समस्या समाधान गरियो।</string>
+    <string name="whats_new_controls_title">स्मार्ट बबल, ब्रश र सूचनाहरू</string>
+    <string name="whats_new_controls_desc">अन हुँदा सधैं तयार फ्लोटिङ बबल, वास्तविक Android सूचना बटनहरू (एप खोल्दा पनि Hide अवस्था कायम रहन्छ) र स्क्रोल गर्न मिल्ने अटो-डक Move/Cursor।</string>
     <string name="whats_new_btn">बुझें</string>
 </resources>

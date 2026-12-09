@@ -28,6 +28,7 @@
     <string name="audio_quality_label">የኦዲዮ ጥራት</string>
     
     <string name="naming_template_label">የስም ንድፍ</string>
+    <string name="save_location_label">የመቅጃ ቦታ</string>
 
     <string-array name="resolution_options">
         <item>ኦሪጅናል</item>
@@ -164,12 +165,12 @@
     <string name="toast_camera_off">የካሜራ ተደራቢ፦ ጠፍቷል</string>
     <string name="toast_camera_armed">ካሜራ፦ በርቷል (ከመቅረጽ ጋር ይጀምራል)</string>
     <string name="whats_new_title">ምን አዲስ ነገር አለ</string>
-    <string name="whats_new_version">v3.1.1</string>
-    <string name="whats_new_facecam_title">የፊት ካሜራ ታክሏል</string>
-    <string name="whats_new_facecam_desc">ለካሜራ ቅንብሮች በአረፋው ውስጥ ያለውን የካሜራ አዶ ለ2 ሰከንድ ተጭነው ይያዙ (የፊት/የኋላ መቀያየር፣ መጠን መቀየር፣ የክብ/አራት ማዕዘን ቅርጽ)።</string>
-    <string name="whats_new_widgets_title">2 ዊጅቶች ታክለዋል</string>
-    <string name="whats_new_widgets_desc">የቀጥታ ኦዲዮ፣ ካሜራ እና አቅጣጫ መቀያየሪያዎች ያሏቸው 1×1 ፈጣን ቅጂ እና 1×2 የመቆጣጠሪያ ማዕከል ዊጅቶች ታክለዋል።</string>
-    <string name="whats_new_fixes_title">አነስተኛ የሳንካ ጥገናዎች</string>
-    <string name="whats_new_fixes_desc">የተለየ የስክሪን ቀረጻ መገናኛ፣ የተመሳሰለ የቀጥታ ካሜራ ሁኔታ እና የመረጋጋት ማሻሻያዎች።</string>
+    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_glass_title">Liquid-Glass UI እና ብጁ የማስቀመጫ አቃፊ</string>
+    <string name="whats_new_glass_desc">መተግበሪያው፣ መገናኛዎች፣ ተንሳፋፊ መቆጣጠሪያዎች እና የብሩሽ መሳሪያ አሞሌ በቀዝቃዛ መስታወት እና በAndroid 12+ ብዥታ፣ በ40dp ክብ አረፋ እና በራስጌ ውስጥ በሚታይ ብጁ የመቅጃ ቦታ ተዘምነዋል።</string>
+    <string name="whats_new_engine_title">ተለዋዋጭ FPS፣ ቢትሬት እና የቀረጻ ማስተካከያዎች</string>
+    <string name="whats_new_engine_desc">DYN FPS (እስከ ስክሪን ከፍተኛ Hz)፣ DYN ቢትሬት (እስከ 48 Mbps) እና 4M–32M ታክለዋል፤ የድምጽ-ቪዲዮ ማመሳሰል፣ የጥራት ልኬት እና የዝቅተኛ FPS መቀነስ ተስተካክለዋል።</string>
+    <string name="whats_new_controls_title">ብልህ አረፋ፣ ብሩሽ እና ማሳወቂያዎች</string>
+    <string name="whats_new_controls_desc">ሲበራ ሁልጊዜ ዝግጁ ተንሳፋፊ አረፋ፣ እውነተኛ የAndroid ማሳወቂያ አዝራሮች (መደበቅ ሁኔታ ይቆያል)፣ እና ራስ-ሰር የሚከደኑ የብሩሽ Move/Cursor ሁነታዎች ከሚሸበለል ስክሪን ጋር።</string>
     <string name="whats_new_btn">ገባኝ</string>
 </resources>

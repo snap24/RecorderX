@@ -28,6 +28,7 @@
     <string name="audio_quality_label">KUALITAS AUDIO</string>
     
     <string name="naming_template_label">TEMPLAT NAMA</string>
+    <string name="save_location_label">LOKASI REKAMAN</string>
 
     <string-array name="resolution_options">
         <item>ASLI</item>
@@ -164,12 +165,12 @@
     <string name="toast_camera_off">Hamparan Kamera: NONAKTIF</string>
     <string name="toast_camera_armed">Kamera: AKTIF (Mulai saat merekam)</string>
     <string name="whats_new_title">YANG BARU</string>
-    <string name="whats_new_version">v3.1.1</string>
-    <string name="whats_new_facecam_title">Menambahkan Face Cam</string>
-    <string name="whats_new_facecam_desc">Tahan 2 detik pada ikon kamera di gelembung untuk setelan kamera (ganti depan/belakang, ubah ukuran, bentuk bulat/persegi).</string>
-    <string name="whats_new_widgets_title">Menambahkan 2 Widget</string>
-    <string name="whats_new_widgets_desc">Menambahkan widget Rekam Cepat 1×1 &amp; Pusat Kontrol 1×2 dengan tombol langsung audio, kamera, dan orientasi.</string>
-    <string name="whats_new_fixes_title">Perbaikan Bug Minor</string>
-    <string name="whats_new_fixes_desc">Dialog tangkapan layar terisolasi, status kamera langsung yang disinkronkan, dan peningkatan stabilitas.</string>
+    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_glass_title">UI Liquid-Glass &amp; Folder Simpan Kustom</string>
+    <string name="whats_new_glass_desc">Desain baru kaca buram untuk aplikasi, dialog, kontrol melayang &amp; bilah kuas dengan blur Android 12+, gelembung ringkas 40dp, serta pemilih lokasi rekam di bar atas.</string>
+    <string name="whats_new_engine_title">FPS &amp; Bitrate Dinamis + Perbaikan Rekam</string>
+    <string name="whats_new_engine_desc">Menambah DYN FPS (hingga Hz maks layar), DYN Bitrate (hingga 48 Mbps), dan 4M–32M manual; memperbaiki sinkronisasi audio-video, penskalaan resolusi, dan drop FPS rendah.</string>
+    <string name="whats_new_controls_title">Gelembung, Kuas &amp; Notifikasi Lebih Cerdas</string>
+    <string name="whats_new_controls_desc">Gelembung standby selalu aktif saat dihidupkan, tombol notifikasi Android asli (menjaga status Sembunyikan), serta mode Move/Cursor kuas otomatis menutup agar layar bisa digulir.</string>
     <string name="whats_new_btn">MENGERTI</string>
 </resources>

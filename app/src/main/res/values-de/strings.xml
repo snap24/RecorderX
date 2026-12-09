@@ -28,6 +28,7 @@
     <string name="audio_quality_label">AUDIOQUALITÄT</string>
     
     <string name="naming_template_label">DATEINAMEN-VORLAGE</string>
+    <string name="save_location_label">AUFNAHMEORT</string>
 
     <string-array name="resolution_options">
         <item>NATIV</item>
@@ -164,12 +165,12 @@
     <string name="toast_camera_off">Kamera-Overlay: AUS</string>
     <string name="toast_camera_armed">Kamera: EIN (Startet mit Aufnahme)</string>
     <string name="whats_new_title">WAS GIBT\'S NEUES</string>
-    <string name="whats_new_version">v3.1.1</string>
-    <string name="whats_new_facecam_title">Facecam hinzugefügt</string>
-    <string name="whats_new_facecam_desc">Kamerasymbol in der Blase 2 Sek. gedrückt halten für Kameraeinstellungen (vorne/hinten wechseln, Größe ändern, Kreis-/Rechteckform).</string>
-    <string name="whats_new_widgets_title">2 Widgets hinzugefügt</string>
-    <string name="whats_new_widgets_desc">1×1 Schnellaufnahme &amp; 1×2 Kontrollzentrum Widgets mit Live-Umschaltern für Audio, Kamera und Ausrichtung hinzugefügt.</string>
-    <string name="whats_new_fixes_title">Kleinere Fehlerbehebungen</string>
-    <string name="whats_new_fixes_desc">Isolierter Bildschirmaufnahme-Dialog, synchronisierter Live-Kamerastatus und Stabilitätsverbesserungen.</string>
+    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_glass_title">Liquid-Glass-UI &amp; eigener Speicherordner</string>
+    <string name="whats_new_glass_desc">App, Dialoge, schwebende Steuerung und Pinselleiste im Milchglas-Look mit Android 12+ Unschärfe, kompakte 40dp-Blase und eigener Aufnahmeordner in der Kopfzeile.</string>
+    <string name="whats_new_engine_title">Dynamische FPS, Bitrate &amp; Aufnahme-Fixes</string>
+    <string name="whats_new_engine_desc">Neu: DYN FPS (bis zur max. Display-Hz-Rate), DYN Bitrate (bis 48 Mbps) und 4M–32M; Audio-Video-Asynchronität, Auflösungsskalierung und FPS-Einbrüche behoben.</string>
+    <string name="whats_new_controls_title">Smartere Blase, Pinsel &amp; Benachrichtigungen</string>
+    <string name="whats_new_controls_desc">Dauerhafte Standby-Blase bei Aktivierung, native Android-Benachrichtigungsbuttons (merkt sich Ausblenden) sowie automatisch andockende Move/Cursor-Modi mit Scroll-Durchlass.</string>
     <string name="whats_new_btn">VERSTANDEN</string>
 </resources>

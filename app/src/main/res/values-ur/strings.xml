@@ -28,6 +28,7 @@
     <string name="audio_quality_label">آڈیو کوالٹی</string>
     
     <string name="naming_template_label">آؤٹ پٹ ٹیمپلیٹ</string>
+    <string name="save_location_label">ریکارڈنگ کا مقام</string>
 
     <string-array name="resolution_options">
         <item>اصلی</item>
@@ -164,12 +165,12 @@
     <string name="toast_camera_off">کیمرہ اوورلے: آف</string>
     <string name="toast_camera_armed">کیمرہ: آن (ریکارڈنگ کے ساتھ شروع ہوگا)</string>
     <string name="whats_new_title">نیا کیا ہے</string>
-    <string name="whats_new_version">v3.1.1</string>
-    <string name="whats_new_facecam_title">فیس کیم شامل کیا گیا</string>
-    <string name="whats_new_facecam_desc">کیمرہ سیٹنگز کے لیے ببل میں کیمرہ آئیکن کو 2 سیکنڈ تک دبائے رکھیں (سامنے/پیچھے تبدیل کریں، سائز بدلیں، دائرہ/مستطیل شکل)۔</string>
-    <string name="whats_new_widgets_title">2 وجیٹس شامل کیے گئے</string>
-    <string name="whats_new_widgets_desc">لائیو آڈیو، کیمرہ اور سمت ٹوگلز کے ساتھ 1×1 فوری ریکارڈ اور 1×2 کنٹرول سینٹر وجیٹس شامل کیے گئے۔</string>
-    <string name="whats_new_fixes_title">معمولی کیڑے ٹھیک کیے گئے</string>
-    <string name="whats_new_fixes_desc">الگ اسکرین کیپچر ڈائیلاگ، سنکرونائزڈ لائیو کیمرہ اسٹیٹس اور استحکام میں بہتری۔</string>
+    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_glass_title">لکوئڈ گلاس UI اور کسٹم محفوظ فولڈر</string>
+    <string name="whats_new_glass_desc">ایپ، ڈائیلاگز، فلوٹنگ ببل اور برش بار کو Android 12+ بلر کے ساتھ فروسٹڈ گلاس لک، چھوٹا 40dp ببل اور ہیڈر میں نظر آنے والی کسٹم ریکارڈنگ لوکیشن کے ساتھ اپ ڈیٹ کیا گیا۔</string>
+    <string name="whats_new_engine_title">ڈائنامک FPS، بٹ ریٹ اور ریکارڈنگ اصلاحات</string>
+    <string name="whats_new_engine_desc">DYN FPS (اسکرین کی زیادہ سے زیادہ Hz تک)، DYN Bitrate (48 Mbps تک) اور 4M–32M شامل؛ آڈیو ویڈیو سنک، ریزولوشن اسکیلنگ اور کم FPS کے مسائل حل کر دیے گئے۔</string>
+    <string name="whats_new_controls_title">سمارٹ ببل، برش اور نوٹیفکیشنز</string>
+    <string name="whats_new_controls_desc">آن ہونے پر ہمیشہ موجود اسٹینڈ بائی ببل، اصل Android نوٹیفکیشن بٹنز (ایپ کھولنے پر بھی Hide حالت برقرار رہتی ہے) اور اسکرول کی سہولت کے ساتھ آٹو ڈوک Move/Cursor۔</string>
     <string name="whats_new_btn">سمجھ گیا</string>
 </resources>

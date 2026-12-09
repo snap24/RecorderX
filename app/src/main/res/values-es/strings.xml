@@ -28,6 +28,7 @@
     <string name="audio_quality_label">CALIDAD DE AUDIO</string>
     
     <string name="naming_template_label">PLANTILLA DE NOMBRE</string>
+    <string name="save_location_label">UBICACIÓN DE GRABACIÓN</string>
 
     <string-array name="resolution_options">
         <item>NATIVA</item>
@@ -164,12 +165,12 @@
     <string name="toast_camera_off">Superposición de cámara: DESACTIVADA</string>
     <string name="toast_camera_armed">Cámara: ACTIVADA (Inicia con la grabación)</string>
     <string name="whats_new_title">NOVEDADES</string>
-    <string name="whats_new_version">v3.1.1</string>
-    <string name="whats_new_facecam_title">Cámara facial añadida</string>
-    <string name="whats_new_facecam_desc">Mantén presionado 2 s el icono de cámara en la burbuja para ajustes (cambiar frontal/trasera, redimensionar, forma círculo/rect).</string>
-    <string name="whats_new_widgets_title">2 widgets añadidos</string>
-    <string name="whats_new_widgets_desc">Añadidos widgets 1×1 Grabación rápida y 1×2 Centro de control con controles en vivo de audio, cámara y orientación.</string>
-    <string name="whats_new_fixes_title">Corrección de errores menores</string>
-    <string name="whats_new_fixes_desc">Diálogo de captura de pantalla aislado, estado de cámara sincronizado en vivo y mejoras de estabilidad.</string>
+    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_glass_title">Interfaz Liquid-Glass y carpeta de guardado</string>
+    <string name="whats_new_glass_desc">App, diálogos, controles flotantes y pincel rediseñados en vidrio esmerilado con desenfoque Android 12+, burbuja compacta de 40dp y carpeta personalizada mostrada en la barra superior.</string>
+    <string name="whats_new_engine_title">FPS y Bitrate dinámicos + Correcciones clave</string>
+    <string name="whats_new_engine_desc">Añadidos DYN FPS (hasta el máximo Hz de tu pantalla), DYN Bitrate (hasta 48 Mbps) y pasos 4M–32M; corregidos el desfase de audio, escala de resolución y caídas de FPS.</string>
+    <string name="whats_new_controls_title">Burbuja, pincel y notificaciones mejoradas</string>
+    <string name="whats_new_controls_desc">Burbuja en espera siempre activa al habilitarse, botones nativos de notificación Android (mantienen Ocultar al abrir la app) y auto-ocultado en Move/Cursor con desplazamiento táctil.</string>
     <string name="whats_new_btn">ENTENDIDO</string>
 </resources>

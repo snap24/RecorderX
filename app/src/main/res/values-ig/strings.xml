@@ -28,6 +28,7 @@
     <string name="audio_quality_label">NKECHỊ AUDIO</string>
     
     <string name="naming_template_label">NTỤZI NÀ AHA</string>
+    <string name="save_location_label">EBE NCHEKWA RỊKỌDỤ</string>
 
     <string-array name="resolution_options">
         <item>NATIVE</item>
@@ -164,12 +165,12 @@
     <string name="toast_camera_off">Mkpuchi Igwefoto: GBANYỤỌ</string>
     <string name="toast_camera_armed">Igwefoto: GBANYE (Na-amalite na ndekọ)</string>
     <string name="whats_new_title">IHE ỌHỤRỤ</string>
-    <string name="whats_new_version">v3.1.1</string>
-    <string name="whats_new_facecam_title">A Gbakwunyere Igwefoto Ihu</string>
-    <string name="whats_new_facecam_desc">Jide akara ngosi igwefoto na afụfa maka sekọnd 2 maka ntọala igwefoto (gbanwee ihu/azụ, gbanwee nha, ọdịdị gburugburu/rektangulu).</string>
-    <string name="whats_new_widgets_title">A Gbakwunyere Wijetị 2</string>
-    <string name="whats_new_widgets_desc">A gbakwunyere wijetị 1×1 Ndekọ Ọsọ &amp; 1×2 Ebe Njikwa nwere mgbanwe ọdịyo, igwefoto na nhazi ihuenyo.</string>
-    <string name="whats_new_fixes_title">Mmezi Nsogbu Dị Nta</string>
-    <string name="whats_new_fixes_desc">Mkparịta ụka njide ihuenyo dịpụrụ adịpụ, ọnọdụ igwefoto na-arụkọ ọrụ ọnụ, na nkwalite nkwụsi ike.</string>
+    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_glass_title">Liquid-Glass UI &amp; Nchekwa Faịlụ Pụrụ Iche</string>
+    <string name="whats_new_glass_desc">Emegharịrị ngwa, windo na ngwaọrụ n\'ụdị enyo nwere Android 12+ blur, obere bọọlụ 40dp, na nhọrọ ebe nchekwa vidiyo nke pụtara n\'elu.</string>
+    <string name="whats_new_engine_title">DYN FPS, Bitrate &amp; Ndozi Ndị Isi Ndekọ</string>
+    <string name="whats_new_engine_desc">Etinyere DYN FPS (ruo Hz kachasị elu nke ihuenyo), DYN Bitrate (ruo 48 Mbps) na 4M–32M; edoziwokwa nhazi ụda na vidiyo, mkpebi ihuenyo na mbelata FPS.</string>
+    <string name="whats_new_controls_title">Bọọlụ, Brọsh &amp; Nkwupụta Ka Mma</string>
+    <string name="whats_new_controls_desc">Bọọlụ nchebe mgbe ọ na-agbanye, bọtịnụ ngosi Android n\'ezie (na-echekwa ọnọdụ Zoo), na Move/Cursor na-emechi onwe ha ka e nwee ike ịgagharị na ihuenyo.</string>
     <string name="whats_new_btn">AGHỌTARA M</string>
 </resources>

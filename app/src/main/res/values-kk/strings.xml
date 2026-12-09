@@ -28,6 +28,7 @@
     <string name="audio_quality_label">ДЫБЫС САПАСЫ</string>
     
     <string name="naming_template_label">ААТ ҮЛГІСІ</string>
+    <string name="save_location_label">ЖАЗБА ОРНЫ</string>
 
     <string-array name="resolution_options">
         <item>ТҮПНҰСҚА</item>
@@ -164,12 +165,12 @@
     <string name="toast_camera_off">Камера қабаты: ӨШІРУЛІ</string>
     <string name="toast_camera_armed">Камера: ҚОСУЛЫ (Жазумен бірге басталады)</string>
     <string name="whats_new_title">ЖАҢАЛЫҚТАР</string>
-    <string name="whats_new_version">v3.1.1</string>
-    <string name="whats_new_facecam_title">Face Cam қосылды</string>
-    <string name="whats_new_facecam_desc">Камера параметрлерін ашу үшін көпіршіктегі камера белгішесін 2 секунд басып тұрыңыз (алдыңғы/артқы ауыстыру, өлшемін өзгерту, дөңгелек/тіктөртбұрыш пішіні).</string>
-    <string name="whats_new_widgets_title">2 виджет қосылды</string>
-    <string name="whats_new_widgets_desc">Аудио, камера және бағытты жылдам ауыстыратын 1×1 Жылдам жазу және 1×2 Басқару орталығы виджеттері қосылды.</string>
-    <string name="whats_new_fixes_title">Шағын қателерді түзету</string>
-    <string name="whats_new_fixes_desc">Экранды түсіру диалогы оқшауланды, нақты уақыттағы камера күйі синхрондалды және тұрақтылық арттырылды.</string>
+    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_glass_title">Liquid-Glass UI және сақтау қалтасы</string>
+    <string name="whats_new_glass_desc">Қолданба, диалогтар, қалқымалы батырмалар және қылқалам панелі Android 12+ бұлыңғырымен күңгірт әйнек стилінде жаңартылды, шағын 40dp көпіршік және жоғарғы жолақта жазу қалтасын таңдау қосылды.</string>
+    <string name="whats_new_engine_title">Динамикалық FPS, битрейт және түзетулер</string>
+    <string name="whats_new_engine_desc">DYN FPS (экранның макс. Hz дейін), DYN Bitrate (48 Mbps дейін) және 4M–32M қосылды; дыбыс пен бейне синхрондауы, ажыратымдылық және төмен FPS түзетілді.</string>
+    <string name="whats_new_controls_title">Ақылды көпіршік, қылқалам және хабарламалар</string>
+    <string name="whats_new_controls_desc">Қосылғанда тұрақты күту көпіршігі, Android хабарлама батырмалары (ашқанда Жасыру күйін сақтайды) және айналдырылатын экранмен авто-жабылатын Move/Cursor.</string>
     <string name="whats_new_btn">ТҮСІНІКТІ</string>
 </resources>

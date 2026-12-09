@@ -28,6 +28,7 @@
     <string name="audio_quality_label">QUALITÀ AUDIO</string>
     
     <string name="naming_template_label">MODELLO NOME</string>
+    <string name="save_location_label">POSIZIONE DI REGISTRAZIONE</string>
 
     <string-array name="resolution_options">
         <item>NATIVA</item>
@@ -164,12 +165,12 @@
     <string name="toast_camera_off">Overlay fotocamera: DISATTIVO</string>
     <string name="toast_camera_armed">Fotocamera: ATTIVA (Si avvia con la registrazione)</string>
     <string name="whats_new_title">NOVITÀ</string>
-    <string name="whats_new_version">v3.1.1</string>
-    <string name="whats_new_facecam_title">Aggiunta Face Cam</string>
-    <string name="whats_new_facecam_desc">Tieni premuta l\'icona della fotocamera nella bolla per 2 sec per le impostazioni (fronte/retro, ridimensiona, forma cerchio/rett).</string>
-    <string name="whats_new_widgets_title">Aggiunti 2 widget</string>
-    <string name="whats_new_widgets_desc">Aggiunti widget 1×1 Registrazione rapida e 1×2 Centro di controllo con controlli live per audio, fotocamera e orientamento.</string>
-    <string name="whats_new_fixes_title">Correzioni di bug minori</string>
-    <string name="whats_new_fixes_desc">Finestra di acquisizione schermo isolata, stato live della fotocamera sincronizzato e miglioramenti della stabilità.</string>
+    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_glass_title">UI Liquid-Glass e cartella personalizzata</string>
+    <string name="whats_new_glass_desc">App, dialoghi, controlli flottanti e barra pennello ridisegnati in vetro satinato con sfocatura Android 12+, bolla compatta da 40dp e percorso di salvataggio nell\'intestazione.</string>
+    <string name="whats_new_engine_title">FPS/Bitrate dinamici e fix registrazione</string>
+    <string name="whats_new_engine_desc">Aggiunti DYN FPS (fino agli Hz massimi), DYN Bitrate (fino a 48 Mbps) e 4M–32M; risolti fuori sincrono audio-video, scaling della risoluzione e cali di FPS.</string>
+    <string name="whats_new_controls_title">Bolla, pennello e notifiche più intelligenti</string>
+    <string name="whats_new_controls_desc">Bolla standby sempre attiva se abilitata, veri pulsanti di notifica Android (mantiene lo stato Nascondi all\'apertura) e Move/Cursor con chiusura automatica e schermo scorrevole.</string>
     <string name="whats_new_btn">CAPITO</string>
 </resources>

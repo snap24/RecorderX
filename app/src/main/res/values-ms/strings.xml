@@ -28,6 +28,7 @@
     <string name="audio_quality_label">KUALITI AUDIO</string>
     
     <string name="naming_template_label">TEMPLAT NAMA</string>
+    <string name="save_location_label">LOKASI RAKAMAN</string>
 
     <string-array name="resolution_options">
         <item>ASAL</item>
@@ -164,12 +165,12 @@
     <string name="toast_camera_off">Hamparan Kamera: PADAM</string>
     <string name="toast_camera_armed">Kamera: HIDUP (Bermula bersama rakaman)</string>
     <string name="whats_new_title">APA YANG BAHARU</string>
-    <string name="whats_new_version">v3.1.1</string>
-    <string name="whats_new_facecam_title">Menambah Face Cam</string>
-    <string name="whats_new_facecam_desc">Tekan 2 saat pada ikon kamera dalam gelembung untuk tetapan kamera (tukar depan/belakang, saiz semula, bentuk bulat/segi empat tepat).</string>
-    <string name="whats_new_widgets_title">Menambah 2 Widget</string>
-    <string name="whats_new_widgets_desc">Menambah widget Rakam Pantas 1×1 &amp; Pusat Kawalan 1×2 dengan togol langsung audio, kamera dan orientasi.</string>
-    <string name="whats_new_fixes_title">Pembetulan Pepijat Kecil</string>
-    <string name="whats_new_fixes_desc">Dialog tangkapan skrin diasingkan, status kamera langsung diselaraskan dan kestabilan ditingkatkan.</string>
+    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_glass_title">UI Liquid-Glass &amp; Folder Simpan Tersuai</string>
+    <string name="whats_new_glass_desc">Rekaan kaca beku baharu dengan kabur Android 12+ untuk aplikasi, dialog, kawalan terapung &amp; bar berus, gelembung padat 40dp dan lokasi rakaman tersuai di pengepala.</string>
+    <string name="whats_new_engine_title">FPS &amp; Bitrate Dinamik + Pembaikan Rakaman</string>
+    <string name="whats_new_engine_desc">Ditambah DYN FPS (sehingga Hz maksimum paparan), DYN Bitrate (sehingga 48 Mbps) dan 4M–32M; membaiki selari audio-video, skala resolusi dan kejatuhan FPS rendah.</string>
+    <string name="whats_new_controls_title">Gelembung, Berus &amp; Notifikasi Lebih Pintar</string>
+    <string name="whats_new_controls_desc">Gelembung sedia sentiasa aktif bila dihidupkan, butang notifikasi Android sebenar (mengekalkan status Sembunyi bila buka aplikasi) dan Move/Cursor auto-dok dengan tatalan skrin.</string>
     <string name="whats_new_btn">FAHAM</string>
 </resources>

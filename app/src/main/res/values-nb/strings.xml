@@ -28,6 +28,7 @@
     <string name="audio_quality_label">LYDKVALITET</string>
     
     <string name="naming_template_label">NAVREMULER</string>
+    <string name="save_location_label">OPPTAKSPLASSERING</string>
 
     <string-array name="resolution_options">
         <item>NATIV</item>
@@ -164,12 +165,12 @@
     <string name="toast_camera_off">Kameraoverlegg: AV</string>
     <string name="toast_camera_armed">Kamera: PÅ (Starter med opptak)</string>
     <string name="whats_new_title">HVA ER NYTT</string>
-    <string name="whats_new_version">v3.1.1</string>
-    <string name="whats_new_facecam_title">Lagt til Face Cam</string>
-    <string name="whats_new_facecam_desc">Hold kameraikonet i boblen i 2 sek for kamerainnstillinger (bytt foran/bak, endre størrelse, sirkel/rektangel).</string>
-    <string name="whats_new_widgets_title">Lagt til 2 widgeter</string>
-    <string name="whats_new_widgets_desc">Lagt til 1×1 Hurtigopptak og 1×2 Kontrollsenter widgeter med direktebrytere for lyd, kamera og retning.</string>
-    <string name="whats_new_fixes_title">Mindre feilrettinger</string>
-    <string name="whats_new_fixes_desc">Isolert skjermopptaksdialog, synkronisert live-kamerastatus og stabilitetsforbedringer.</string>
+    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_glass_title">Liquid-Glass UI og egen lagringsmappe</string>
+    <string name="whats_new_glass_desc">Nydesignet app, dialoger, flytende kontroller og pensellinje i frostet glass med Android 12+-uskarphet, kompakt 40dp-boble og valgfri opptaksmappe vist i topplinjen.</string>
+    <string name="whats_new_engine_title">Dynamisk FPS, bitrate og opptaksfikser</string>
+    <string name="whats_new_engine_desc">Lagt til DYN FPS (opptil skjermens maks Hz), DYN Bitrate (opptil 48 Mbps) og 4M–32M; fikset lyd-video-synk, oppløsningsskalering og lave FPS-fall.</string>
+    <string name="whats_new_controls_title">Smartere boble, pensel og varsler</string>
+    <string name="whats_new_controls_desc">Alltid-på hvileboble når aktivert, ekte Android-varslingsknapper (beholder Skjul-status ved åpning av app) og auto-dokkende Move/Cursor med rullbar skjerm.</string>
     <string name="whats_new_btn">FORSTÅTT</string>
 </resources>

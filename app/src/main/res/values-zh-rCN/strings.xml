@@ -28,6 +28,7 @@
     <string name="audio_quality_label">音质设定</string>
     
     <string name="naming_template_label">文件名模板</string>
+    <string name="save_location_label">录制保存位置</string>
 
     <string-array name="resolution_options">
         <item>原生</item>
@@ -164,12 +165,12 @@
     <string name="toast_camera_off">摄像头画面：关闭</string>
     <string name="toast_camera_armed">摄像头：开启（随录屏一同启动）</string>
     <string name="whats_new_title">更新内容</string>
-    <string name="whats_new_version">v3.1.1</string>
-    <string name="whats_new_facecam_title">新增人脸出镜</string>
-    <string name="whats_new_facecam_desc">长按悬浮球中的相机图标 2 秒即可打开相机设置（前后摄切换、调整大小、圆形/矩形）。</string>
-    <string name="whats_new_widgets_title">新增 2 个桌面微件</string>
-    <string name="whats_new_widgets_desc">新增 1×1 快捷录屏与 1×2 控制中心桌面微件，支持实时切换音频、摄像头与屏幕方向。</string>
-    <string name="whats_new_fixes_title">问题修复与优化</string>
-    <string name="whats_new_fixes_desc">隔离屏幕录制确认对话框，同步实时摄像头状态，并提升整体稳定性。</string>
+    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_glass_title">液态玻璃 UI 与自定义保存目录</string>
+    <string name="whats_new_glass_desc">全新磨砂玻璃质感界面、弹窗、悬浮球与画笔栏（支持 Android 12+ 背景模糊），紧凑 40dp 圆形悬浮球，并在顶栏显示自定义录制保存目录。</string>
+    <string name="whats_new_engine_title">动态 FPS / 码率与核心录制修复</string>
+    <string name="whats_new_engine_desc">新增 DYN FPS（自适应屏幕最高刷新率）、DYN 码率（最高 48 Mbps）及 4M–32M 档位；修复音画不同步、跨设备分辨率缩放与低帧率掉帧问题。</string>
+    <string name="whats_new_controls_title">更智能的悬浮球、画笔与通知栏</string>
+    <string name="whats_new_controls_desc">开启后常驻待命悬浮球，改用原生 Android 通知按钮（打开应用保留隐藏状态），画笔移动与光标模式自动收起且支持底层屏幕滑动。</string>
     <string name="whats_new_btn">知道了</string>
 </resources>

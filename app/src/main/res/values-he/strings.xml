@@ -28,6 +28,7 @@
     <string name="audio_quality_label">איכות שמע</string>
     
     <string name="naming_template_label">תבנית שם</string>
+    <string name="save_location_label">מיקום ההקלטה</string>
 
     <string-array name="resolution_options">
         <item>מקורי</item>
@@ -164,12 +165,12 @@
     <string name="toast_camera_off">שכבת מצלמה: כבוי</string>
     <string name="toast_camera_armed">מצלמה: פועל (מתחיל עם ההקלטה)</string>
     <string name="whats_new_title">מה חדש</string>
-    <string name="whats_new_version">v3.1.1</string>
-    <string name="whats_new_facecam_title">נוספה מצלמת פנים</string>
-    <string name="whats_new_facecam_desc">החזק 2 שניות על סמל המצלמה בבועה להגדרות מצלמה (החלפת קדמית/אחורית, שינוי גודל, צורת עיגול/מלבן).</string>
-    <string name="whats_new_widgets_title">נוספו 2 ווידג\'טים</string>
-    <string name="whats_new_widgets_desc">נוספו ווידג\'טים של 1×1 הקלטה מהירה ו-1×2 מרכז בקרה עם מתגי שמע, מצלמה וכיוון חיים.</string>
-    <string name="whats_new_fixes_title">תיקוני באגים קלים</string>
-    <string name="whats_new_fixes_desc">דיאלוג לכידת מסך מבודד, סטטוס מצלמה חיה מסונכרן ושיפורי יציבות.</string>
+    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_glass_title">ממשק Liquid-Glass ותיקיית שמירה מותאמת</string>
+    <string name="whats_new_glass_desc">עיצוב זכוכית חלבית לאפליקציה, חלונות, פקדים צפים וסרגל מברשת עם טשטוש Android 12+, בועה עגולה 40dp ובחירת מיקום שמירה המוצג בכותרת.</string>
+    <string name="whats_new_engine_title">FPS וביטרייט דינמיים ותיקוני הקלטה</string>
+    <string name="whats_new_engine_desc">נוספו DYN FPS (עד קצב הרענון המרבי), DYN Bitrate (עד 48 Mbps) וטווח 4M–32M; תוקנו סנכרון שמע-וידאו, התאמת רזולוציה וירידות FPS.</string>
+    <string name="whats_new_controls_title">בועה חכמה, מברשת והתראות</string>
+    <string name="whats_new_controls_desc">בועת המתנה פעילה תמיד כשהיא מופעלת, כפתורי התראה מקוריים של Android (שומרים על מצב הסתרה בפתיחת האפליקציה) ומצבי Move/Cursor הנצמדים אוטומטית עם גלילה.</string>
     <string name="whats_new_btn">הבנתי</string>
 </resources>

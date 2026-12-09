@@ -28,6 +28,7 @@
     <string name="audio_quality_label">LYDKVALITET</string>
     
     <string name="naming_template_label">NAVNESKABLON</string>
+    <string name="save_location_label">OPTAGELSESPLACERING</string>
 
     <string-array name="resolution_options">
         <item>NATIV</item>
@@ -164,12 +165,12 @@
     <string name="toast_camera_off">Kameraoverlejring: FRA</string>
     <string name="toast_camera_armed">Kamera: TIL (Starter med optagelse)</string>
     <string name="whats_new_title">HVAD ER NYT</string>
-    <string name="whats_new_version">v3.1.1</string>
-    <string name="whats_new_facecam_title">Tilføjet Face Cam</string>
-    <string name="whats_new_facecam_desc">Hold kameraikonet i boblen nede i 2 sek for kameraindstillinger (skift for/bag, tilpas størrelse, form cirkel/rektangel).</string>
-    <string name="whats_new_widgets_title">Tilføjet 2 widgets</string>
-    <string name="whats_new_widgets_desc">Tilføjet 1×1 Hurtig optagelse &amp; 1×2 Kontrolcenter widgets med live-knapper til lyd, kamera og orientering.</string>
-    <string name="whats_new_fixes_title">Mindre fejlrettelser</string>
-    <string name="whats_new_fixes_desc">Isoleret skærmoptagelsesdialog, synkroniseret live-kamerastatus og stabilitetsforbedringer.</string>
+    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_glass_title">Liquid-Glass UI og valgfri gemmemappe</string>
+    <string name="whats_new_glass_desc">Nydesignet app, dialoger, flydende kontroller og penselværktøj i matglas med Android 12+-sløring, kompakt 40dp boble og valgfri optagelsesmappe vist øverst.</string>
+    <string name="whats_new_engine_title">Dynamisk FPS, bitrate og optagelsesrettelser</string>
+    <string name="whats_new_engine_desc">Tilføjet DYN FPS (op til skærmens maks. Hz), DYN Bitrate (op til 48 Mbps) og 4M–32M; rettet lyd/video-synkronisering, opløsningsskalering og lave FPS-fald.</string>
+    <string name="whats_new_controls_title">Smartere boble, pensel og notifikationer</string>
+    <string name="whats_new_controls_desc">Altid-tændt standby-boble når aktiveret, ægte Android-notifikationsknapper (bevarer Skjul-tilstand ved app-åbning) og auto-dockende Move/Cursor med rulbar skærm.</string>
     <string name="whats_new_btn">FORSTÅET</string>
 </resources>

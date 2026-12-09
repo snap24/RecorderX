@@ -28,6 +28,7 @@
     <string name="audio_quality_label">ऑडिओ गुणवत्ता</string>
     
     <string name="naming_template_label">आउटपुट टेम्पलेट</string>
+    <string name="save_location_label">रेकॉर्डिंग स्थान</string>
 
     <string-array name="resolution_options">
         <item>मूळ</item>
@@ -164,12 +165,12 @@
     <string name="toast_camera_off">कॅमेरा ओव्हरले: बंद</string>
     <string name="toast_camera_armed">कॅमेरा: सुरू (रेकॉर्डिंगसह सुरू होईल)</string>
     <string name="whats_new_title">नवीन काय आहे</string>
-    <string name="whats_new_version">v3.1.1</string>
-    <string name="whats_new_facecam_title">फेस कॅम जोडले</string>
-    <string name="whats_new_facecam_desc">कॅमेरा सेटिंग्जसाठी बबलमधील कॅमेरा चिन्हावर 2 सेकंद दाबून ठेवा (समोरचा/मागील बदला, आकार बदला, वर्तुळ/आयात आकार)।</string>
-    <string name="whats_new_widgets_title">2 विजेट्स जोडले</string>
-    <string name="whats_new_widgets_desc">लाइव्ह ऑडिओ, कॅमेरा आणि ओरिएंटेशन टॉगलसह 1×1 जलद रेकॉर्ड आणि 1×2 नियंत्रण केंद्र विजेट्स जोडले.</string>
-    <string name="whats_new_fixes_title">लहान दोष निराकरणे</string>
-    <string name="whats_new_fixes_desc">स्वतंत्र स्क्रीन कॅप्चर संवाद, सिंक्रोनाइझ केलेले थेट कॅमेरा स्थिती आणि स्थिरता सुधारणा.</string>
+    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_glass_title">लिक्विड-ग्लास UI आणि कस्टम सेव्ह फोल्डर</string>
+    <string name="whats_new_glass_desc">अॅप, डायलॉग्स, फ्लोटिंग बबल आणि ब्रश टूलबारला Android 12+ ब्लरसह फ्रॉस्टेड ग्लास लूक, कॉम्पॅक्ट 40dp बबल आणि हेडरमध्ये दिसणारे कस्टम रेकॉर्डिंग लोकेशन जोडले.</string>
+    <string name="whats_new_engine_title">डायनॅमिक FPS, बिटरेट आणि रेकॉर्डिंग सुधारणा</string>
+    <string name="whats_new_engine_desc">DYN FPS (डिस्प्लेच्या कमाल Hz पर्यंत), DYN बिटरेट (48 Mbps पर्यंत) आणि 4M–32M जोडले; ऑडिओ-व्हिडिओ सिंक, रिझोल्यूशन स्केलिंग आणि लो-FPS ड्रॉप्स दुरुस्त केले.</string>
+    <string name="whats_new_controls_title">स्मार्ट बबल, ब्रश आणि नोटिफिकेशन्स</string>
+    <string name="whats_new_controls_desc">चालू असताना कायम स्टँडबाय बबल, खरी Android नोटिफिकेशन बटणे (अॅप उघडल्यावरही Hide स्थिती टिकते) आणि स्क्रोल करण्यायोग्य स्क्रीनसह ऑटो-डॉक Move/Cursor.</string>
     <string name="whats_new_btn">समजले</string>
 </resources>

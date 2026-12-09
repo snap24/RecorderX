@@ -28,6 +28,7 @@
     <string name="audio_quality_label">АУДИО ЧАНАР</string>
     
     <string name="naming_template_label">НЭРИЙН ЗАНГИЛАА</string>
+    <string name="save_location_label">БИЧЛЭГ ХАДГАЛАХ БАЙРШИЛ</string>
 
     <string-array name="resolution_options">
         <item>АНХНЫ</item>
@@ -164,12 +165,12 @@
     <string name="toast_camera_off">Камер давхарга: УНТРААЛТТАЙ</string>
     <string name="toast_camera_armed">Камер: АСААЛТТАЙ (Бичлэг эхлэх үед эхэлнэ)</string>
     <string name="whats_new_title">ШИНЭ БОЛОМЖУУД</string>
-    <string name="whats_new_version">v3.1.1</string>
-    <string name="whats_new_facecam_title">Face Cam нэмэгдсэн</string>
-    <string name="whats_new_facecam_desc">Камерын тохиргоог нээхийн тулд бөмбөлөг дээрх камерын дүрсийг 2 сек удаан дарна уу (урд/арын камер солих, хэмжээ өөрчлөх, дугуй/тэгш өнцөгт хэлбэр).</string>
-    <string name="whats_new_widgets_title">2 виджет нэмэгдсэн</string>
-    <string name="whats_new_widgets_desc">Шууд аудио, камер болон дэлгэцийн байрлал шилжүүлэх 1×1 Хурдан бичлэг &amp; 1×2 Удирдлагын төв виджетүүд нэмэгдсэн.</string>
-    <string name="whats_new_fixes_title">Жижиг алдааны засалтууд</string>
-    <string name="whats_new_fixes_desc">Дэлгэц бичих диалогийг тусгаарлаж, шууд камерын төлөвийг синхрончилж, тогтвортой байдлыг сайжруулсан.</string>
+    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_glass_title">Liquid-Glass UI ба хадгалах хавтас</string>
+    <string name="whats_new_glass_desc">Апп, цонх, хөвөгч удирдлага болон бийрийн самбарыг Android 12+ бүрсийлттэй царцсан шилэн загвараар шинэчилж, жижиг 40dp бөмбөлөг ба дээд хэсэгт бичлэгийн хавтас нэмлээ.</string>
+    <string name="whats_new_engine_title">Динамик FPS, битрейт ба бичлэгийн засвар</string>
+    <string name="whats_new_engine_desc">DYN FPS (дэлгэцийн дээд Hz хүртэл), DYN Bitrate (48 Mbps хүртэл) ба 4M–32M нэмэгдлээ; дуу-дүрсний зөрүү, нягтрал болон бага FPS уналтыг зассан.</string>
+    <string name="whats_new_controls_title">Ухаалаг бөмбөлөг, бийр ба мэдэгдэл</string>
+    <string name="whats_new_controls_desc">Асаалттай үед байнгын бэлэн бөмбөлөг, жинхэнэ Android мэдэгдлийн товчууд (апп нээхэд Нуух төлөвийг хадгална) ба гүйлгэх боломжтой авто-нуугдах Move/Cursor.</string>
     <string name="whats_new_btn">ОЙЛГОЛОО</string>
 </resources>

@@ -28,6 +28,7 @@
     <string name="audio_quality_label">JAKOŚĆ DŹWIĘKU</string>
     
     <string name="naming_template_label">SZABLON NAZWY</string>
+    <string name="save_location_label">LOKALIZACJA NAGRAŃ</string>
 
     <string-array name="resolution_options">
         <item>NATYWNA</item>
@@ -164,12 +165,12 @@
     <string name="toast_camera_off">Nakładka kamery: WYŁ.</string>
     <string name="toast_camera_armed">Kamera: WŁ. (Uruchamia się wraz z nagrywaniem)</string>
     <string name="whats_new_title">CO NOWEGO</string>
-    <string name="whats_new_version">v3.1.1</string>
-    <string name="whats_new_facecam_title">Dodano Face Cam</string>
-    <string name="whats_new_facecam_desc">Przytrzymaj ikonę kamery w bąblu przez 2 s, aby otworzyć ustawienia (przełączanie przód/tył, rozmiar, kształt koło/prostokąt).</string>
-    <string name="whats_new_widgets_title">Dodano 2 widżety</string>
-    <string name="whats_new_widgets_desc">Dodano widżety 1×1 Szybkie nagrywanie i 1×2 Centrum sterowania z przełącznikami dźwięku, kamery i orientacji.</string>
-    <string name="whats_new_fixes_title">Drobne poprawki błędów</string>
-    <string name="whats_new_fixes_desc">Odizolowane okno dialogowe przechwytywania ekranu, zsynchronizowany stan kamery na żywo i ulepszenia stabilności.</string>
+    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_glass_title">Interfejs Liquid-Glass i własny folder</string>
+    <string name="whats_new_glass_desc">Odświeżono aplikację, okna, pływające przyciski i przybornik pędzla w stylu matowego szkła z rozmyciem Androida 12+, dodano mały dymek 40dp oraz wybór folderu w nagłówku.</string>
+    <string name="whats_new_engine_title">Dynamiczne FPS, bitrate i poprawki nagrań</string>
+    <string name="whats_new_engine_desc">Dodano DYN FPS (do maks. Hz ekranu), DYN Bitrate (do 48 Mbps) i zakres 4M–32M; naprawiono synchronizację dźwięku z obrazem, skalowanie rozdzielczości i spadki FPS.</string>
+    <string name="whats_new_controls_title">Lepszy dymek, pędzel i powiadomienia</string>
+    <string name="whats_new_controls_desc">Stały dymek czuwania po włączeniu, prawdziwe przyciski powiadomień Androida (zachowują stan Ukryj po otwarciu aplikacji) oraz auto-chowanie Move/Cursor z przewijaniem ekranu.</string>
     <string name="whats_new_btn">ROZUMIEM</string>
 </resources>

@@ -28,6 +28,7 @@
     <string name="audio_quality_label">ශ්රව්ය ගුණාත්මකභාවය</string>
     
     <string name="naming_template_label">නම සැකිල්ල</string>
+    <string name="save_location_label">පටිගත කිරීමේ ස්ථානය</string>
 
     <string-array name="resolution_options">
         <item>මුල්</item>
@@ -164,12 +165,12 @@
     <string name="toast_camera_off">කැමරා ආවරණය: අක්‍රියයි</string>
     <string name="toast_camera_armed">කැමරාව: ක්‍රියාත්මකයි (පටිගත කිරීම සමඟ ආරම්භ වේ)</string>
     <string name="whats_new_title">අලුත් මොනවාද</string>
-    <string name="whats_new_version">v3.1.1</string>
-    <string name="whats_new_facecam_title">ෆේස් කැමරාව එක් කරන ලදී</string>
-    <string name="whats_new_facecam_desc">කැමරා සැකසුම් සඳහා බුබුලේ ඇති කැමරා අයිකනය තත්පර 2ක් ඔබාගෙන සිටින්න (ඉදිරිපස/පසුපස මාරු කිරීම, ප්‍රමාණය වෙනස් කිරීම, වෘත්ත/සෘජුකෝණාස්‍ර හැඩය).</string>
-    <string name="whats_new_widgets_title">විජට් 2ක් එක් කරන ලදී</string>
-    <string name="whats_new_widgets_desc">සජීවී ශ්‍රව්‍ය, කැමරා සහ දිශානති ටොගල සහිත 1×1 ඉක්මන් පටිගත කිරීම සහ 1×2 පාලන මධ්‍යස්ථාන විජට් එක් කරන ලදී.</string>
-    <string name="whats_new_fixes_title">සුළු දෝෂ නිවැරදි කිරීම්</string>
-    <string name="whats_new_fixes_desc">හුදකලා තිර ග්‍රහණ සංවාද කවුළුව, සමමුහුර්ත කළ සජීවී කැමරා තත්ත්වය සහ ස්ථාවරත්ව වැඩිදියුණු කිරීම්.</string>
+    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_glass_title">Liquid-Glass UI සහ අභිරුචි සුරැකුම් ෆෝල්ඩරය</string>
+    <string name="whats_new_glass_desc">Android 12+ බ්ලර් සමඟ යෙදුම, සංවාද, පාවෙන පාලන සහ බුරුසු තීරුව ෆ්‍රොස්ටඩ් වීදුරු ලෙස, කුඩා 40dp බුබුල සහ ශීර්ෂයේ පෙන්වන අභිරුචි පටිගත කිරීමේ ස්ථානය සමඟ යාවත්කාලීන කළා.</string>
+    <string name="whats_new_engine_title">ගතික FPS, Bitrate සහ පටිගත කිරීමේ දෝෂ නිවැරදි කිරීම්</string>
+    <string name="whats_new_engine_desc">DYN FPS (තිරයේ උපරිම Hz දක්වා), DYN Bitrate (48 Mbps දක්වා) සහ 4M–32M එක් කළා; ශ්‍රව්‍ය-දෘශ්‍ය සමමුහුර්ත දෝෂ, විභේදන පරිමාණය සහ අඩු FPS පහත වැටීම් නිවැරදි කළා.</string>
+    <string name="whats_new_controls_title">වඩා බුද්ධිමත් බුබුල, බුරුසුව සහ දැනුම්දීම්</string>
+    <string name="whats_new_controls_desc">සක්‍රිය විට නිරන්තර පොරොත්තු බුබුල, සැබෑ Android දැනුම්දීම් බොත්තම් (යෙදුම විවෘත කළත් Hide තත්ත්වය රැකගනී) සහ තිරය ස්ක්‍රෝල් කළ හැකි ස්වයං-සැඟවෙන Move/Cursor.</string>
     <string name="whats_new_btn">තේරුණා</string>
 </resources>

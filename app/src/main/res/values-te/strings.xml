@@ -28,6 +28,7 @@
     <string name="audio_quality_label">ఆడియో నాణ్యత</string>
     
     <string name="naming_template_label">అవుట్‌పుట్ టెంప్లేట్</string>
+    <string name="save_location_label">రికార్డింగ్ స్థానం</string>
 
     <string-array name="resolution_options">
         <item>నేటివ్</item>
@@ -164,12 +165,12 @@
     <string name="toast_camera_off">కెమెరా ఓవర్లే: ఆఫ్</string>
     <string name="toast_camera_armed">కెమెరా: ఆన్ (రికార్డింగ్‌తో ప్రారంభమవుతుంది)</string>
     <string name="whats_new_title">కొత్త విశేషాలు</string>
-    <string name="whats_new_version">v3.1.1</string>
-    <string name="whats_new_facecam_title">ఫేస్ కామ్ జోడించబడింది</string>
-    <string name="whats_new_facecam_desc">కెమెరా సెట్టింగ్‌ల కోసం బబుల్‌లోని కెమెరా చిహ్నాన్ని 2 సెకన్లు నొక్కి పట్టుకోండి (ముందు/వెనుక మార్చడం, పరిమాణం మార్చడం, వృత్తం/దీర్ఘచతురస్రం ఆకారం).</string>
-    <string name="whats_new_widgets_title">2 విడ్జెట్‌లు జోడించబడ్డాయి</string>
-    <string name="whats_new_widgets_desc">లైవ్ ఆడియో, కెమెరా మరియు ఓరియంటేషన్ టోగుల్స్‌తో 1×1 త్వరిత రికార్డ్ &amp; 1×2 కంట్రోల్ సెంటర్ విడ్జెట్‌లు జోడించబడ్డాయి.</string>
-    <string name="whats_new_fixes_title">చిన్న బగ్ పరిష్కారాలు</string>
-    <string name="whats_new_fixes_desc">ప్రత్యేక స్క్రీన్ క్యాప్చర్ డైలాగ్, సమకాలీకరించబడిన లైవ్ కెమెరా స్థితి మరియు స్థిరత్వ మెరుగుదలలు.</string>
+    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_glass_title">లిక్విడ్-గ్లాస్ UI &amp; కస్టమ్ సేవ్ ఫోల్డర్</string>
+    <string name="whats_new_glass_desc">Android 12+ బ్లర్‌తో యాప్, డైలాగ్‌లు, ఫ్లోటింగ్ బబుల్ &amp; బ్రష్ టూల్‌బార్ ఫ్రాస్టెడ్ గ్లాస్ లుక్, చిన్న 40dp బబుల్ మరియు హెడర్‌లో కనిపించే కస్టమ్ రికార్డింగ్ లొకేషన్‌తో అప్‌డేట్ చేయబడ్డాయి.</string>
+    <string name="whats_new_engine_title">డైనమిక్ FPS, బిట్‌రేట్ &amp; రికార్డింగ్ ఫిక్స్‌లు</string>
+    <string name="whats_new_engine_desc">DYN FPS (డిస్‌ప్లే గరిష్ట Hz వరకు), DYN Bitrate (48 Mbps వరకు) మరియు 4M–32M చేర్చబడ్డాయి; ఆడియో-వీడియో సింక్, రిజల్యూషన్ స్కేలింగ్ మరియు లో-FPS డ్రాప్స్ పరిష్కరించబడ్డాయి.</string>
+    <string name="whats_new_controls_title">స్మార్ట్ బబుల్, బ్రష్ &amp; నోటిఫికేషన్‌లు</string>
+    <string name="whats_new_controls_desc">ఆన్ చేసినప్పుడు ఎల్లప్పుడూ ఉండే స్టాండ్‌బై బబుల్, అసలైన Android నోటిఫికేషన్ బటన్‌లు (యాప్ తెరిచినా Hide స్థితి ఉంటుంది) మరియు స్క్రోల్ చేయగల స్క్రీన్‌తో ఆటో-డాక్ Move/Cursor.</string>
     <string name="whats_new_btn">అర్థమైంది</string>
 </resources>

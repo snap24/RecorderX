@@ -28,6 +28,7 @@
     <string name="audio_quality_label">오디오 품질</string>
     
     <string name="naming_template_label">출력 파일명 템플릿</string>
+    <string name="save_location_label">녹화 저장 위치</string>
 
     <string-array name="resolution_options">
         <item>원본</item>
@@ -164,12 +165,12 @@
     <string name="toast_camera_off">카메라 오버레이: 꺼짐</string>
     <string name="toast_camera_armed">카메라: 켜짐 (녹화 시작 시 표시)</string>
     <string name="whats_new_title">업데이트 소식</string>
-    <string name="whats_new_version">v3.1.1</string>
-    <string name="whats_new_facecam_title">페이스캠 기능 추가</string>
-    <string name="whats_new_facecam_desc">버블 내 카메라 아이콘을 2초간 길게 누르면 카메라 설정이 열립니다(전면/후면 전환, 크기 조절, 원형/직사각형).</string>
-    <string name="whats_new_widgets_title">위젯 2종 추가</string>
-    <string name="whats_new_widgets_desc">실시간 오디오, 카메라, 화면 방향 토글을 지원하는 1×1 빠른 녹화 및 1×2 제어 센터 위젯이 추가되었습니다.</string>
-    <string name="whats_new_fixes_title">기타 오류 수정</string>
-    <string name="whats_new_fixes_desc">화면 캡처 대화상자 격리, 실시간 카메라 상태 동기화 및 안정성 개선.</string>
+    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_glass_title">Liquid-Glass UI 및 사용자 지정 저장 폴더</string>
+    <string name="whats_new_glass_desc">앱, 대화상자, 플로팅 컨트롤 및 브러시 툴바를 Android 12+ 블러가 적용된 반투명 글래스로 개편하고, 40dp 소형 버블과 상단 바에 표시되는 저장 위치 선택기를 추가했습니다.</string>
+    <string name="whats_new_engine_title">동적 FPS/비트레이트 및 주요 녹화 수정</string>
+    <string name="whats_new_engine_desc">DYN FPS(화면 최대 Hz 지원), DYN 비트레이트(최대 48 Mbps), 4M–32M 단계 추가; 오디오-비디오 싱크 밀림, 해상도 스케일링 및 저FPS 드롭 문제를 수정했습니다.</string>
+    <string name="whats_new_controls_title">더 똑똑해진 버블, 브러시 및 알림</string>
+    <string name="whats_new_controls_desc">켜짐 시 상시 대기 버블 표시, 실제 Android 알림 버튼(앱 열어도 숨김 상태 유지), 화면 스크롤이 가능한 Move/Cursor 자동 도킹을 지원합니다.</string>
     <string name="whats_new_btn">확인</string>
 </resources>

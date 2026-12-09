@@ -28,6 +28,7 @@
     <string name="audio_quality_label">KVALITA ZVUKU</string>
     
     <string name="naming_template_label">ŠABLONA NÁZVU</string>
+    <string name="save_location_label">UMÍSTĚNÍ ZÁZNAMU</string>
 
     <string-array name="resolution_options">
         <item>NATIVNÍ</item>
@@ -164,12 +165,12 @@
     <string name="toast_camera_off">Překrytí kamerou: VYP</string>
     <string name="toast_camera_armed">Kamera: ZAP (Spustí se se záznamem)</string>
     <string name="whats_new_title">CO JE NOVÉHO</string>
-    <string name="whats_new_version">v3.1.1</string>
-    <string name="whats_new_facecam_title">Přidána Face Cam</string>
-    <string name="whats_new_facecam_desc">Podržte 2 s ikonu kamery v bublině pro nastavení (přepnutí přední/zadní, změna velikosti, tvar kruh/obdélník).</string>
-    <string name="whats_new_widgets_title">Přidány 2 widgety</string>
-    <string name="whats_new_widgets_desc">Přidány widgety 1×1 Rychlý záznam a 1×2 Ovládací centrum s přepínači zvuku, kamery a orientace v reálném čase.</string>
-    <string name="whats_new_fixes_title">Drobné opravy chyb</string>
-    <string name="whats_new_fixes_desc">Izolované dialogové okno snímání obrazovky, synchronizovaný stav živé kamery a vylepšení stability.</string>
+    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_glass_title">Liquid-Glass UI a vlastní složka záznamu</string>
+    <string name="whats_new_glass_desc">Nové matné sklo pro aplikaci, dialogy, plovoucí panel a nástroje štětce s rozostřením pro Android 12+, kompaktní 40dp bublina a vlastní složka ukládání v horní liště.</string>
+    <string name="whats_new_engine_title">Dynamické FPS, datový tok a opravy záznamu</string>
+    <string name="whats_new_engine_desc">Přidáno DYN FPS (až do max. Hz displeje), DYN Bitrate (až 48 Mbps) a rozsah 4M–32M; opravena synchronizace zvuku a obrazu, rozlišení napříč zařízeními a propady FPS.</string>
+    <string name="whats_new_controls_title">Chytřejší bublina, štětec a oznámení</string>
+    <string name="whats_new_controls_desc">Stálá pohotovostní bublina při zapnutí, nativní tlačítka oznámení Androidu (zachování stavu Skrýt po otevření aplikace) a automatické dokování Move/Cursor s posouváním obrazovky.</string>
     <string name="whats_new_btn">ROZUMÍM</string>
 </resources>

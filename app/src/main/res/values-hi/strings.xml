@@ -28,6 +28,7 @@
     <string name="audio_quality_label">ऑडियो गुणवत्ता</string>
     
     <string name="naming_template_label">आउटपुट टेम्पलेट</string>
+    <string name="save_location_label">रिकॉर्डिंग स्थान</string>
 
     <string-array name="resolution_options">
         <item>नेटिव</item>
@@ -164,12 +165,12 @@
     <string name="toast_camera_off">कैमरा ओवरले: बंद</string>
     <string name="toast_camera_armed">कैमरा: चालू (रिकॉर्डिंग के साथ शुरू होगा)</string>
     <string name="whats_new_title">नया क्या है</string>
-    <string name="whats_new_version">v3.1.1</string>
-    <string name="whats_new_facecam_title">फेस कैम जोड़ा गया</string>
-    <string name="whats_new_facecam_desc">कैमरा सेटिंग्स के लिए बबल में कैमरा आइकन को 2 सेकंड तक दबाए रखें (आगे/पीछे स्विच करें, आकार बदलें, गोल/आयत आकार)।</string>
-    <string name="whats_new_widgets_title">2 विजेट जोड़े गए</string>
-    <string name="whats_new_widgets_desc">लाइव ऑडियो, कैमरा और ओरिएंटेशन टॉगल के साथ 1×1 त्वरित रिकॉर्ड और 1×2 नियंत्रण केंद्र विजेट जोड़े गए।</string>
-    <string name="whats_new_fixes_title">मामूली बग फिक्स</string>
-    <string name="whats_new_fixes_desc">अलग स्क्रीन कैप्चर संवाद, सिंक्रोनाइज़्ड लाइव कैमरा स्थिति, और स्थिरता में सुधार।</string>
+    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_glass_title">लिक्विड-ग्लास UI और कस्टम सेव फ़ोल्डर</string>
+    <string name="whats_new_glass_desc">ऐप, डायलॉग, फ्लोटिंग बबल और ब्रश टूलबार को Android 12+ ब्लर के साथ फ्रॉस्टेड ग्लास लुक, कॉम्पैक्ट 40dp बबल और हेडर में दिखने वाले कस्टम रिकॉर्डिंग लोकेशन के साथ अपडेट किया गया।</string>
+    <string name="whats_new_engine_title">डायनेमिक FPS, बिटरेट और मुख्य रिकॉर्डिंग सुधार</string>
+    <string name="whats_new_engine_desc">DYN FPS (स्क्रीन की अधिकतम Hz तक), DYN बिटरेट (48 Mbps तक) और 4M–32M जोड़े गए; ऑडियो-वीडियो सिंक, रेज़ोल्यूशन स्केलिंग और कम FPS की समस्याएं ठीक की गईं।</string>
+    <string name="whats_new_controls_title">स्मार्ट बबल, ब्रश और नोटिफिकेशन</string>
+    <string name="whats_new_controls_desc">चालू रहने पर हमेशा दिखने वाला स्टैंडबाय बबल, असली Android नोटिफिकेशन बटन (ऐप खोलने पर भी Hide स्थिति बनी रहती है) और नीचे स्क्रॉल के साथ ऑटो-डॉक Move/Cursor।</string>
     <string name="whats_new_btn">समझ गया</string>
 </resources>

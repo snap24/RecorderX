@@ -28,6 +28,7 @@
     <string name="audio_quality_label">IKWALITHI YERADIO</string>
     
     <string name="naming_template_label">UHLELO LWEGAMA</string>
+    <string name="save_location_label">INDAWO YOKUREKHODA</string>
 
     <string-array name="resolution_options">
         <item>NATIVE</item>
@@ -164,12 +165,12 @@
     <string name="toast_camera_off">Ukumbondela Kwekhamera: VALIWE</string>
     <string name="toast_camera_armed">Ikhamera: VULIWE (Iqala ngokurekhoda)</string>
     <string name="whats_new_title">OKUSHA</string>
-    <string name="whats_new_version">v3.1.1</string>
-    <string name="whats_new_facecam_title">Kwengezwe i-Face Cam</string>
-    <string name="whats_new_facecam_desc">Bamba imizuzwana engu-2 kusithonjana sekhamera ebhamuzeni ukuze uthole izilungiselelo zekhamera (shintsha ngaphambili/emuva, shintsha usayizi, isimo sombuthano/unxande).</string>
-    <string name="whats_new_widgets_title">Kwengezwe amawijethi angu-2</string>
-    <string name="whats_new_widgets_desc">Kwengezwe amawijethi we-1×1 Ukurekhoda Okusheshayo &amp; 1×2 Isikhungo Sokulawula anezilawuli zomsindo bukhoma, ikhamera, kanye nokuqondisa.</string>
-    <string name="whats_new_fixes_title">Ukulungiswa Kwamaphutha Amancane</string>
-    <string name="whats_new_fixes_desc">Ibhokisi lengxoxo elihlukanisiwe lokuthwebula isikrini, isimo sekhamera ebukhoma esivumelanisiwe, kanye nokuthuthukiswa kokuzinza.</string>
+    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_glass_title">I-Liquid-Glass UI Nefolda Yokulondoloza</string>
+    <string name="whats_new_glass_desc">Uhlelo, amabhokisi, izilawuli ezintantayo nebha yebhulashi kuvuselelwe ngengilazi efiphele ye-Android 12+ blur, ibhamuza elincane le-40dp nendawo yokurekhoda phezulu.</string>
+    <string name="whats_new_engine_title">I-FPS Eshintshayo, I-Bitrate Nokulungiswa</string>
+    <string name="whats_new_engine_desc">Kwengezwe i-DYN FPS (kuze kufike ku-Hz ephezulu), i-DYN Bitrate (kuya ku-48 Mbps) ne-4M–32M; kulungiswe ukuhambisana komsindo nevidiyo, isinqumo nokwehla kwe-FPS.</string>
+    <string name="whats_new_controls_title">Ibhamuza, Ibhulashi Nezaziso Ezihlakaniphile</string>
+    <string name="whats_new_controls_desc">Ibhamuza elihlala lilindile uma livuliwe, izinkinobho zangempela zesaziso se-Android (zigcina isimo sokuFihla) ne-Move/Cursor ezivalayo ukuze upheqe isikrini.</string>
     <string name="whats_new_btn">NGIYAQONDA</string>
 </resources>

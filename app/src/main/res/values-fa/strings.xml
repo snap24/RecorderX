@@ -28,6 +28,7 @@
     <string name="audio_quality_label">کیفیت صدا</string>
     
     <string name="naming_template_label">قالب خروجی</string>
+    <string name="save_location_label">محل ذخیره ضبط</string>
 
     <string-array name="resolution_options">
         <item>اصلی</item>
@@ -164,12 +165,12 @@
     <string name="toast_camera_off">پوشش دوربین: خاموش</string>
     <string name="toast_camera_armed">دوربین: روشن (همزمان با شروع ضبط)</string>
     <string name="whats_new_title">تغییرات جدید</string>
-    <string name="whats_new_version">v3.1.1</string>
-    <string name="whats_new_facecam_title">افزودن فیس‌کم</string>
-    <string name="whats_new_facecam_desc">برای تنظیمات دوربین، آیکون دوربین در حباب را ۲ ثانیه نگه دارید (تغییر جلو/پشت، تغییر اندازه، شکل دایره/مستطیل).</string>
-    <string name="whats_new_widgets_title">افزودن ۲ ویجت</string>
-    <string name="whats_new_widgets_desc">ویجت‌های ۱×۱ ضبط سریع و ۱×۲ مرکز کنترل با کلیدهای تغییر زنده صدا، دوربین و جهت اضافه شدند.</string>
-    <string name="whats_new_fixes_title">رفع اشکالات جزئی</string>
-    <string name="whats_new_fixes_desc">جداسازی دیالوگ ضبط صفحه، همگام‌سازی وضعیت زنده دوربین و بهبود پایداری.</string>
+    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_glass_title">رابط کاربری شیشه‌ای و پوشه ذخیره دلخواه</string>
+    <string name="whats_new_glass_desc">طراحی مجدد برنامه، پنجره‌ها، کنترل‌های شناور و نوار قلم‌مو با شیشه مات و محوشدگی Android 12+، حباب فشرده 40dp و انتخاب مسیر ذخیره در نوار بالا.</string>
+    <string name="whats_new_engine_title">FPS و بیت‌ریت پویا + رفع باگ‌های ضبط</string>
+    <string name="whats_new_engine_desc">افزودن DYN FPS (تا حداکثر هرتز نمایشگر)، DYN Bitrate (تا 48 Mbps) و بازه 4M–32M؛ رفع ناهماهنگی صدا و تصویر، مقیاس‌پذیری وضوح و افت فریم.</string>
+    <string name="whats_new_controls_title">حباب هوشمندتر، قلم‌مو و اعلان‌ها</string>
+    <string name="whats_new_controls_desc">حباب آماده به کار دائمی در صورت فعال بودن، دکمه‌های واقعی اعلان اندروید (حفظ حالت مخفی هنگام باز کردن برنامه) و جمع شدن خودکار Move/Cursor با امکان اسکرول صفحه.</string>
     <string name="whats_new_btn">متوجه شدم</string>
 </resources>

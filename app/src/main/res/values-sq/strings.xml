@@ -28,6 +28,7 @@
     <string name="audio_quality_label">Cilësia Audio</string>
     
     <string name="naming_template_label">Shablloni i Emrit</string>
+    <string name="save_location_label">VENDNDODHJA E REGJISTRIMIT</string>
 
     <string-array name="resolution_options">
         <item>Origjinale</item>
@@ -164,12 +165,12 @@
     <string name="toast_camera_off">Mbulimi i Kamerës: JOAKTIV</string>
     <string name="toast_camera_armed">Kamera: AKTIVE (Fillon me regjistrimin)</string>
     <string name="whats_new_title">ÇFARË KA TË RE</string>
-    <string name="whats_new_version">v3.1.1</string>
-    <string name="whats_new_facecam_title">U shtua Face Cam</string>
-    <string name="whats_new_facecam_desc">Mbani shtypur për 2 sekonda ikonën e kamerës në flluskë për cilësimet e kamerës (ndërrimi përpara/mbrapa, ndryshimi i madhësisë, forma rrethore/drejtkëndëshe).</string>
-    <string name="whats_new_widgets_title">U shtuan 2 miniaplikacione</string>
-    <string name="whats_new_widgets_desc">U shtuan miniaplikacionet 1×1 Regjistrim i Shpejtë dhe 1×2 Qendra e Kontrollit me ndërrues të audios, kamerës dhe orientimit.</string>
-    <string name="whats_new_fixes_title">Rregullime të Vogla Gabimesh</string>
-    <string name="whats_new_fixes_desc">Dialogu i izoluar i regjistrimit të ekranit, statusi i sinkronizuar i kamerës dhe përmirësime të qëndrueshmërisë.</string>
+    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_glass_title">Ndërfaqja Liquid-Glass &amp; Dosja e Ruajtjes</string>
+    <string name="whats_new_glass_desc">Aplikacioni, dritaret, kontrollet pluskuese dhe shiriti i furçës në xham të ngrirë me turbullim Android 12+, flluskë kompakte 40dp dhe vendndodhje e personalizuar në krye.</string>
+    <string name="whats_new_engine_title">FPS &amp; Bitrate Dinamike dhe Rregullime</string>
+    <string name="whats_new_engine_desc">U shtuan DYN FPS (deri në Hz maks. të ekranit), DYN Bitrate (deri 48 Mbps) dhe 4M–32M; u rregulluan sinkronizimi audio-video, shkallëzimi i rezolucionit dhe rëniet e FPS.</string>
+    <string name="whats_new_controls_title">Flluskë, Furçë &amp; Njoftime më të Zgjuara</string>
+    <string name="whats_new_controls_desc">Flluskë pritjeje gjithmonë aktive kur ndizet, butona realë njoftimi Android (ruan gjendjen Fshih kur hapet aplikacioni) dhe mjete Move/Cursor me mbyllje automatike dhe rrëshqitje.</string>
     <string name="whats_new_btn">E KUPTOVA</string>
 </resources>

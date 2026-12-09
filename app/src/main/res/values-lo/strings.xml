@@ -28,6 +28,7 @@
     <string name="audio_quality_label">ຄຸນນະພາບສຽງ</string>
     
     <string name="naming_template_label">ຮູບແບບຊື່</string>
+    <string name="save_location_label">ບ່ອນບັນທຶກວິດີໂອ</string>
 
     <string-array name="resolution_options">
         <item>ດັ້ງเดิม</item>
@@ -164,12 +165,12 @@
     <string name="toast_camera_off">ກ້ອງຊ້ອນທັບ: ປິດ</string>
     <string name="toast_camera_armed">ກ້ອງ: ເປີດ (ເລີ່ມພ້ອມກັບການບັນທຶກ)</string>
     <string name="whats_new_title">ມີຫຍັງໃໝ່</string>
-    <string name="whats_new_version">v3.1.1</string>
-    <string name="whats_new_facecam_title">ເພີ່ມ Face Cam</string>
-    <string name="whats_new_facecam_desc">ກົດໄອຄອນກ້ອງໃນຟອງຄ້າງໄວ້ 2 ວິນາທີສຳລັບການຕັ້ງຄ່າກ້ອງ (ສະຫຼັບໜ້າ/ຫຼັງ, ປັບຂະໜາດ, ຮູບວົງມົນ/ສີ່ຫຼ່ຽມ).</string>
-    <string name="whats_new_widgets_title">ເພີ່ມ 2 ວິດເຈັດ</string>
-    <string name="whats_new_widgets_desc">ເພີ່ມວິດເຈັດບັນທຶກດ່ວນ 1×1 &amp; ສູນຄວບຄຸມ 1×2 ພ້ອມປຸ່ມສະຫຼັບສຽງ, ກ້ອງ ແລະ ທິດທາງໜ້າຈໍແບບສົດ.</string>
-    <string name="whats_new_fixes_title">ແກ້ໄຂຂໍ້ຜິດພາດເລັກນ້ອຍ</string>
-    <string name="whats_new_fixes_desc">ແຍກກ່ອງໂຕ້ຕອບການບັນທຶກໜ້າຈໍ, ຊິງຄ໌ສະຖານະກ້ອງສົດ ແລະ ປັບປຸງຄວາມໝັ້ນຄົງ.</string>
+    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_glass_title">Liquid-Glass UI ແລະ ໂຟນເດີບັນທຶກເອງ</string>
+    <string name="whats_new_glass_desc">ອອກແບບແອັບ, ປ໊ອບອັບ, ປຸ່ມລອຍ ແລະ ແຖບແປງໃໝ່ດ້ວຍແກ້ວຂຸ່ນພ້ອມເບີ Android 12+, ຟອງກົມ 40dp ກະທັດຮັດ ແລະ ເລືອກບ່ອນບັນທຶກທີ່ສະແດງໃນແຖບດ້ານເທິງ.</string>
+    <string name="whats_new_engine_title">FPS/Bitrate ແບບໄດນາມິກ ແລະ ແກ້ໄຂການບັນທຶກ</string>
+    <string name="whats_new_engine_desc">ເພີ່ມ DYN FPS (ສູງສຸດຕາມ Hz ໜ້າຈໍ), DYN Bitrate (ສູງສຸດ 48 Mbps) ແລະ 4M–32M; ແກ້ໄຂສຽງ-ພາບບໍ່ກົງກັນ, ຄວາມລະອຽດ ແລະ ເຟຣມເຣດຕໍ່າ.</string>
+    <string name="whats_new_controls_title">ຟອງອັດສະລິຍະ, ແປງ ແລະ ການແຈ້ງເຕືອນ</string>
+    <string name="whats_new_controls_desc">ສະແດງຟອງລອຍສະແຕນບາຍຕະຫຼອດເມື່ອເປີດ, ປຸ່ມແຈ້ງເຕືອນ Android ແທ້ (ຮັກສາສະຖານະເຊື່ອງໄວ້) ແລະ Move/Cursor ພັບເກັບອັດຕະໂນມັດພ້ອມເລື່ອນໜ້າຈໍໄດ້.</string>
     <string name="whats_new_btn">ເຂົ້າໃຈແລ້ວ</string>
 </resources>

@@ -28,6 +28,7 @@
     <string name="audio_quality_label">POIOTHTA HXOU</string>
     
     <string name="naming_template_label">PROTYPO ONOMATOS</string>
+    <string name="save_location_label">ΤΟΠΟΘΕΣΙΑ ΕΓΓΡΑΦΗΣ</string>
 
     <string-array name="resolution_options">
         <item>FYSIKH</item>
@@ -167,12 +168,12 @@
     <string name="toast_camera_off">Επικάλυψη κάμερας: ΑΝΕΝΕΡΓΗ</string>
     <string name="toast_camera_armed">Κάμερα: ΕΝΕΡΓΗ (Ξεκινά με την εγγραφή)</string>
     <string name="whats_new_title">ΤΙ ΝΕΟ ΥΠΑΡΧΕΙ</string>
-    <string name="whats_new_version">v3.1.1</string>
-    <string name="whats_new_facecam_title">Προστέθηκε Face Cam</string>
-    <string name="whats_new_facecam_desc">Κρατήστε πατημένο για 2 δευτ. το εικονίδιο κάμερας στη φούσκα για ρυθμίσεις (εναλλαγή εμπρός/πίσω, αλλαγή μεγέθους, σχήμα κύκλου/ορθογωνίου).</string>
-    <string name="whats_new_widgets_title">Προστέθηκαν 2 Widget</string>
-    <string name="whats_new_widgets_desc">Προστέθηκαν widget 1×1 Γρήγορη εγγραφή και 1×2 Κέντρο ελέγχου με άμεσους διακόπτες ήχου, κάμερας και προσανατολισμού.</string>
-    <string name="whats_new_fixes_title">Μικρές διορθώσεις σφαλμάτων</string>
-    <string name="whats_new_fixes_desc">Απομονωμένο παράθυρο διαλόγου καταγραφής οθόνης, συγχρονισμένη κατάσταση ζωντανής κάμερας και βελτιώσεις σταθερότητας.</string>
+    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_glass_title">Liquid-Glass UI &amp; Προσαρμοσμένος Φάκελος</string>
+    <string name="whats_new_glass_desc">Ανανεωμένη εφαρμογή, παράθυρα, αιωρούμενα χειριστήρια και γραμμή πινέλου με παγωμένο γυαλί και θάμπωμα Android 12+, συμπαγής φυσαλίδα 40dp και επιλογή φακέλου εγγραφής στην κεφαλίδα.</string>
+    <string name="whats_new_engine_title">Δυναμικά FPS, Bitrate &amp; Διορθώσεις Εγγραφής</string>
+    <string name="whats_new_engine_desc">Προστέθηκαν DYN FPS (έως τα μέγιστα Hz οθόνης), DYN Bitrate (έως 48 Mbps) και 4M–32M· διορθώθηκαν ο συγχρονισμός ήχου-βίντεο, η κλιμάκωση ανάλυσης και οι πτώσεις FPS.</string>
+    <string name="whats_new_controls_title">Εξυπνότερη Φυσαλίδα, Πινέλο &amp; Ειδοποιήσεις</string>
+    <string name="whats_new_controls_desc">Μόνιμη φυσαλίδα αναμονής όταν είναι ενεργή, εγγενή κουμπιά ειδοποιήσεων Android (διατηρεί την απόκρυψη στο άνοιγμα εφαρμογής) και αυτόματη απόκρυψη Move/Cursor με κύλιση.</string>
     <string name="whats_new_btn">ΚΑΤΑΛΑΒΑ</string>
 </resources>

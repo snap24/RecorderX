@@ -28,6 +28,7 @@
     <string name="audio_quality_label">AUDIÓ MINŐSÉG</string>
     
     <string name="naming_template_label">NÉV SABLON</string>
+    <string name="save_location_label">FELVÉTEL HELYE</string>
 
     <string-array name="resolution_options">
         <item>EREDETI</item>
@@ -164,12 +165,12 @@
     <string name="toast_camera_off">Kamerafedvény: KI</string>
     <string name="toast_camera_armed">Kamera: BE (A felvétellel együtt indul)</string>
     <string name="whats_new_title">ÚJDONSÁGOK</string>
-    <string name="whats_new_version">v3.1.1</string>
-    <string name="whats_new_facecam_title">Face Cam hozzáadva</string>
-    <string name="whats_new_facecam_desc">Tartsa lenyomva 2 mp-ig a kamera ikont a buborékban a beállításokhoz (első/hátsó váltás, átméretezés, kör/téglalap alak).</string>
-    <string name="whats_new_widgets_title">2 widget hozzáadva</string>
-    <string name="whats_new_widgets_desc">1×1 Gyors rögzítés és 1×2 Vezérlőközpont widgetek hozzáadva élő hang-, kamera- és tájoláskapcsolókkal.</string>
-    <string name="whats_new_fixes_title">Kisebb hibajavítások</string>
-    <string name="whats_new_fixes_desc">Elkülönített képernyőrögzítési párbeszédpanel, szinkronizált élő kameraállapot és stabilitási fejlesztések.</string>
+    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_glass_title">Liquid-Glass UI és egyéni mentési mappa</string>
+    <string name="whats_new_glass_desc">Mattüveg megjelenés az alkalmazáshoz, ablakokhoz, lebegő vezérlőkhöz és ecsetsávhoz Android 12+ elmosással, kompakt 40dp buborék és fejlécben látható mentési hely választó.</string>
+    <string name="whats_new_engine_title">Dinamikus FPS, bitráta és felvételjavítások</string>
+    <string name="whats_new_engine_desc">Új DYN FPS (kijelző max. Hz-ig), DYN bitráta (48 Mbps-ig) és 4M–32M tartomány; javítva a hang-kép csúszás, a felbontás-kezelés és az alacsony FPS-esés.</string>
+    <string name="whats_new_controls_title">Okosabb buborék, ecset és értesítések</string>
+    <string name="whats_new_controls_desc">Folyamatos készenléti buborék bekapcsolva, valódi Android értesítésgombok (megőrzi az Elrejtve állapotot megnyitáskor) és automatikusan elrejtődő Move/Cursor görgethető képernyővel.</string>
     <string name="whats_new_btn">ÉRTEM</string>
 </resources>

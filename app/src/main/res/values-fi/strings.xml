@@ -28,6 +28,7 @@
     <string name="audio_quality_label">ÄÄNENLAATU</string>
     
     <string name="naming_template_label">NIMIMALLI</string>
+    <string name="save_location_label">TALLENNUSPAIKKA</string>
 
     <string-array name="resolution_options">
         <item>NATIIVI</item>
@@ -164,12 +165,12 @@
     <string name="toast_camera_off">Kameran peittokuva: POIS</string>
     <string name="toast_camera_armed">Kamera: PÄÄLLÄ (Käynnistyy tallennuksen mukana)</string>
     <string name="whats_new_title">MITÄ UUTTA</string>
-    <string name="whats_new_version">v3.1.1</string>
-    <string name="whats_new_facecam_title">Face Cam lisätty</string>
-    <string name="whats_new_facecam_desc">Paina kuplan kamerakuvaketta 2 s avataksesi asetukset (vaihda etu/taka, muuta kokoa, ympyrä/suorakulmio).</string>
-    <string name="whats_new_widgets_title">2 widgetiä lisätty</string>
-    <string name="whats_new_widgets_desc">Lisätty 1×1 Pikatallennus ja 1×2 Ohjauskeskus -widgetit äänen, kameran ja suuntauksen pikakytkimillä.</string>
-    <string name="whats_new_fixes_title">Pieniä virheiden korjauksia</string>
-    <string name="whats_new_fixes_desc">Eristetty näytönkaappausikkuna, synkronoitu live-kameran tila ja parannettu vakautta.</string>
+    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_glass_title">Liquid-Glass UI ja oma tallennuskansio</string>
+    <string name="whats_new_glass_desc">Sovellus, valintaikkunat, kelluvat painikkeet ja sivellin uudistettu huurrelasiksi Android 12+ -sumennuksella, kompakti 40dp kupla ja otsikossa näkyvä tallennuskansion valitsin.</string>
+    <string name="whats_new_engine_title">Dynaaminen FPS, bittinopeus ja korjaukset</string>
+    <string name="whats_new_engine_desc">Lisätty DYN FPS (näytön maksimihertseihin asti), DYN bittinopeus (jopa 48 Mbps) ja 4M–32M; korjattu äänen ja videon synkronointi, resoluution skaalaus ja matala FPS.</string>
+    <string name="whats_new_controls_title">Älykkäämpi kupla, sivellin ja ilmoitukset</string>
+    <string name="whats_new_controls_desc">Aina valmiina oleva kelluva kupla kun käytössä, aidot Android-ilmoituspainikkeet (säilyttää Piilota-tilan sovellusta avattaessa) ja automaattisesti telakoituvat Move/Cursor-tilat.</string>
     <string name="whats_new_btn">SELVÄ</string>
 </resources>

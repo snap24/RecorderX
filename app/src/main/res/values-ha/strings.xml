@@ -28,6 +28,7 @@
     <string name="audio_quality_label">INGANCIN SAUTI</string>
     
     <string name="naming_template_label">KIRAN SUNA</string>
+    <string name="save_location_label">WURIN AJIYAR RIKODI</string>
 
     <string-array name="resolution_options">
         <item>NATIVE</item>
@@ -164,12 +165,12 @@
     <string name="toast_camera_off">Rufin Kamara: KASHE</string>
     <string name="toast_camera_armed">Kamara: KUNNA (Yana farawa tare da rikodi)</string>
     <string name="whats_new_title">ABIN DA KE SABO</string>
-    <string name="whats_new_version">v3.1.1</string>
-    <string name="whats_new_facecam_title">An Ƙara Kamarar Fuska</string>
-    <string name="whats_new_facecam_desc">Latsa ka riƙe alamar kamara a kumfa na daƙiƙa 2 don saitunan kamara (sauya gaba/baya, canza girma, siffar da\'ira/murabba\'i).</string>
-    <string name="whats_new_widgets_title">An Ƙara Widgets 2</string>
-    <string name="whats_new_widgets_desc">An ƙara widget na 1×1 Rikodi Mai Sauri &amp; 1×2 Cibiyar Gudanarwa tare da sauye-sauyen sauti kai tsaye, kamara, da daidaita alkibla.</string>
-    <string name="whats_new_fixes_title">Ƙananan Gyaran Kurakurai</string>
-    <string name="whats_new_fixes_desc">Tattaunawar ɗaukar allo mai zaman kanta, matsayin kyamarar kai tsaye da aka daidaita, da ingantaccen kwanciyar hankali.</string>
+    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_glass_title">Liquid-Glass UI &amp; Babban Jakan Ajiya</string>
+    <string name="whats_new_glass_desc">Sabon tsarin gilashi mai haske tare da duhun Android 12+ ga app, alƙalami da madannai, ƙaramin kumfa 40dp da zaɓin wurin adana bidiyo a saman allo.</string>
+    <string name="whats_new_engine_title">DYN FPS, Bitrate da Gyaran Rikodi</string>
+    <string name="whats_new_engine_desc">An ƙara DYN FPS (har zuwa ƙarshen Hz na allo), DYN Bitrate (har 48 Mbps) da 4M–32M; an gyara daidaiton sauti da bidiyo, matsalar girman allo da raguwar FPS.</string>
+    <string name="whats_new_controls_title">Kumfa mai Wayo, Alƙalami da Sanarwa</string>
+    <string name="whats_new_controls_desc">Kumfa mai jira a ko da yaushe idan an kunna, ainihin madannan sanarwar Android (sunan Ɓoye yana nan ko an buɗe app) da Move/Cursor masu ɓoyewa da kansu yayin gungura allo.</string>
     <string name="whats_new_btn">NA GANE</string>
 </resources>

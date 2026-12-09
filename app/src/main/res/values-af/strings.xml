@@ -28,6 +28,7 @@
     <string name="audio_quality_label">AUDIOKWALITEIT</string>
     
     <string name="naming_template_label">NAAMSJABLOON</string>
+    <string name="save_location_label">OPNAMELIGGING</string>
 
     <string-array name="resolution_options">
         <item>OORSPRONKLIK</item>
@@ -164,12 +165,12 @@
     <string name="toast_camera_off">Kamera-oorleg: AF</string>
     <string name="toast_camera_armed">Kamera: AAN (Begin met opname)</string>
     <string name="whats_new_title">WAT IS NUUT</string>
-    <string name="whats_new_version">v3.1.1</string>
-    <string name="whats_new_facecam_title">Gesigskamera bygevoeg</string>
-    <string name="whats_new_facecam_desc">Hou die kamera-ikoon in die borrel vir 2 sekondes in vir kamera-instellings (wissel voor/agter, verander grootte, sirkel/reghoekvorm).</string>
-    <string name="whats_new_widgets_title">2 legstukke bygevoeg</string>
-    <string name="whats_new_widgets_desc">1×1 Vinnige opname en 1×2 Beheersentrum-legstukke bygevoeg met lewendige oudio-, kamera- en oriënteringskakelaars.</string>
-    <string name="whats_new_fixes_title">Klein foutoplossings</string>
-    <string name="whats_new_fixes_desc">Geïsoleerde skermopname-dialoog, gesinchroniseerde lewendige kamerastatus en stabiliteitverbeterings.</string>
+    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_glass_title">Liquid-Glass UI &amp; Pasgemaakte Gids</string>
+    <string name="whats_new_glass_desc">Herdiseineerde toepassing, dialoë, swewende kontroles en kwaspaneel met matglas en Android 12+ vervaging, kompakte 40dp-borrel en pasgemaakte opnameligging in die kopbalk.</string>
+    <string name="whats_new_engine_title">Dinamiese FPS, Biettempo &amp; Opnameherstel</string>
+    <string name="whats_new_engine_desc">Bygevoeg DYN FPS (tot skerm maksimum Hz), DYN Biettempo (tot 48 Mbps) en 4M–32M handmatige stappe; oudio-video sinkronisasiedryf, resolusieskaal en lae-FPS dalings opgelos.</string>
+    <string name="whats_new_controls_title">Slimmer Borrel, Kwas &amp; Kennisgewings</string>
+    <string name="whats_new_controls_desc">Altyd-aan bystand-borrel wanneer geaktiveer, regte Android-kennisgewingknoppies (hou Versteek-status oor toepopeninge), en outo-dok Kwas Beweeg/Wyser-modusse met skrolbare skerm.</string>
     <string name="whats_new_btn">HET DIT</string>
 </resources>

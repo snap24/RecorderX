@@ -28,6 +28,7 @@
     <string name="audio_quality_label">AUDIO HILI</string>
     
     <string name="naming_template_label">AT ŞABLONY</string>
+    <string name="save_location_label">ÝAZGY ÝERI</string>
 
     <string-array name="resolution_options">
         <item>ASYL</item>
@@ -164,12 +165,12 @@
     <string name="toast_camera_off">Kamera örtügi: ÖÇÜK</string>
     <string name="toast_camera_armed">Kamera: AÇYK (Ýazgy bilen başlaýar)</string>
     <string name="whats_new_title">TÄZELIKLER</string>
-    <string name="whats_new_version">v3.1.1</string>
-    <string name="whats_new_facecam_title">Ýüz kamerasy goşuldy</string>
-    <string name="whats_new_facecam_desc">Kamera sazlamalary üçin köbükdäki kamera belgisini 2 sek basyp tutuň (öň/yzky çalyşmak, ölçegini üýtgetmek, tegelek/gönüburçlyk şekili).</string>
-    <string name="whats_new_widgets_title">2 sany widžet goşuldy</string>
-    <string name="whats_new_widgets_desc">Göni audio, kamera we ugur açyp-öçürijileri bolan 1×1 Çalt ýazgy we 1×2 Dolandyryş merkezi widžetleri goşuldy.</string>
-    <string name="whats_new_fixes_title">Ownuk näsazlyklary düzeltmek</string>
-    <string name="whats_new_fixes_desc">Aýratynlanan ekran suraty dialogy, sinhronlanan göni kamera ýagdaýy we durnuklylyk gowulandyrmalary.</string>
+    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_glass_title">Liquid-Glass UI we Ýörite Bukja</string>
+    <string name="whats_new_glass_desc">Programma, penjireler, ýüzýän dolandyryş we çotga paneli Android 12+ bulaşyklygy bilen aýna görnüşe öwrüldi, kiçi 40dp köpürjik we ýokarky setirde ýazgy ýeri goşuldy.</string>
+    <string name="whats_new_engine_title">Dinamiki FPS, Bitreýt we Ýazgy Düzedişleri</string>
+    <string name="whats_new_engine_desc">DYN FPS (ekranyň iň ýokary Hz-ne çenli), DYN Bitrate (48 Mbps çenli) we 4M–32M goşuldy; ses-wideo sazlaşygy, durulyk we pes FPS gaçmalary düzedildi.</string>
+    <string name="whats_new_controls_title">Akylly Köpürjik, Çotga we Bildirişler</string>
+    <string name="whats_new_controls_desc">Açyk wagty hemişe taýyn köpürjik, hakyky Android bildiriş düwmeleri (Gizle ýagdaýyny saklaýar) we ekrany süýşürmäge mümkinçilik berýän awto-ýapylýan Move/Cursor.</string>
     <string name="whats_new_btn">DÜŞÜNDIM</string>
 </resources>

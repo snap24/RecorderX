@@ -28,6 +28,7 @@
     <string name="audio_quality_label">КВАЛИТЕТ ЗВУКА</string>
     
     <string name="naming_template_label">ШАБЛОН НАЗИВА</string>
+    <string name="save_location_label">ЛОКАЦИЈА СНИМКА</string>
 
     <string-array name="resolution_options">
         <item>ИЗВОРНО</item>
@@ -164,12 +165,12 @@
     <string name="toast_camera_off">Преклапање камере: ИСКЉ</string>
     <string name="toast_camera_armed">Камера: УКЉ (Покреће се са снимањем)</string>
     <string name="whats_new_title">ШТА ЈЕ НОВО</string>
-    <string name="whats_new_version">v3.1.1</string>
-    <string name="whats_new_facecam_title">Додата Face Cam</string>
-    <string name="whats_new_facecam_desc">Држите 2 сек. икону камере у мехуру за подешавања (промена предња/задња, величина, облик круг/правоугаоник).</string>
-    <string name="whats_new_widgets_title">Додата 2 виџета</string>
-    <string name="whats_new_widgets_desc">Додати виџети 1×1 Брзо снимање и 1×2 Контролни центар са прекидачима звука, камере и оријентације уживо.</string>
-    <string name="whats_new_fixes_title">Мање исправке грешака</string>
-    <string name="whats_new_fixes_desc">Изолован дијалог снимања екрана, синхронизован статус камере уживо и побољшања стабилности.</string>
+    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_glass_title">Liquid-Glass UI и фасцикла снимања</string>
+    <string name="whats_new_glass_desc">Апликација, дијалози, плутајуће контроле и палета четкице у мат стаклу уз Android 12+ замућење, компактан 40dp балончић и избор локације у заглављу.</string>
+    <string name="whats_new_engine_title">Динамички FPS, битрејт и исправке снимања</string>
+    <string name="whats_new_engine_desc">Додати DYN FPS (до макс. Hz екрана), DYN Bitrate (до 48 Mbps) и 4M–32M; исправљени синхронизација звука и видеа, скалирање резолуције и падови FPS-а.</string>
+    <string name="whats_new_controls_title">Паметнији балон, четкица и обавештења</string>
+    <string name="whats_new_controls_desc">Стални балон у приправности кад је укључен, прави Android дугмићи у обавештењима (чувају стање Сакриј при отварању апликације) и ауто-скривање Move/Cursor уз скрол.</string>
     <string name="whats_new_btn">СХВАТИО САМ</string>
 </resources>

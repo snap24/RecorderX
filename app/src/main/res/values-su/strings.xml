@@ -28,6 +28,7 @@
     <string name="audio_quality_label">KUALITAS AUDIO</string>
     
     <string name="naming_template_label">PATERN NGARAN</string>
+    <string name="save_location_label">TEMPAT NYIMPEN REKAMAN</string>
 
     <string-array name="resolution_options">
         <item>ASLI</item>
@@ -164,12 +165,12 @@
     <string name="toast_camera_off">Lapisan Kaméra: PAEUM</string>
     <string name="toast_camera_armed">Kaméra: HURUNG (Mimitian babarengan ngarékam)</string>
     <string name="whats_new_title">NU ANYAR</string>
-    <string name="whats_new_version">v3.1.1</string>
-    <string name="whats_new_facecam_title">Nambihan Face Cam</string>
-    <string name="whats_new_facecam_desc">Tahan 2 detik dina ikon kaméra dina gelembung pikeun setelan kaméra (ganti hareup/tukang, robah ukuran, bentuk bunder/pasagi panjang).</string>
-    <string name="whats_new_widgets_title">Nambihan 2 Widget</string>
-    <string name="whats_new_widgets_desc">Nambihan widget Rékam Gancang 1×1 &amp; Puseur Kontrol 1×2 kalayan toggle langsung audio, kaméra, jeung orientasi.</string>
-    <string name="whats_new_fixes_title">Ngalereskeun Bug Leutik</string>
-    <string name="whats_new_fixes_desc">Dialog néwak layar dipisahkeun, status kaméra langsung disinkronkeun, sarta ningkatkeun stabilitas.</string>
+    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_glass_title">UI Liquid-Glass &amp; Folder Simpen Kustom</string>
+    <string name="whats_new_glass_desc">Aplikasi, dialog, kontrol ngambang &amp; kuas diropéa ku gaya kaca buram Android 12+, gelembung leutik 40dp, sarta pilihan tempat ngarékam anu témbong di luhur.</string>
+    <string name="whats_new_engine_title">FPS &amp; Bitrate Dinamis + Perbaikan Rékaman</string>
+    <string name="whats_new_engine_desc">Ditambahan DYN FPS (nepi ka Hz maksimal layar), DYN Bitrate (nepi ka 48 Mbps) jeung 4M–32M; ngalereskeun sinkronisasi sora-vidéo, résolusi, sarta turunna FPS.</string>
+    <string name="whats_new_controls_title">Gelembung, Kuas &amp; Notifikasi Langkung Pinter</string>
+    <string name="whats_new_controls_desc">Gelembung sayaga salawasna aktip nalika dihurungkeun, tombol notifikasi Android asli (ngajaga status Sumputkeun) sarta Move/Cursor nutup otomatis bari layar bisa digulung.</string>
     <string name="whats_new_btn">NGARTI</string>
 </resources>

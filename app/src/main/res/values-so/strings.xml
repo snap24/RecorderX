@@ -28,6 +28,7 @@
     <string name="audio_quality_label">TAYADA AUDIO</string>
     
     <string name="naming_template_label">SHABLONKA MAGACA</string>
+    <string name="save_location_label">GOOBTA DUUBISTA</string>
 
     <string-array name="resolution_options">
         <item>ASLI</item>
@@ -164,12 +165,12 @@
     <string name="toast_camera_off">Dusha Kaamerada: DAMISAN</string>
     <string name="toast_camera_armed">Kamarada: DAARAN (Waxay ku bilaabmaysaa duubista)</string>
     <string name="whats_new_title">WAXA CUSUB</string>
-    <string name="whats_new_version">v3.1.1</string>
-    <string name="whats_new_facecam_title">Waxaa Lagu Daray Kaamerada Wajiga</string>
-    <string name="whats_new_facecam_desc">Ku hay 2 ilbiriqsi astaanta kamarada ee xumbada si aad u hesho habaynta kamarada (u kala beddel hore/dambe, cabbirka beddel, qaab goobaabin/leydi).</string>
-    <string name="whats_new_widgets_title">Waxaa Lagu Daray 2 Widget</string>
-    <string name="whats_new_widgets_desc">Waxaa lagu daray 1×1 Duubis Degdeg ah &amp; 1×2 Xarunta Xakamaynta widgets leh beddelayaasha tooska ah ee codka, kamarada, iyo jihada.</string>
-    <string name="whats_new_fixes_title">Hagaajinta Ciladaha Yaryar</string>
-    <string name="whats_new_fixes_desc">Wada-hadalka duubista shaashadda oo la go\'doomiyay, xaaladda kamarada tooska ah oo la waafajiyay, iyo hagaajinta xasilloonida.</string>
+    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_glass_title">Liquid-Glass UI &amp; Gal-Kaydin Gaar ah</string>
+    <string name="whats_new_glass_desc">App-ka, wadahadalka, iyo badhamada sabbeynaya oo loo habeeyay muraayad dhaxan ah oo leh Android 12+ blur, goobo yar 40dp ah, iyo meel kaydin gaar ah oo kor ka muuqata.</string>
+    <string name="whats_new_engine_title">DYN FPS, Bitrate &amp; Hagaajinta Duubista</string>
+    <string name="whats_new_engine_desc">Waxaa lagu daray DYN FPS (ilaa Hz-ka ugu badan ee shaashadda), DYN Bitrate (ilaa 48 Mbps) iyo 4M–32M; waxaa la saxay iswaafajinta codka iyo muuqaalka, cabbirka, iyo hoos u dhaca FPS.</string>
+    <string name="whats_new_controls_title">Xumbo Caqli leh, Burush &amp; Ogeysiisyo</string>
+    <string name="whats_new_controls_desc">Xumbo diyaar ah mar walba marka la shido, badhamo ogeysiin Android dhab ah (ilaaliya xaaladda Qari marka app-ka la furo) iyo Move/Cursor isku xirma oo shaashadda rogmi karto.</string>
     <string name="whats_new_btn">WAAN FAHMAY</string>
 </resources>

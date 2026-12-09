@@ -28,6 +28,7 @@
     <string name="audio_quality_label">QUALITÉ AUDIO</string>
     
     <string name="naming_template_label">MODÈLE DE NOM</string>
+    <string name="save_location_label">EMPLACEMENT D\'ENREGISTREMENT</string>
 
     <string-array name="resolution_options">
         <item>NATIVE</item>
@@ -164,12 +165,12 @@
     <string name="toast_camera_off">Superposition caméra : DÉSACTIVÉE</string>
     <string name="toast_camera_armed">Caméra : ACTIVÉE (Démarre avec l\'enregistrement)</string>
     <string name="whats_new_title">NOUVEAUTÉS</string>
-    <string name="whats_new_version">v3.1.1</string>
-    <string name="whats_new_facecam_title">Ajout de la Face Cam</string>
-    <string name="whats_new_facecam_desc">Maintenez 2 s l\'icône de caméra dans la bulle pour les paramètres (commuter avant/arrière, redimensionner, forme cercle/rect).</string>
-    <string name="whats_new_widgets_title">2 widgets ajoutés</string>
-    <string name="whats_new_widgets_desc">Ajout des widgets 1×1 Enregistrement rapide et 1×2 Centre de contrôle avec bascules directes pour l\'audio, la caméra et l\'orientation.</string>
-    <string name="whats_new_fixes_title">Corrections de bugs mineurs</string>
-    <string name="whats_new_fixes_desc">Boîte de dialogue de capture d\'écran isolée, synchronisation de l\'état de la caméra en direct et améliorations de la stabilité.</string>
+    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_glass_title">Interface Liquid-Glass et dossier dédié</string>
+    <string name="whats_new_glass_desc">Application, fenêtres, contrôles flottants et pinceau repensés en verre dépoli avec flou Android 12+, bulle compacte 40dp et dossier de sauvegarde affiché en en-tête.</string>
+    <string name="whats_new_engine_title">FPS/Bitrate dynamiques et correctifs majeurs</string>
+    <string name="whats_new_engine_desc">Ajout de DYN FPS (jusqu\'au Hz max de l\'écran), DYN Bitrate (jusqu\'à 48 Mbps) et paliers 4M–32M ; correction de la désynchro audio, de la résolution et des chutes de FPS.</string>
+    <string name="whats_new_controls_title">Bulle, pinceau et notifications optimisés</string>
+    <string name="whats_new_controls_desc">Bulle d\'attente permanente si activée, vrais boutons de notification Android (état Masqué conservé à l\'ouverture) et outils Move/Cursor auto-masqués permettant le défilement.</string>
     <string name="whats_new_btn">COMPRIS</string>
 </resources>

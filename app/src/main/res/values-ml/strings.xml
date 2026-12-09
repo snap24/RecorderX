@@ -28,6 +28,7 @@
     <string name="audio_quality_label">ഓഡിയോ ഗുണനിലവാരം</string>
     
     <string name="naming_template_label">ഔട്ട്പുട്ട് ടെംപ്ലേറ്റ്</string>
+    <string name="save_location_label">റെക്കോർഡിംഗ് സ്ഥാനം</string>
 
     <string-array name="resolution_options">
         <item>യഥാർത്ഥ</item>
@@ -164,12 +165,12 @@
     <string name="toast_camera_off">ക്യാമറ ഓവർലേ: ഓഫ്</string>
     <string name="toast_camera_armed">ക്യാമറ: ഓൺ (റെക്കോർഡിംഗിനൊപ്പം ആരംഭിക്കുന്നു)</string>
     <string name="whats_new_title">പുതിയതെന്താണ്</string>
-    <string name="whats_new_version">v3.1.1</string>
-    <string name="whats_new_facecam_title">ഫേസ് കാം ചേർത്തു</string>
-    <string name="whats_new_facecam_desc">ക്യാമറ ക്രമീകരണങ്ങൾക്കായി ബബിളിലെ ക്യാമറ ഐക്കണിൽ 2 സെക്കൻഡ് അമർത്തിപ്പിടിക്കുക (മുൻഭാഗം/പിൻഭാഗം മാറ്റുക, വലുപ്പം മാറ്റുക, വൃത്തം/ചതുരം ആകൃതി).</string>
-    <string name="whats_new_widgets_title">2 വിജറ്റുകൾ ചേർത്തു</string>
-    <string name="whats_new_widgets_desc">തത്സമയ ഓഡിയോ, ക്യാമറ, ഓറിയന്റേഷൻ ടോഗിളുകൾ എന്നിവയോടുകൂടിയ 1×1 ദ്രുത റെക്കോർഡ് &amp; 1×2 കൺട്രോൾ സെന്റർ വിജറ്റുകൾ ചേർത്തു.</string>
-    <string name="whats_new_fixes_title">ചെറിയ ബഗ് പരിഹാരങ്ങൾ</string>
-    <string name="whats_new_fixes_desc">പ്രത്യേകം സ്‌ക്രീൻ ക്യാപ്‌ചർ ഡയലോഗ്, സമന്വയിപ്പിച്ച ലൈവ് ക്യാമറ നില, സ്ഥിരത മെച്ചപ്പെടുത്തലുകൾ.</string>
+    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_glass_title">ലിക്വിഡ്-ഗ്ലാസ് UI &amp; കസ്റ്റം സേവ് ഫോൾഡർ</string>
+    <string name="whats_new_glass_desc">ആപ്പ്, ഡയലോഗുകൾ, ഫ്ലോട്ടിംഗ് ബബിൾ, ബ്രഷ് ടൂൾബാർ എന്നിവ Android 12+ ബ്ലർ സഹിതം ഫ്രോസ്റ്റഡ് ഗ്ലാസാക്കി; ചെറിയ 40dp ബബിളും ഹെഡറിൽ കാണിക്കുന്ന കസ്റ്റം റെക്കോർഡിംഗ് ലൊക്കേഷനും ചേർത്തു.</string>
+    <string name="whats_new_engine_title">ഡൈനാമിക് FPS, ബിറ്റ്‌റേറ്റ് &amp; റെക്കോർഡിംഗ് ഫിക്സുകൾ</string>
+    <string name="whats_new_engine_desc">DYN FPS (ഡിസ്പ്ലേയുടെ പരമാവധി Hz വരെ), DYN ബിറ്റ്‌റേറ്റ് (48 Mbps വരെ), 4M–32M എന്നിവ ചേർത്തു; ഓഡിയോ-വീഡിയോ സിങ്ക്, റെസല്യൂഷൻ സ്കെയിലിംഗ്, ലോ-FPS പ്രശ്നങ്ങൾ പരിഹരിച്ചു.</string>
+    <string name="whats_new_controls_title">സ്മാർട്ട് ബബിൾ, ബ്രഷ് &amp; നോട്ടിഫിക്കേഷനുകൾ</string>
+    <string name="whats_new_controls_desc">ഓൺ ആകുമ്പോൾ സ്ഥിരം സ്റ്റാൻഡ്‌ബൈ ബബിൾ, യഥാർത്ഥ Android നോട്ടിഫിക്കേഷൻ ബട്ടണുകൾ (ആപ്പ് തുറന്നാലും Hide നിലനിർത്തുന്നു), സ്ക്രോൾ ചെയ്യാവുന്ന ഓട്ടോ-ഡോക്കിംഗ് Move/Cursor.</string>
     <string name="whats_new_btn">മനസ്സിലായി</string>
 </resources>

@@ -28,6 +28,7 @@
     <string name="audio_quality_label">គុណភាពសំឡេង</string>
     
     <string name="naming_template_label">ទម្រង់ឈ្មោះ</string>
+    <string name="save_location_label">ទីតាំងរក្សាទុកការថត</string>
 
     <string-array name="resolution_options">
         <item>ដើម</item>
@@ -164,12 +165,12 @@
     <string name="toast_camera_off">ផ្ទាំងកាមេរ៉ា: បិទ</string>
     <string name="toast_camera_armed">កាមេរ៉ា: បើក (ចាប់ផ្តើមជាមួយការថត)</string>
     <string name="whats_new_title">មានអ្វីថ្មី</string>
-    <string name="whats_new_version">v3.1.1</string>
-    <string name="whats_new_facecam_title">បានបន្ថែម Face Cam</string>
-    <string name="whats_new_facecam_desc">សង្កត់ ២ វិនាទីលើរូបតំណាងកាមេរ៉ាក្នុងពពុះសម្រាប់ការកំណត់កាមេរ៉ា (ប្តូរមុខ/ក្រោយ, ប្តូរទំហំ, រាងរង្វង់/ចតុកោណ)។</string>
-    <string name="whats_new_widgets_title">បានបន្ថែម Widget ចំនួន ២</string>
-    <string name="whats_new_widgets_desc">បានបន្ថែម widget ថតរហ័ស 1×1 និងមជ្ឈមណ្ឌលបញ្ជា 1×2 ជាមួយប៊ូតុងបិទបើកសំឡេង កាមេរ៉ា និងទិសដៅផ្ទាល់។</string>
-    <string name="whats_new_fixes_title">ការជួសជុលកំហុសតូចតាច</string>
-    <string name="whats_new_fixes_desc">ញែកប្រអប់សារចាប់យកអេក្រង់ ធ្វើសមកាលកម្មស្ថានភាពកាមេរ៉ាផ្ទាល់ និងកែលម្អស្ថេរភាព។</string>
+    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_glass_title">Liquid-Glass UI និងថតរក្សាទុកផ្ទាល់ខ្លួន</string>
+    <string name="whats_new_glass_desc">កែលម្អកម្មវិធី ផ្ទាំងសន្ទនា ប៊ូតុងអណ្តែត និងជក់ជាកញ្ចក់ស្រអាប់ជាមួយ Android 12+ blur ពពុះតូច 40dp និងការជ្រើសរើសទីតាំងរក្សាទុកក្នុងរបារខាងលើ។</string>
+    <string name="whats_new_engine_title">FPS និង Bitrate ថាមវន្ត + ការកែសម្រួលថត</string>
+    <string name="whats_new_engine_desc">បន្ថែម DYN FPS (ដល់ Hz អតិបរមា), DYN Bitrate (ដល់ 48 Mbps) និង 4M–32M; ជួសជុលភាពស៊ីគ្នាសំឡេង-វីដេអូ កម្រិតភាពច្បាស់ និងការធ្លាក់ FPS ទាប។</string>
+    <string name="whats_new_controls_title">ពពុះឆ្លាតវៃ ជក់ និងការជូនដំណឹង</string>
+    <string name="whats_new_controls_desc">ពពុះរង់ចាំបើកជានិច្ចពេលបើក ប៊ូតុងជូនដំណឹង Android ពិត (រក្សាស្ថានភាពលាក់ពេលបើកកម្មវិធី) និង Move/Cursor បិទដោយស្វ័យប្រវត្តិដោយអាចរំកិលអេក្រង់បាន។</string>
     <string name="whats_new_btn">យល់ហើយ</string>
 </resources>

@@ -28,6 +28,7 @@
     <string name="audio_quality_label">UBORA WA SAUTI</string>
     
     <string name="naming_template_label">VIONGOZI VYA JINA</string>
+    <string name="save_location_label">MAHALI PA KUREKODI</string>
 
     <string-array name="resolution_options">
         <item>ASILI</item>
@@ -164,12 +165,12 @@
     <string name="toast_camera_off">Uwekeleaji wa Kamera: UMEZIMWA</string>
     <string name="toast_camera_armed">Kamera: IMEWASHWA (Huanza na kurekodi)</string>
     <string name="whats_new_title">YALIYO MAPYA</string>
-    <string name="whats_new_version">v3.1.1</string>
-    <string name="whats_new_facecam_title">Kamera ya Uso Imeongezwa</string>
-    <string name="whats_new_facecam_desc">Shikilia kwa sekunde 2 kwenye ikoni ya kamera kwenye kiputo kwa mipangilio ya kamera (badilisha mbele/nyuma, badilisha ukubwa, umbo la duara/mstatili).</string>
-    <string name="whats_new_widgets_title">Wijeti 2 Zimeongezwa</string>
-    <string name="whats_new_widgets_desc">Imeongeza wijeti za 1×1 Rekodi ya Haraka &amp; 1×2 Kituo cha Kudhibiti zenye vibadilishi vya sauti ya moja kwa moja, kamera, na mwelekeo.</string>
-    <string name="whats_new_fixes_title">Marekebisho Madogo ya Hitilafu</string>
-    <string name="whats_new_fixes_desc">Kisanduku cha kunasa skrini kilichotengwa, hali ya kamera ya moja kwa moja iliyosawazishwa, na maboresho ya uthabiti.</string>
+    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_glass_title">Mwonekano wa Liquid-Glass na Folda Maalum</string>
+    <string name="whats_new_glass_desc">Programu, visanduku, vitufe vinavyoelea na brashi vimeboreshwa kwa kioo chenye ukungu wa Android 12+, kiputo kidogo cha 40dp na eneo maalum la kuhifadhi juu.</string>
+    <string name="whats_new_engine_title">FPS/Bitrate ya Kiotomatiki na Marekebisho</string>
+    <string name="whats_new_engine_desc">Imeongezwa DYN FPS (hadi Hz ya juu ya skrini), DYN Bitrate (hadi 48 Mbps) na 4M–32M; kurekebisha usawazishaji wa sauti na video, ubora wa picha na kushuka kwa FPS.</string>
+    <string name="whats_new_controls_title">Kiputo, Brashi na Arifa Bora Zaidi</string>
+    <string name="whats_new_controls_desc">Kiputo cha kusubiri daima kikiwashwa, vitufe halisi vya arifa ya Android (vinavyohifadhi hali ya Ficha) na Move/Cursor zinazojificha kiotomatiki huku skrini ikitembea.</string>
     <string name="whats_new_btn">NIMEELEWA</string>
 </resources>

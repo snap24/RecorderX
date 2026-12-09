@@ -28,6 +28,7 @@
     <string name="audio_quality_label">অডিও গুণমান</string>
     
     <string name="naming_template_label">আউটপুট টেমপ্লেট</string>
+    <string name="save_location_label">রেকর্ডিংয়ের অবস্থান</string>
 
     <string-array name="resolution_options">
         <item>মূল</item>
@@ -164,12 +165,12 @@
     <string name="toast_camera_off">ক্যামেরা ওভারলে: বন্ধ</string>
     <string name="toast_camera_armed">ক্যামেরা: চালু (রেকর্ডিংয়ের সাথে শুরু হবে)</string>
     <string name="whats_new_title">নতুন কী আছে</string>
-    <string name="whats_new_version">v3.1.1</string>
-    <string name="whats_new_facecam_title">ফেস ক্যাম যুক্ত হয়েছে</string>
-    <string name="whats_new_facecam_desc">ক্যামেরা সেটিংসের জন্য বাবলের ক্যামেরা আইকনে ২ সেকেন্ড ধরে রাখুন (সামনে/পেছনে পরিবর্তন, আকার পরিবর্তন, বৃত্ত/আয়তাকার আকার)।</string>
-    <string name="whats_new_widgets_title">২টি উইজেট যুক্ত হয়েছে</string>
-    <string name="whats_new_widgets_desc">লাইভ অডিও, ক্যামেরা এবং ওরিয়েন্টেশন টগলসহ ১×১ দ্রুত রেকর্ড ও ১×২ কন্ট্রোল সেন্টার উইজেট যুক্ত করা হয়েছে।</string>
-    <string name="whats_new_fixes_title">ক্ষুদ্র ত্রুটি সংশোধন</string>
-    <string name="whats_new_fixes_desc">আইসোলেটেড স্ক্রিন ক্যাপচার ডায়ালগ, সিঙ্ক্রোনাইজড লাইভ ক্যামেরা স্ট্যাটাস এবং স্থিতিশীলতা বৃদ্ধি।</string>
+    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_glass_title">লিকুইড-গ্লাস UI ও কাস্টম সেভ ফোল্ডার</string>
+    <string name="whats_new_glass_desc">অ্যাপ, ডায়ালগ, ফ্লোটিং বাবল ও ব্রাশ টুলবার Android 12+ ব্লারসহ ফ্রস্টেড গ্লাসে নতুনভাবে সাজানো হয়েছে; সাথে আছে ছোট 40dp বাবল ও হেডারে কাস্টম রেকর্ডিং লোকেশন।</string>
+    <string name="whats_new_engine_title">ডাইনামিক FPS, বিটরেট ও রেকর্ডিং ফিক্স</string>
+    <string name="whats_new_engine_desc">DYN FPS (ডিসপ্লের সর্বোচ্চ Hz পর্যন্ত), DYN বিটরেট (৪৮ Mbps পর্যন্ত) ও 4M–32M যোগ হয়েছে; অডিও-ভিডিও সিঙ্ক, রেজোলিউশন স্কেলিং ও লো-FPS ড্রপ সমস্যার সমাধান হয়েছে।</string>
+    <string name="whats_new_controls_title">স্মার্ট বাবল, ব্রাশ ও নোটিফিকেশন</string>
+    <string name="whats_new_controls_desc">চালু থাকলে সবসময় স্ট্যান্ডবাই বাবল, আসল Android নোটিফিকেশন অ্যাকশন বাটন (অ্যাপ খুললেও লুকানো অবস্থা বজায় রাখে), ও নিচে স্ক্রল সুবিধাসহ অটো-ডকিং Move/Cursor।</string>
     <string name="whats_new_btn">বুঝেছি</string>
 </resources>

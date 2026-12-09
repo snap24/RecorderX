@@ -28,6 +28,7 @@
     <string name="audio_quality_label">GARSO KOKYBĖ</string>
     
     <string name="naming_template_label">PAVADINIMO ŠABLONAS</string>
+    <string name="save_location_label">ĮRAŠO VIETA</string>
 
     <string-array name="resolution_options">
         <item>ORIGINALI</item>
@@ -164,12 +165,12 @@
     <string name="toast_camera_off">Kameros perdanga: IŠJUNGTA</string>
     <string name="toast_camera_armed">Kamera: ĮJUNGTA (Prasideda su įrašu)</string>
     <string name="whats_new_title">KAS NAUJO</string>
-    <string name="whats_new_version">v3.1.1</string>
-    <string name="whats_new_facecam_title">Pridėta veido kamera</string>
-    <string name="whats_new_facecam_desc">Palaikykite 2 sek. kameros piktogramą burbule kameros nustatymams (keisti priekinę/galinę, keisti dydį, apskritimo/stačiakampio formą).</string>
-    <string name="whats_new_widgets_title">Pridėti 2 valdikliai</string>
-    <string name="whats_new_widgets_desc">Pridėti 1×1 „Greitas įrašymas“ ir 1×2 „Valdymo centras“ valdikliai su tiesioginiais garso, kameros ir orientacijos perjungikliais.</string>
-    <string name="whats_new_fixes_title">Nedideli klaidų pataisymai</string>
-    <string name="whats_new_fixes_desc">Izoliuotas ekrano fiksavimo dialogo langas, sinchronizuota tiesioginė kameros būsena ir stabilumo patobulinimai.</string>
+    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_glass_title">Liquid-Glass UI ir pasirinktinis aplankas</string>
+    <string name="whats_new_glass_desc">Programėlė, dialogai, slankūs valdikliai ir teptuko juosta atnaujinti matiniu stiklu su Android 12+ suliejimu, kompaktišku 40dp burbulu ir antraštėje rodoma įrašymo vieta.</string>
+    <string name="whats_new_engine_title">Dinaminis FPS, bitų sparta ir pataisymai</string>
+    <string name="whats_new_engine_desc">Pridėta DYN FPS (iki maks. ekrano Hz), DYN Bitrate (iki 48 Mbps) ir 4M–32M; ištaisytas garso ir vaizdo sinchronizavimas, raiškos mastelis bei žemo FPS kritimai.</string>
+    <string name="whats_new_controls_title">Išmanesnis burbulas, teptukas ir pranešimai</string>
+    <string name="whats_new_controls_desc">Nuolatinis budėjimo burbulas įjungus, tikri Android pranešimų mygtukai (išlaiko Slėpti būseną atidarius programą) ir automatiškai suskleidžiami Move/Cursor su slinkimu.</string>
     <string name="whats_new_btn">SUPRATAU</string>
 </resources>

@@ -28,6 +28,7 @@
     <string name="audio_quality_label">ხმის ხარისხი</string>
     
     <string name="naming_template_label">სახელის შაბლონი</string>
+    <string name="save_location_label">ჩაწერის მდებარეობა</string>
 
     <string-array name="resolution_options">
         <item>ორიგინალი</item>
@@ -164,12 +165,12 @@
     <string name="toast_camera_off">კამერის გადაფარვა: გამორთულია</string>
     <string name="toast_camera_armed">კამერა: ჩართულია (იწყება ჩაწერასთან ერთად)</string>
     <string name="whats_new_title">რა არის ახალი</string>
-    <string name="whats_new_version">v3.1.1</string>
-    <string name="whats_new_facecam_title">დაემატა სახის კამერა</string>
-    <string name="whats_new_facecam_desc">კამერის პარამეტრებისთვის გეჭიროთ 2 წამი ბუშტში კამერის ხატულაზე (წინა/უკანა გადართვა, ზომის შეცვლა, წრე/მართკუთხედი ფორმა).</string>
-    <string name="whats_new_widgets_title">დაემატა 2 ვიჯეტი</string>
-    <string name="whats_new_widgets_desc">დაემატა 1×1 სწრაფი ჩაწერა და 1×2 მართვის ცენტრი ვიჯეტები ცოცხალი აუდიოს, კამერის და ორიენტაციის გადამრთველებით.</string>
-    <string name="whats_new_fixes_title">მცირე ხარვეზების გასწორება</string>
-    <string name="whats_new_fixes_desc">იზოლირებული ეკრანის გადაღების დიალოგი, სინქრონიზებული პირდაპირი კამერის სტატუსი და სტაბილურობის გაუმჯობესებები.</string>
+    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_glass_title">Liquid-Glass UI და შენახვის საქაღალდე</string>
+    <string name="whats_new_glass_desc">განახლებული მქრქალი შუშის ინტერფეისი Android 12+ ბუნდოვანებით, კომპაქტური 40dp ბუშტი და სათაურში ნაჩვენები ჩაწერის საქაღალდის არჩევა.</string>
+    <string name="whats_new_engine_title">დინამიური FPS, ბიტრეიტი და გასწორებები</string>
+    <string name="whats_new_engine_desc">დაემატა DYN FPS (ეკრანის მაქს. Hz-მდე), DYN Bitrate (48 Mbps-მდე) და 4M–32M; გასწორდა აუდიო-ვიდეო სინქრონიზაცია, გარჩევადობა და დაბალი FPS-ის ვარდნები.</string>
+    <string name="whats_new_controls_title">უფრო ჭკვიანი ბუშტი, ფუნჯი და შეტყობინებები</string>
+    <string name="whats_new_controls_desc">მუდმივი მოლოდინის ბუშტი ჩართვისას, Android-ის რეალური შეტყობინების ღილაკები (ინახავს დამალულ სტატუსს) და ეკრანის სქროლვით ავტო-ჩაკეცვადი Move/Cursor.</string>
     <string name="whats_new_btn">გასაგებია</string>
 </resources>

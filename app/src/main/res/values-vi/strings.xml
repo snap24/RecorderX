@@ -28,6 +28,7 @@
     <string name="audio_quality_label">CHẤT LƯỢNG ÂM THANH</string>
     
     <string name="naming_template_label">MẪU TÊN FILE</string>
+    <string name="save_location_label">VỊ TRÍ LƯU</string>
 
     <string-array name="resolution_options">
         <item>GỐC</item>
@@ -164,12 +165,12 @@
     <string name="toast_camera_off">Lớp phủ máy ảnh: TẮT</string>
     <string name="toast_camera_armed">Máy ảnh: BẬT (Bắt đầu khi ghi hình)</string>
     <string name="whats_new_title">CÓ GÌ MỚI</string>
-    <string name="whats_new_version">v3.1.1</string>
-    <string name="whats_new_facecam_title">Thêm Face Cam</string>
-    <string name="whats_new_facecam_desc">Giữ 2 giây vào biểu tượng máy ảnh trên bóng nổi để mở cài đặt (chuyển trước/sau, đổi kích thước, hình tròn/chữ nhật).</string>
-    <string name="whats_new_widgets_title">Thêm 2 Tiện ích</string>
-    <string name="whats_new_widgets_desc">Thêm tiện ích Ghi nhanh 1×1 &amp; Trung tâm điều khiển 1×2 với các nút chuyển đổi âm thanh, máy ảnh và xoay màn hình trực tiếp.</string>
-    <string name="whats_new_fixes_title">Sửa một số lỗi nhỏ</string>
-    <string name="whats_new_fixes_desc">Cách ly hộp thoại chụp màn hình, đồng bộ hóa trạng thái máy ảnh trực tiếp và cải thiện độ ổn định.</string>
+    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_glass_title">Giao diện Liquid-Glass &amp; Thư mục tùy chọn</string>
+    <string name="whats_new_glass_desc">Thiết kế lại ứng dụng, hộp thoại, nút nổi và thanh cọ vẽ bằng kính mờ hỗ trợ làm mờ Android 12+, bóng nổi 40dp gọn hơn và chọn thư mục lưu hiển thị ở thanh trên.</string>
+    <string name="whats_new_engine_title">FPS/Bitrate động &amp; Sửa lỗi quay màn hình</string>
+    <string name="whats_new_engine_desc">Thêm DYN FPS (lên đến Hz tối đa màn hình), DYN Bitrate (tối đa 48 Mbps) và 4M–32M; sửa lệch tiếng-hình, lỗi độ phân giải đa thiết bị và tụt FPS thấp.</string>
+    <string name="whats_new_controls_title">Bóng nổi, Cọ vẽ &amp; Thông báo thông minh hơn</string>
+    <string name="whats_new_controls_desc">Bóng nổi chờ luôn bật khi kích hoạt, nút thông báo Android chuẩn (giữ nguyên trạng thái Ẩn khi mở app) và tự thu gọn Move/Cursor cho phép cuộn màn hình bên dưới.</string>
     <string name="whats_new_btn">ĐÃ HIỂU</string>
 </resources>

@@ -28,6 +28,7 @@
     <string name="audio_quality_label">DARA AUDIO</string>
     
     <string name="naming_template_label">APATUN ORO</string>
+    <string name="save_location_label">IBI TÍTỌ́JÚ GBÍGBÀ</string>
 
     <string-array name="resolution_options">
         <item>NATIVE</item>
@@ -164,12 +165,12 @@
     <string name="toast_camera_off">Ibora Kamẹra: PA</string>
     <string name="toast_camera_armed">Kamẹra: ON (Bẹrẹ pẹlu gbigbasilẹ)</string>
     <string name="whats_new_title">KINI TITUN</string>
-    <string name="whats_new_version">v3.1.1</string>
-    <string name="whats_new_facecam_title">Ṣafikun Kamẹra Oju</string>
-    <string name="whats_new_facecam_desc">Tẹ aami kamẹra mọlẹ fun iṣẹju 2 ninu nkuta fun awọn eto kamẹra (yipada iwaju/ẹhin, yipada iwọn, apẹrẹ yika/onigun mẹrin).</string>
-    <string name="whats_new_widgets_title">Ṣafikun Awọn Widget 2</string>
-    <string name="whats_new_widgets_desc">Ṣafikun 1×1 Gbigbasilẹ Ni kiakia &amp; 1×2 Gbọngan Iṣakoso awọn widget pẹlu ohun laaye, kamẹra, ati awọn iyipada iduro.</string>
-    <string name="whats_new_fixes_title">Awọn Atunṣe Kokoro Kekere</string>
-    <string name="whats_new_fixes_desc">Ifọrọwerọ gbigba iboju ti a ya sọtọ, ipo kamẹra laaye ti o ṣiṣẹpọ, ati awọn ilọsiwaju iduroṣinṣin.</string>
+    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_glass_title">Liquid-Glass UI &amp; Fóldà Ìpamọ́ Àdáni</string>
+    <string name="whats_new_glass_desc">A ṣe àtúnṣe àwòrán gílásì tútù pẹ̀lú Android 12+ blur fún ohun èlò, àwọn fèrèsé àti bọ́tìnì léfòó 40dp kékeré, pẹ̀lú yíyàn ibi ìpamọ́ fídíò ní òkè.</string>
+    <string name="whats_new_engine_title">FPS Àyípadà, Bitrate &amp; Àtúnṣe Gígba</string>
+    <string name="whats_new_engine_desc">A fi DYN FPS (títí dé Hz gíga jùlọ), DYN Bitrate (títí dé 48 Mbps) àti 4M–32M kún un; a tún ìbámu ohùn-fídíò, ìwọ̀n àwòrán àti ìdínkù FPS ṣe.</string>
+    <string name="whats_new_controls_title">Bọ́ọ̀bù, Búrọ́ṣì &amp; Ìfitọ́nilétí Tó Gbọ́n Jù</string>
+    <string name="whats_new_controls_desc">Bọ́ọ̀bù ìmúrasílẹ̀ nígbà gbogbo tó bá ti ṣí, àwọn bọ́tìnì ìfitọ́nilétí Android gidi (tó ń pa ìpamọ́ mọ́), àti Move/Cursor tó ń tì fúnra rẹ̀ pẹ̀lú yíyí ojú-ìbòjú.</string>
     <string name="whats_new_btn">MO TI GBỌ́</string>
 </resources>

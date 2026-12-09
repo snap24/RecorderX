@@ -28,6 +28,7 @@
     <string name="audio_quality_label">ਆਡੀਓ ਗੁਣਵੱਤਾ</string>
     
     <string name="naming_template_label">ਆਉਟਪੁੱਟ ਟੈਂਪਲੇਟ</string>
+    <string name="save_location_label">ਰਿਕਾਰਡਿੰਗ ਟਿਕਾਣਾ</string>
 
     <string-array name="resolution_options">
         <item>ਅਸਲ</item>
@@ -164,12 +165,12 @@
     <string name="toast_camera_off">ਕੈਮਰਾ ਓਵਰਲੇ: ਬੰਦ</string>
     <string name="toast_camera_armed">ਕੈਮਰਾ: ਚਾਲੂ (ਰਿਕਾਰਡਿੰਗ ਨਾਲ ਸ਼ੁਰੂ ਹੁੰਦਾ ਹੈ)</string>
     <string name="whats_new_title">ਨਵਾਂ ਕੀ ਹੈ</string>
-    <string name="whats_new_version">v3.1.1</string>
-    <string name="whats_new_facecam_title">ਫੇਸ ਕੈਮ ਜੋੜਿਆ ਗਿਆ</string>
-    <string name="whats_new_facecam_desc">ਕੈਮਰਾ ਸੈਟਿੰਗਾਂ ਲਈ ਬੁਲਬੁਲੇ ਵਿੱਚ ਕੈਮਰਾ ਆਈਕਨ ਨੂੰ 2 ਸਕਿੰਟ ਦਬਾ ਕੇ ਰੱਖੋ (ਅੱਗੇ/ਪਿੱਛੇ ਬਦਲੋ, ਆਕਾਰ ਬਦਲੋ, ਗੋਲ/ਆਇਤਕਾਰ ਆਕਾਰ)।</string>
-    <string name="whats_new_widgets_title">2 ਵਿਜੇਟ ਜੋੜੇ ਗਏ</string>
-    <string name="whats_new_widgets_desc">ਲਾਈਵ ਆਡੀਓ, ਕੈਮਰਾ ਅਤੇ ਦਿਸ਼ਾ ਟੌਗਲਸ ਦੇ ਨਾਲ 1×1 ਤੁਰੰਤ ਰਿਕਾਰਡ ਅਤੇ 1×2 ਕੰਟਰੋਲ ਕੇਂਦਰ ਵਿਜੇਟਸ ਜੋੜੇ ਗਏ।</string>
-    <string name="whats_new_fixes_title">ਛੋਟੀਆਂ ਗਲਤੀਆਂ ਦਾ ਸੁਧਾਰ</string>
-    <string name="whats_new_fixes_desc">ਵੱਖਰਾ ਸਕ੍ਰੀਨ ਕੈਪਚਰ ਡਾਇਲਾਗ, ਸਮਕਾਲੀ ਲਾਈਵ ਕੈਮਰਾ ਸਥਿਤੀ ਅਤੇ ਸਥਿਰਤਾ ਸੁਧਾਰ।</string>
+    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_glass_title">ਲਿਕਵਿਡ-ਗਲਾਸ UI ਅਤੇ ਕਸਟਮ ਸੇਵ ਫੋਲਡਰ</string>
+    <string name="whats_new_glass_desc">ਐਪ, ਡਾਇਲਾਗ, ਫਲੋਟਿੰਗ ਬਬਲ ਅਤੇ ਬ੍ਰਸ਼ ਟੂਲਬਾਰ ਨੂੰ Android 12+ ਬਲਰ ਨਾਲ ਫਰੌਸਟਡ ਗਲਾਸ ਲੁੱਕ, 40dp ਛੋਟਾ ਬਬਲ ਅਤੇ ਹੈਡਰ ਵਿੱਚ ਦਿਸਣ ਵਾਲੀ ਕਸਟਮ ਰਿਕਾਰਡਿੰਗ ਲੋਕੇਸ਼ਨ ਦਿੱਤੀ ਗਈ।</string>
+    <string name="whats_new_engine_title">ਡਾਇਨਾਮਿਕ FPS, ਬਿੱਟਰੇਟ ਅਤੇ ਰਿਕਾਰਡਿੰਗ ਸੁਧਾਰ</string>
+    <string name="whats_new_engine_desc">DYN FPS (ਸਕ੍ਰੀਨ ਦੇ ਵੱਧ ਤੋਂ ਵੱਧ Hz ਤੱਕ), DYN ਬਿੱਟਰੇਟ (48 Mbps ਤੱਕ) ਅਤੇ 4M–32M ਸ਼ਾਮਲ ਕੀਤੇ; ਆਡੀਓ-ਵੀਡੀਓ ਸਿੰਕ, ਰੈਜ਼ੋਲਿਊਸ਼ਨ ਸਕੇਲਿੰਗ ਅਤੇ ਘੱਟ FPS ਡਰਾਪ ਠੀਕ ਕੀਤੇ।</string>
+    <string name="whats_new_controls_title">ਸਮਾਰਟ ਬਬਲ, ਬ੍ਰਸ਼ ਅਤੇ ਨੋਟੀਫਿਕੇਸ਼ਨ</string>
+    <string name="whats_new_controls_desc">ਚਾਲੂ ਹੋਣ ਤੇ ਹਮੇਸ਼ਾ ਤਿਆਰ ਸਟੈਂਡਬਾਈ ਬਬਲ, ਅਸਲੀ Android ਨੋਟੀਫਿਕੇਸ਼ਨ ਬਟਨ (ਐਪ ਖੋਲ੍ਹਣ ਤੇ Hide ਸਥਿਤੀ ਬਰਕਰਾਰ ਰਹਿੰਦੀ ਹੈ) ਅਤੇ ਸਕਰੋਲਯੋਗ ਆਟੋ-ਡੌਕ Move/Cursor।</string>
     <string name="whats_new_btn">ਸਮਝ ਗਿਆ</string>
 </resources>

@@ -28,6 +28,7 @@
     <string name="audio_quality_label">KALIDAD NG AUDIO</string>
     
     <string name="naming_template_label">PATTERN NG PANGALAN</string>
+    <string name="save_location_label">LOKASYON NG RECORDING</string>
 
     <string-array name="resolution_options">
         <item>ASAL</item>
@@ -164,12 +165,12 @@
     <string name="toast_camera_off">Camera Overlay: SARADO</string>
     <string name="toast_camera_armed">Kamera: BUKAS (Magsisimula kasabay ng pag-record)</string>
     <string name="whats_new_title">MGA BAGONG TAMPOK</string>
-    <string name="whats_new_version">v3.1.1</string>
-    <string name="whats_new_facecam_title">Nagdagdag ng Face Cam</string>
-    <string name="whats_new_facecam_desc">Pindutin nang 2 seg ang icon ng camera sa bula para sa mga setting ng cam (lumipat sa harap/likod, baguhin ang laki, bilog/parihabang hugis).</string>
-    <string name="whats_new_widgets_title">Nagdagdag ng 2 Widget</string>
-    <string name="whats_new_widgets_desc">Nagdagdag ng 1×1 Quick Record at 1×2 Control Center widget na may live na toggle para sa audio, camera, at oryentasyon.</string>
-    <string name="whats_new_fixes_title">Mga Minor na Pag-aayos</string>
-    <string name="whats_new_fixes_desc">Inhiwalay ang dialog ng pagkuha ng screen, sini-sync ang live status ng camera, at pinahusay ang katatagan.</string>
+    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_glass_title">Liquid-Glass UI &amp; Custom Save Folder</string>
+    <string name="whats_new_glass_desc">Bagong frosted glass look na may Android 12+ blur sa app, dialogs, bubble at brush toolbar, mas maliit na 40dp bubble, at custom Recording Location sa itaas.</string>
+    <string name="whats_new_engine_title">Dynamic FPS, Bitrate at Recording Fixes</string>
+    <string name="whats_new_engine_desc">Dinagdagan ng DYN FPS (hanggang max Hz ng screen), DYN Bitrate (hanggang 48 Mbps) at 4M–32M; naayos ang audio-video sync, resolution scaling, at low-FPS drops.</string>
+    <string name="whats_new_controls_title">Mas Matalinong Bubble, Brush at Notifications</string>
+    <string name="whats_new_controls_desc">Laging naka-standby ang bubble kapag naka-ON, totoong Android notification buttons (pinapanatili ang Hide state), at auto-docking Move/Cursor na pwedeng i-scroll ang screen.</string>
     <string name="whats_new_btn">NAKUHA KO</string>
 </resources>

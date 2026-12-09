@@ -28,6 +28,7 @@
     <string name="audio_quality_label">KUALITAS AUDIO</string>
     
     <string name="naming_template_label">CITHAKAN JENEG</string>
+    <string name="save_location_label">PANGGONAN REKAMAN</string>
 
     <string-array name="resolution_options">
         <item>ASLI</item>
@@ -164,12 +165,12 @@
     <string name="toast_camera_off">Lapisan Kamera: MATI</string>
     <string name="toast_camera_armed">Kamera: URIP (Mulai bareng rekaman)</string>
     <string name="whats_new_title">SING ANYAR</string>
-    <string name="whats_new_version">v3.1.1</string>
-    <string name="whats_new_facecam_title">Nambahake Face Cam</string>
-    <string name="whats_new_facecam_desc">Tahan 2 detik ing lambang kamera ing gelembung kanggo setelan kamera (ganti ngarep/mburi, ganti ukuran, wujud bunder/pesagi dawa).</string>
-    <string name="whats_new_widgets_title">Nambahake 2 Widget</string>
-    <string name="whats_new_widgets_desc">Nambahake widget Rekam Cepet 1×1 &amp; Pusat Kontrol 1×2 kanthi tombol langsung audio, kamera, lan orientasi.</string>
-    <string name="whats_new_fixes_title">Ndandani Bug Cilik</string>
-    <string name="whats_new_fixes_desc">Dialog rekaman layar dipisahake, status kamera langsung disinkronake, lan stabilitas ditingkatake.</string>
+    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_glass_title">UI Liquid-Glass &amp; Folder Simpen Kustom</string>
+    <string name="whats_new_glass_desc">Desain kaca buram anyar kanggo app, dialog, kontrol ngambang &amp; kuas nganggo blur Android 12+, gelembung cilik 40dp, lan pilihan panggonan ngrekam ing ndhuwur.</string>
+    <string name="whats_new_engine_title">FPS &amp; Bitrate Dinamis + Dandani Rekam</string>
+    <string name="whats_new_engine_desc">Nambah DYN FPS (nganti Hz maksimal layar), DYN Bitrate (nganti 48 Mbps) lan 4M–32M; ndandani sinkronisasi swara-video, ukuran resolusi, lan drop FPS cendhek.</string>
+    <string name="whats_new_controls_title">Gelembung, Kuas &amp; Notifikasi Luwih Pinter</string>
+    <string name="whats_new_controls_desc">Gelembung siyaga tansah urip yen diaktifake, tombol notifikasi Android asli (njaga status Singidaken), lan mode Move/Cursor otomatis nutup supaya layar bisa digeser.</string>
     <string name="whats_new_btn">WIS PAHAM</string>
 </resources>

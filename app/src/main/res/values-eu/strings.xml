@@ -28,6 +28,7 @@
     <string name="audio_quality_label">AUDIO KALITATEA</string>
     
     <string name="naming_template_label">IZEN TXANTILOIA</string>
+    <string name="save_location_label">GRABAZIO KOKAPENA</string>
 
     <string-array name="resolution_options">
         <item>NATIVE</item>
@@ -164,12 +165,12 @@
     <string name="toast_camera_off">Kameraren gainjartzea: DESAKTIBATUTA</string>
     <string name="toast_camera_armed">Kamera: AKTIBATUTA (Grabaketarekin batera hasten da)</string>
     <string name="whats_new_title">BERRITASUNAK</string>
-    <string name="whats_new_version">v3.1.1</string>
-    <string name="whats_new_facecam_title">Face Cam gehitu da</string>
-    <string name="whats_new_facecam_desc">Eduki sakatuta 2 segundoz kameraren ikonoa burbuilan kameraren ezarpenetarako (aldatu aurrealdea/atzealdea, tamaina aldatu, zirkulu/laukizuzen forma).</string>
-    <string name="whats_new_widgets_title">2 widget gehitu dira</string>
-    <string name="whats_new_widgets_desc">1×1 Grabaketa azkarra eta 1×2 Kontrol-zentroa widgetak gehitu dira zuzeneko audio, kamera eta orientazio etengailuekin.</string>
-    <string name="whats_new_fixes_title">Akats txikien konponketak</string>
-    <string name="whats_new_fixes_desc">Pantaila-argazkiaren elkarrizketa-koadro isolatua, kameraren zuzeneko egoera sinkronizatua eta egonkortasun hobekuntzak.</string>
+    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_glass_title">Liquid-Glass UI eta karpeta pertsonalizatua</string>
+    <string name="whats_new_glass_desc">Aplikazioa, elkarrizketak, kontrol flotagarriak eta pintzel-barra beira izoztuz berrituta (Android 12+ lausotzearekin), 40dp burbuila trinkoa eta goiburuan ikusgai dagoen gordetze-karpeta.</string>
+    <string name="whats_new_engine_title">FPS eta Bitrate dinamikoak + Konponketak</string>
+    <string name="whats_new_engine_desc">DYN FPS (pantailaren gehienezko Hz-ra arte), DYN Bitrate (48 Mbps-ra arte) eta 4M–32M gehitu dira; audio-bideo sinkronizazioa, bereizmena eta FPS jaitsierak konponduta.</string>
+    <string name="whats_new_controls_title">Burbuila, pintzela eta jakinarazpen hobeak</string>
+    <string name="whats_new_controls_desc">Beti prest dagoen burbuila gaituta dagoenean, Android jakinarazpen-botoi natiboak (Ezkutatu egoera mantentzen du) eta pantaila korritzea ahalbidetzen duten Move/Cursor automatikoak.</string>
     <string name="whats_new_btn">ULERTUTA</string>
 </resources>

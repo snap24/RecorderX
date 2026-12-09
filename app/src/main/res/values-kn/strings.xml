@@ -28,6 +28,7 @@
     <string name="audio_quality_label">ಆಡಿಯೊ ಗುಣಮಟ್ಟ</string>
     
     <string name="naming_template_label">ಔಟ್‌ಪುಟ್ ಟೆಂಪ್ಲೇಟ್</string>
+    <string name="save_location_label">ರೆಕಾರ್ಡಿಂಗ್ ಸ್ಥಳ</string>
 
     <string-array name="resolution_options">
         <item>ಮೂಲ</item>
@@ -164,12 +165,12 @@
     <string name="toast_camera_off">ಕ್ಯಾಮೆರಾ ಓವರ್‌ಲೇ: ಆಫ್</string>
     <string name="toast_camera_armed">ಕ್ಯಾಮೆರಾ: ಆನ್ (ರೆಕಾರ್ಡಿಂಗ್‌ನೊಂದಿಗೆ ಪ್ರಾರಂಭವಾಗುತ್ತದೆ)</string>
     <string name="whats_new_title">ಹೊಸತೇನಿದೆ</string>
-    <string name="whats_new_version">v3.1.1</string>
-    <string name="whats_new_facecam_title">ಫೇಸ್ ಕ್ಯಾಮ್ ಸೇರಿಸಲಾಗಿದೆ</string>
-    <string name="whats_new_facecam_desc">ಕ್ಯಾಮೆರಾ ಸೆಟ್ಟಿಂಗ್‌ಗಳಿಗಾಗಿ ಬಬಲ್‌ನಲ್ಲಿರುವ ಕ್ಯಾಮೆರಾ ಐಕಾನ್ ಅನ್ನು 2 ಸೆಕೆಂಡು ಒತ್ತಿ ಹಿಡಿಯಿರಿ (ಮುಂಭಾಗ/ಹಿಂಭಾಗ ಬದಲಿಸಿ, ಮರುಗಾತ್ರಗೊಳಿಸಿ, ವೃತ್ತ/ಆಯತ ಆಕಾರ).</string>
-    <string name="whats_new_widgets_title">2 ವಿಜೆಟ್‌ಗಳನ್ನು ಸೇರಿಸಲಾಗಿದೆ</string>
-    <string name="whats_new_widgets_desc">ಲೈವ್ ಆಡಿಯೊ, ಕ್ಯಾಮೆರಾ ಮತ್ತು ಓರಿಯಂಟೇಶನ್ ಟಾಗಲ್‌ಗಳೊಂದಿಗೆ 1×1 ತ್ವರಿತ ರೆಕಾರ್ಡ್ ಮತ್ತು 1×2 ನಿಯಂತ್ರಣ ಕೇಂದ್ರ ವಿಜೆಟ್‌ಗಳನ್ನು ಸೇರಿಸಲಾಗಿದೆ.</string>
-    <string name="whats_new_fixes_title">ಸಣ್ಣಪುಟ್ಟ ದೋಷ ಪರಿಹಾರಗಳು</string>
-    <string name="whats_new_fixes_desc">ಪ್ರತ್ಯೇಕ ಪರದೆ ಕ್ಯಾಪ್ಚರ್ ಡೈಲಾಗ್, ಸಿಂಕ್ರೊನೈಸ್ ಮಾಡಿದ ಲೈವ್ ಕ್ಯಾಮೆರಾ ಸ್ಥಿತಿ ಮತ್ತು ಸ್ಥಿರತೆಯ ಸುಧಾರಣೆಗಳು.</string>
+    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_glass_title">ಲಿಕ್ವಿಡ್-ಗ್ಲಾಸ್ UI ಮತ್ತು ಕಸ್ಟಮ್ ಫೋಲ್ಡರ್</string>
+    <string name="whats_new_glass_desc">Android 12+ ಬ್ಲರ್‌ನೊಂದಿಗೆ ಆ್ಯಪ್, ಡೈಲಾಗ್, ಫ್ಲೋಟಿಂಗ್ ಬಬಲ್ ಮತ್ತು ಬ್ರಷ್ ಟೂಲ್‌ಬಾರ್ ಫ್ರಾಸ್ಟೆಡ್ ಗ್ಲಾಸ್ ವಿನ್ಯಾಸ, 40dp ಬಬಲ್ ಮತ್ತು ಹೆಡರ್‌ನಲ್ಲಿ ಕಸ್ಟಮ್ ರೆಕಾರ್ಡಿಂಗ್ ಸ್ಥಳ.</string>
+    <string name="whats_new_engine_title">ಡೈನಾಮಿಕ್ FPS, ಬಿಟ್‌ರೇಟ್ ಮತ್ತು ರೆಕಾರ್ಡಿಂಗ್ ಫಿಕ್ಸ್</string>
+    <string name="whats_new_engine_desc">DYN FPS (ಡಿಸ್ಪ್ಲೇ ಗರಿಷ್ಠ Hz ವರೆಗೆ), DYN Bitrate (48 Mbps ವರೆಗೆ) ಮತ್ತು 4M–32M ಸೇರಿಸಲಾಗಿದೆ; ಆಡಿಯೋ-ವೀಡಿಯೊ ಸಿಂಕ್, ರೆಸಲ್ಯೂಶನ್ ಸ್ಕೇಲಿಂಗ್ ಮತ್ತು ಕಡಿಮೆ FPS ಸಮಸ್ಯೆ ಸರಿಪಡಿಸಲಾಗಿದೆ.</string>
+    <string name="whats_new_controls_title">ಸ್ಮಾರ್ಟ್ ಬಬಲ್, ಬ್ರಷ್ ಮತ್ತು ನೋಟಿಫಿಕೇಶನ್</string>
+    <string name="whats_new_controls_desc">ಆನ್ ಆಗಿದ್ದಾಗ ಸದಾ ಸ್ಟ್ಯಾಂಡ್‌ಬೈ ಬಬಲ್, ನಿಜವಾದ Android ನೋಟಿಫಿಕೇಶನ್ ಬಟನ್‌ಗಳು (ಆ್ಯಪ್ ತೆರೆದಾಗಲೂ Hide ಸ್ಥಿತಿ ಉಳಿಯುತ್ತದೆ) ಮತ್ತು ಸ್ಕ್ರೋಲ್ ಮಾಡಬಹುದಾದ ಆಟೋ-ಡಾಕ್ Move/Cursor.</string>
     <string name="whats_new_btn">ತಿಳಿಯಿತು</string>
 </resources>

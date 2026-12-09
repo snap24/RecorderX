@@ -28,6 +28,7 @@
     <string name="audio_quality_label">KAKOVOST ZVOKA</string>
     
     <string name="naming_template_label">PREDLOGA IMENA</string>
+    <string name="save_location_label">LOKACIJA POSNETKA</string>
 
     <string-array name="resolution_options">
         <item>NATIVNO</item>
@@ -164,12 +165,12 @@
     <string name="toast_camera_off">Prekrivanje kamere: IZKLOP</string>
     <string name="toast_camera_armed">Kamera: VKLOP (Začne se s snemanjem)</string>
     <string name="whats_new_title">KAJ JE NOVEGA</string>
-    <string name="whats_new_version">v3.1.1</string>
-    <string name="whats_new_facecam_title">Dodana sprednja kamera</string>
-    <string name="whats_new_facecam_desc">Pridržite 2 sekundi ikono kamere v mehurčku za nastavitve kamere (preklop spredaj/zadaj, sprememba velikosti, krožna/pravokotna oblika).</string>
-    <string name="whats_new_widgets_title">Dodana 2 gradnika</string>
-    <string name="whats_new_widgets_desc">Dodana gradnika 1×1 Hitro snemanje in 1×2 Nadzorno središče s preklopi zvoka v živo, kamere in usmerjenosti.</string>
-    <string name="whats_new_fixes_title">Manjši popravki napak</string>
-    <string name="whats_new_fixes_desc">Izolirano pogovorno okno zajema zaslona, sinhronizirano stanje kamere v živo in izboljšave stabilnosti.</string>
+    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_glass_title">Liquid-Glass UI in mapa po meri</string>
+    <string name="whats_new_glass_desc">Prenovljen videz motnega stekla z zameglitvijo za Android 12+, kompakten 40dp mehurček in izbira mape snemanja, prikazana v zgornji vrstici.</string>
+    <string name="whats_new_engine_title">Dinamični FPS, bitna hitrost in popravki</string>
+    <string name="whats_new_engine_desc">Dodano DYN FPS (do najv. Hz zaslona), DYN Bitrate (do 48 Mbps) in 4M–32M; odpravljeni zamik zvoka in slike, skaliranje ločljivosti ter padci nizkega FPS.</string>
+    <string name="whats_new_controls_title">Pametnejši mehurček, čopič in obvestila</string>
+    <string name="whats_new_controls_desc">Stalni mehurček v pripravljenosti ob vklopu, pravi gumbi obvestil Android (ohranja Skrij ob odprtju aplikacije) in samodejno skrivanje Move/Cursor z drsenjem zaslona.</string>
     <string name="whats_new_btn">RAZUMEM</string>
 </resources>

@@ -1,10 +1,10 @@
 <div align="center">
   <h1>RecorderX</h1>
-  <p>A resilient, open-source screen recorder featuring hardware-accelerated encoding, zero telemetry, and automated fallback protection.</p>
+  <p>A resilient, open-source Android screen recorder featuring a Liquid-Glass UI, hardware-accelerated encoding, zero telemetry, and automated fallback protection.</p>
   <img src=".github/assets/iconz.png" width="256" height="256" />
   <br>
 
-  [![Latest Version](https://img.shields.io/badge/Version-v3.1.1-9575CD?style=flat&logo=github&logoColor=white)](https://github.com/snap24/RecorderX/releases)
+  [![Latest Version](https://img.shields.io/badge/Version-v3.2.0-FBBF24?style=flat&logo=github&logoColor=white)](https://github.com/snap24/RecorderX/releases)
   ![Java](https://img.shields.io/badge/Java-21-ED8B00?style=flat&logo=openjdk&logoColor=white)
   ![Android](https://img.shields.io/badge/API-29%2B-3DDC84?style=flat&logo=android&logoColor=white)
   [![License](https://img.shields.io/badge/License-Apache_2.0-blue?style=flat&logo=apache&logoColor=white)](LICENSE)
@@ -13,37 +13,27 @@
 </div>
 
 ---
-<h3>RecorderX is an application designed for high-fidelity screen capture.</h3>
-
-## Versions
-
-- **v3.1.1 (Latest)**: Control Center & Quick Record home screen widgets, Facecam floating camera overlay, and natural Android lifecycle stability.
-- **v3.1.0**: 80 Global Languages System with searchable selector, display keep-awake engine, 18 Mbps bitrate cap, and native MediaCodec stability fixes.
-- **v3.0.1**: Android 14/15/16 & OnePlus recording fixes ([#8](https://github.com/snap24/RecorderX/pull/8)), AV1 hardware acceleration, audio stutter pooling, movable brush tools, and notification actions.
-- **v3.0.0**: Title Bar Swipe Gesture Theme Customizer (with custom onboarding and pulsing logo), Floating overlay controls, real-time screen brush tools, compact MediaStyle notification buttons, and compilation transition to Java 21.
-- **v2.0.1**: Android 14 background activity compliance fixes.
-- **v2.0.0**: Live-Reboot Watchdog, Encoder Fallback Mechanism, and System + Mic Audio Recording.
-- **v1.1.0**: 4K/120FPS Support, AMOLED Lavender UI, and Live Thumbnail Notifications.
-- **v1.0.0**: Initial stable release with H.264/HEVC support.
+<h3>RecorderX is an Android application built for high-fidelity, privacy-first screen capture.</h3>
 
 ## Core Features
 
-- High Resolution Capture: Support for 4K (UHD), 2K (QHD), and standard definitions.
-- Enhanced Framerates: Native support for 90 FPS and 120 FPS recording modes.
-- Advanced Codecs: Integrated support for H.264 (AVC), H.265 (HEVC), and AV1.
-- Audio Management: Capture of Microphone, System audio, or both (Mic + System) simultaneously.
-- Post-Capture Feedback: Automated thumbnail generation and system notification on session completion.
-- Complete Privacy: Operates entirely offline with absolutely no internet permissions or telemetry.
-- Floating Control Overlays: Access quick pause, resume, and stop recording actions floating over other applications.
-- Screen Brush & Drawing Tool: Sketch and highlight directly on your screen while recording is active.
-- Swipe-to-Recolor Theme Customizer: Instantly cycle between 12 distinct AMOLED-compatible neon accent colors by swiping left/right across the top title bar.
-- Compact MediaStyle Notifications: Leverages custom text action drawing so control buttons remain functional and visible even in Android 14 collapsed/compact notification views.
+- **Flexible Resolution & Aspect Scaling:** Supports Native screen capture alongside `4K (UHD)`, `2K (QHD)`, `1080p`, `720p`, and `480p` presets with cross-device aspect-ratio preservation and orientation locking (`Auto`, `Portrait`, `Landscape`).
+- **High Refresh Rate & Dynamic FPS:** Captures at `24`, `30`, `60`, `90`, or `120 FPS`, plus `DYN` mode that targets your display's maximum supported refresh rate (such as `144` / `165 FPS`, up to `240 Hz`).
+- **Advanced Codecs & Dynamic Bitrate:** Encodes in `H.264 (AVC)`, `H.265 (HEVC)`, or `AV1` with manual bitrates from `4–32 Mbps`, `DYN` bitrate (auto-scaled up to `48 Mbps` by resolution, FPS, and codec), and `VBR`/`CBR` rate control.
+- **Audio Capture & Tight A/V Sync:** Records Silence (`OFF`), Microphone (`MIC`), System internal loopback (`SYS`), or mixed (`SYS+MIC`) with audio-video synchronization drift correction and self-healing audio recovery.
+- **Complete Offline Privacy:** Declares zero `INTERNET` permission, zero telemetry, and zero ads; external repository/support links only open your browser when tapped.
+- **Liquid-Glass UI & Gesture Customizer:** Frosted translucent glass surfaces across cards, dialogs, and floating controls with **Android 12+ cross-window blur**, Day & AMOLED Dark modes, and **12 accent colors** switched by swiping the title bar.
+- **Standby Bubble & Facecam Overlay:** Compact `40dp` circular floating bubble with always-on standby support when toggled on, plus a resizable circular/rectangular Facecam overlay (long-press the camera button to switch front/back lenses or lock position).
+- **Interactive Screen Brush Tool:** Annotate live on screen during capture with undo/clear and dedicated **Move** and **Cursor** modes that auto-dock the toolbar and keep underlying apps scrollable.
+- **Native Notification Controls & Widgets:** Uses standard Android notification action buttons (`Pause`/`Resume`, `Stop`, `Hide`/`Show` while keeping `Hide` state across app opens, plus post-capture thumbnail & `Delete`), alongside a Quick Settings tile and `1x1 Quick Record` / `1x2 Control Center` home screen widgets.
+- **Custom Save Location & Naming Templates:** Defaults to `/Movies/RecorderX` with an in-app Storage Access Framework (SAF) folder picker displayed live in the header, plus customizable filename templates (`RecorderX_{timestamp}` default).
+- **80-Language Localization:** Full in-app searchable language selector covering System Default and 79 localized language packs.
 
 ## Advanced Capabilities
 
-- Live-Reboot Watchdog: Features a self-healing encoder loop that seamlessly catches encoding failures and restarts the session internally, ensuring Android 14+ MediaProjection tokens are never invalidated.
-- Custom ROM & GSI Compatibility: Bypasses faulty hardware checks found in standard Android environments, providing stable recording on spoofed or heavily modified custom ROMs.
-- SoC Graceful Degradation: Automatically detects hardware bottlenecks (like AV1 encoding limits on weaker CPUs) and triggers encoder fallbacks without crashing the application.
+- **Live-Reboot Watchdog:** Self-healing encoder loop catches unexpected MediaCodec/surface failures and restarts encoding seamlessly internally so Android 14+ `MediaProjection` sessions remain valid.
+- **Cross-Device Compatibility & SoC Fallback:** Automatically probes device encoder capabilities and alignment constraints, gracefully downgrading codec mode/tier or falling back to compatible profiles (or software AV1 when hardware AV1 is unavailable) without crashing.
+- **Display Keep-Awake & RAM Cleanup:** Prevents unexpected screen dimming during capture while automatically cleaning up background resources when cleared safely after recording.
 
 <details>
 <summary><h3><b>Interface Gallery</b></h3></summary>
@@ -60,17 +50,18 @@
 
 ## Technical Configuration
 
-- Video Bitrate: Configurable up to 18 Mbps (CBR/VBR support).
-- Audio Fidelity: Adjustable sample rates from 64kbps to 320kbps.
-- Storage Path: All recordings are stored locally in `/Movies/RecorderX`.
-- Naming Conventions: Support for custom filename templates using date and timestamp variables.
+- **Video Bitrate:** Manual steps `4, 8, 12, 18, 24, 32 Mbps` plus `DYN` (up to `48 Mbps` auto-scaled), with `VBR` and `CBR` support.
+- **Frame Rate:** `24, 30, 60, 90, 120 FPS` plus `DYN` (up to display max Hz, capped at `240 Hz`).
+- **Audio Fidelity:** Three AAC encoding tiers (`LOW`: `32 kHz / 64 kbps`, `MID`: `44.1 kHz / 128 kbps`, `MAX`: `48 kHz / 320 kbps`).
+- **Storage Path:** Video recordings default to `/Movies/RecorderX` and support any custom folder via Android SAF; screenshots save to `Pictures/RecorderX`.
+- **Naming Conventions:** Customizable filename templates using date/timestamp variables (defaults to `RecorderX_{timestamp}`).
 
 ## Build Requirements
 
 1. Clone: `git clone https://github.com/snap24/RecorderX.git`
 2. Environment: Android Studio Koala+, JDK 21.
-3. Target: Minimum SDK 29 (Android 10), Target SDK 34 (Android 14).
-4. Execution: Run `./gradlew assembleRelease` for optimized production binaries.
+3. SDK: `minSdk 29` (Android 10), `compileSdk` & `targetSdk 34` (Android 14).
+4. Execution: Run `./gradlew assembleRelease` (built with `dependenciesInfo` disabled for clean, reproducible APKs).
 
 ## Acknowledgements & Credits
 
@@ -80,6 +71,12 @@ Special thanks to [@Xnick417x](https://github.com/Xnick417x) for their valuable 
 
 <a href="https://f-droid.org/packages/com.zygisk_enc.RecorderX"><img src=".github/assets/badge_fdroid.png" height="60" alt="Get it on F-Droid" /></a>
 <a href="https://github.com/snap24/RecorderX/releases"><img src=".github/assets/badge_github.png" height="60" alt="Get it on GitHub" /></a>
+
+## Support
+
+RecorderX stays free, open source, offline, and ad-free. If you find it useful, consider supporting future updates:
+
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black)](https://buymeacoffee.com/snap24)
 
 ## License
 <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-blue.svg?style=for-the-badge&logo=apache" height="40" alt="Apache 2.0"></a>

@@ -224,15 +224,15 @@
     <string name="toast_camera_off">Camera Overlay: OFF</string>
     <string name="toast_camera_armed">Camera: ON (Starts with recording)</string>
 
-    <!-- What's New Dialog (v3.1.1) -->
+    <!-- What's New Dialog (v3.2.0) -->
     <string name="whats_new_title">WHAT\'S NEW</string>
-    <string name="whats_new_version">v3.1.1</string>
-    <string name="whats_new_facecam_title">Added Face Cam</string>
-    <string name="whats_new_facecam_desc">Hold 2 sec on camera icon in bubble for cam settings (switch front/back, resize, circle/rect shape).</string>
-    <string name="whats_new_widgets_title">Added 2 Widgets</string>
-    <string name="whats_new_widgets_desc">Added 1×1 Quick Record &amp; 1×2 Control Center widgets with live audio, camera, and orientation toggles.</string>
-    <string name="whats_new_fixes_title">Minor Bug Fixes</string>
-    <string name="whats_new_fixes_desc">Isolated screen capture dialog, synchronized live camera status, and stability improvements.</string>
+    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_glass_title">Liquid-Glass UI &amp; Custom Save Folder</string>
+    <string name="whats_new_glass_desc">Redesigned app, dialogs, floating controls &amp; brush toolbar in frosted glass with Android 12+ blur, a compact 40dp bubble, and custom Recording Location shown in the header.</string>
+    <string name="whats_new_engine_title">Dynamic FPS, Bitrate &amp; Recording Fixes</string>
+    <string name="whats_new_engine_desc">Added DYN FPS (up to max display Hz), DYN Bitrate (up to 48 Mbps), and 4M–32M manual steps; fixed audio-video sync drift, cross-device resolution scaling, and low-FPS drops.</string>
+    <string name="whats_new_controls_title">Smarter Bubble, Brush &amp; Notifications</string>
+    <string name="whats_new_controls_desc">Always-on standby bubble when toggled ON, native Android notification action buttons (keeping Hide state across app opens), and auto-docking Brush Move/Cursor tools with scrollable screen access.</string>
     <string name="whats_new_btn">GOT IT</string>
 
     <!-- Support / Buy Me a Coffee -->

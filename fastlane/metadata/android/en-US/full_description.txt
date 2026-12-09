@@ -1,18 +1,18 @@
 RecorderX is a high-performance, privacy-focused screen recorder for Android.
 
 Key Features:
-- Record up to 4K (UHD) and 2K (QHD) for crystal clear video.
-- High-speed recording at 60fps, 90fps, and 120fps.
-- Custom bitrates up to 18 Mbps for practical high-frame-rate performance.
+- Record up to 4K (UHD) and 2K (QHD) with cross-device resolution and orientation scaling.
+- High-speed and Dynamic FPS recording (24–120 FPS plus DYN mode up to your display's max Hz, such as 144/165 FPS).
+- Manual bitrates from 4–32 Mbps plus Dynamic (DYN) Bitrate (up to 48 Mbps scaled to resolution, FPS, and codec).
 - Native 80 Global Languages support with a searchable language selection modal.
+- Customizable video recording save directory (defaults to /Movies/RecorderX) displayed directly in the header.
 - Hardware-level Display Keep-Awake engine to prevent screen dimming during recording.
 - Background RAM optimization with automatic service cleanup when removed from Recents.
-- Modern AMOLED Black base theme with a Title Bar Swipe Gesture Theme Customizer to cycle through 12 dynamic accent colors.
-- Floating control overlay panel for convenient recording management.
-- Real-time screen drawing brush tool for annotations.
-- Compact MediaStyle notification controls tailored for Android 14.
-- Automatic file naming with custom templates.
-- Self-healing audio system that recovers if the system blocks capture.
-- Post-recording notifications with live video thumbnails.
+- Liquid-Glass Day & AMOLED Dark theme with Android 12+ cross-window blur and a Title Bar Swipe Gesture Theme Customizer across 12 accent colors.
+- Always-on standby floating control bubble (40dp) with Facecam overlay and 1x1 / 1x2 home screen widgets.
+- Real-time screen drawing brush tool with auto-docking Move & Cursor modes that keep underlying apps scrollable.
+- Native Android notification action buttons (Pause/Resume, Stop, Hide/Show) with Hide state preserved when opening the app.
+- Automatic file naming with custom templates and tight audio-video synchronization.
+- Self-healing audio system that recovers if the system blocks capture, plus post-recording notifications with live video thumbnails.
 - Works entirely offline with no internet access or ads.
 - Open Source and compiled with Java 21.

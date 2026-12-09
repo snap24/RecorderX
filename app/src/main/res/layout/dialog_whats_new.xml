@@ -1,18 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
-<com.google.android.material.card.MaterialCardView
+<LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/dialogGlassCard"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    app:cardCornerRadius="12dp"
-    app:strokeWidth="0dp"
-    app:cardBackgroundColor="@color/bg_main">
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="24dp">
+    android:orientation="vertical"
+    android:background="@drawable/glass_card_bg"
+    android:padding="24dp">
 
         <!-- Header: Title + Version Badge -->
         <LinearLayout
@@ -48,7 +43,7 @@
                 android:paddingBottom="3dp"/>
         </LinearLayout>
 
-        <!-- Feature 1: Face Cam -->
+        <!-- Feature 1: Liquid-Glass UI & Custom Save Folder -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -58,52 +53,6 @@
 
             <ImageView
                 android:id="@+id/ivFeatureCam"
-                android:layout_width="24dp"
-                android:layout_height="24dp"
-                android:src="@drawable/ic_widget_cam"
-                app:tint="@color/accent_lavender"
-                android:tag="dynamic_accent"
-                android:layout_marginTop="1dp"
-                android:layout_marginEnd="14dp"
-                android:contentDescription="@null" />
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical">
-
-                <TextView
-                    android:id="@+id/tvFeatureCamTitle"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="@string/whats_new_facecam_title"
-                    android:fontFamily="sans-serif-black"
-                    android:textColor="@color/accent_lavender"
-                    android:textSize="13sp"
-                    android:letterSpacing="0.03"/>
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="@string/whats_new_facecam_desc"
-                    android:textColor="@color/text_primary"
-                    android:textSize="12sp"
-                    android:fontFamily="sans-serif"
-                    android:lineSpacingExtra="2dp"
-                    android:layout_marginTop="3dp"/>
-            </LinearLayout>
-        </LinearLayout>
-
-        <!-- Feature 2: 2 Widgets -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:gravity="top"
-            android:layout_marginBottom="16dp">
-
-            <ImageView
-                android:id="@+id/ivFeatureWidgets"
                 android:layout_width="24dp"
                 android:layout_height="24dp"
                 android:src="@drawable/ic_widget_app"
@@ -119,10 +68,10 @@
                 android:orientation="vertical">
 
                 <TextView
-                    android:id="@+id/tvFeatureWidgetsTitle"
+                    android:id="@+id/tvFeatureCamTitle"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="@string/whats_new_widgets_title"
+                    android:text="@string/whats_new_glass_title"
                     android:fontFamily="sans-serif-black"
                     android:textColor="@color/accent_lavender"
                     android:textSize="13sp"
@@ -131,7 +80,7 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="@string/whats_new_widgets_desc"
+                    android:text="@string/whats_new_glass_desc"
                     android:textColor="@color/text_primary"
                     android:textSize="12sp"
                     android:fontFamily="sans-serif"
@@ -140,16 +89,16 @@
             </LinearLayout>
         </LinearLayout>
 
-        <!-- Feature 3: Bug Fixes -->
+        <!-- Feature 2: Dynamic FPS, Bitrate & Recording Fixes -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
             android:gravity="top"
-            android:layout_marginBottom="20dp">
+            android:layout_marginBottom="16dp">
 
             <ImageView
-                android:id="@+id/ivFeatureFixes"
+                android:id="@+id/ivFeatureWidgets"
                 android:layout_width="24dp"
                 android:layout_height="24dp"
                 android:src="@drawable/ic_whats_new_check"
@@ -165,10 +114,10 @@
                 android:orientation="vertical">
 
                 <TextView
-                    android:id="@+id/tvFeatureFixesTitle"
+                    android:id="@+id/tvFeatureWidgetsTitle"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="@string/whats_new_fixes_title"
+                    android:text="@string/whats_new_engine_title"
                     android:fontFamily="sans-serif-black"
                     android:textColor="@color/accent_lavender"
                     android:textSize="13sp"
@@ -177,7 +126,53 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="@string/whats_new_fixes_desc"
+                    android:text="@string/whats_new_engine_desc"
+                    android:textColor="@color/text_primary"
+                    android:textSize="12sp"
+                    android:fontFamily="sans-serif"
+                    android:lineSpacingExtra="2dp"
+                    android:layout_marginTop="3dp"/>
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Feature 3: Smarter Bubble, Brush & Notifications -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="top"
+            android:layout_marginBottom="20dp">
+
+            <ImageView
+                android:id="@+id/ivFeatureFixes"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/ic_widget_bubble"
+                app:tint="@color/accent_lavender"
+                android:tag="dynamic_accent"
+                android:layout_marginTop="1dp"
+                android:layout_marginEnd="14dp"
+                android:contentDescription="@null" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tvFeatureFixesTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/whats_new_controls_title"
+                    android:fontFamily="sans-serif-black"
+                    android:textColor="@color/accent_lavender"
+                    android:textSize="13sp"
+                    android:letterSpacing="0.03"/>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/whats_new_controls_desc"
                     android:textColor="@color/text_primary"
                     android:textSize="12sp"
                     android:fontFamily="sans-serif"
@@ -197,8 +192,9 @@
             android:fontFamily="sans-serif-black"
             android:letterSpacing="0.05"
             app:backgroundTint="@color/accent_lavender"
-            app:cornerRadius="4dp"
+            app:cornerRadius="16dp"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
             android:elevation="0dp" />
 
-    </LinearLayout>
-</com.google.android.material.card.MaterialCardView>
+</LinearLayout>

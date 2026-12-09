@@ -1,0 +1,4 @@
+- Liquid-Glass UI & Custom Save Location: Redesigned cards, dialogs, floating controls, and brush toolbar in frosted translucent glass (with Android 12+ blur), compact 40dp circular bubble, and custom Recording Location shown in the header.
+- Dynamic FPS & Bitrate (4M–32M): Added DYN FPS (tracks up to your display max refresh rate such as 144/165 FPS), DYN Bitrate (up to 48 Mbps scaled to resolution/FPS/codec), and expanded manual bitrates to 4–32 Mbps.
+- Major Recording Engine Fixes: Resolved audio-video sync drift, cross-device resolution/aspect scaling, and low-FPS recording drops.
+- Smarter Bubble, Brush & Notifications: Always-on standby bubble when enabled, native Android notification action buttons (Pause/Stop/Hide/Show with Hide state kept across app opens), and Brush Move/Cursor modes that auto-dock and keep screens scrollable underneath.

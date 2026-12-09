@@ -51,6 +51,7 @@ public class ControlCenterWidgetProvider extends AppWidgetProvider {
             } else {
                 boolean nextState = !settingsManager.isFloatingControlEnabled();
                 settingsManager.setFloatingControlEnabled(nextState);
+                RecorderService.syncFloatingBubble(localizedContext);
                 Toast.makeText(localizedContext, nextState ? R.string.toast_bubble_on : R.string.toast_bubble_off, Toast.LENGTH_SHORT).show();
             }
             updateAllWidgets(localizedContext);

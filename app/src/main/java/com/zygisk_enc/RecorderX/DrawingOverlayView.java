@@ -13,7 +13,7 @@ import java.util.List;
 
 public class DrawingOverlayView extends View {
     public enum Mode {
-        FREEHAND, RECTANGLE, CIRCLE, ARROW, LINE, MOVE
+        FREEHAND, RECTANGLE, CIRCLE, ARROW, LINE, MOVE, PASSTHROUGH
     }
 
     private Mode currentMode = Mode.FREEHAND;
@@ -77,6 +77,10 @@ public class DrawingOverlayView extends View {
         this.strokeWidth = width;
     }
 
+    public List<DrawnItem> getDrawnItems() {
+        return drawnItems;
+    }
+
     public void undo() {
         if (!drawnItems.isEmpty()) {
             drawnItems.remove(drawnItems.size() - 1);
@@ -108,7 +112,7 @@ public class DrawingOverlayView extends View {
             item.draw(canvas, paint);
         }
 
-        if (isDrawing && currentMode != Mode.MOVE) {
+        if (isDrawing && currentMode != Mode.MOVE && currentMode != Mode.PASSTHROUGH) {
             paint.setColor(brushColor);
             paint.setStrokeWidth(strokeWidth);
             paint.setStyle(Paint.Style.STROKE);
@@ -189,6 +193,10 @@ public class DrawingOverlayView extends View {
 
         if (action == MotionEvent.ACTION_DOWN && drawingTouchListener != null) {
             drawingTouchListener.onDrawingStarted();
+        }
+
+        if (currentMode == Mode.PASSTHROUGH) {
+            return false;
         }
 
         if (currentMode == Mode.MOVE) {
@@ -318,6 +326,7 @@ public class DrawingOverlayView extends View {
     public interface DrawnItem {
         void draw(Canvas canvas, Paint paint);
         boolean contains(float x, float y);
+        void getBounds(RectF outBounds);
         void translate(float dx, float dy);
     }
 
@@ -336,11 +345,20 @@ public class DrawingOverlayView extends View {
         }
 
         @Override
+        public void getBounds(RectF outBounds) {
+            if (path == null) {
+                outBounds.setEmpty();
+                return;
+            }
+            path.computeBounds(outBounds, true);
+            float pad = Math.max(30f, strokeWidth);
+            outBounds.inset(-pad, -pad);
+        }
+
+        @Override
         public boolean contains(float x, float y) {
             if (path == null) return false;
-            path.computeBounds(bounds, true);
-            float pad = Math.max(30f, strokeWidth);
-            bounds.inset(-pad, -pad);
+            getBounds(bounds);
             return bounds.contains(x, y);
         }
 
@@ -367,9 +385,15 @@ public class DrawingOverlayView extends View {
         }
 
         @Override
-        public boolean contains(float x, float y) {
+        public void getBounds(RectF outBounds) {
             float pad = Math.max(30f, strokeWidth);
-            bounds.set(left - pad, top - pad, right + pad, bottom + pad);
+            outBounds.set(Math.min(left, right) - pad, Math.min(top, bottom) - pad,
+                    Math.max(left, right) + pad, Math.max(top, bottom) + pad);
+        }
+
+        @Override
+        public boolean contains(float x, float y) {
+            getBounds(bounds);
             return bounds.contains(x, y);
         }
 
@@ -397,9 +421,15 @@ public class DrawingOverlayView extends View {
         }
 
         @Override
-        public boolean contains(float x, float y) {
+        public void getBounds(RectF outBounds) {
             float pad = Math.max(30f, strokeWidth);
-            bounds.set(left - pad, top - pad, right + pad, bottom + pad);
+            outBounds.set(Math.min(left, right) - pad, Math.min(top, bottom) - pad,
+                    Math.max(left, right) + pad, Math.max(top, bottom) + pad);
+        }
+
+        @Override
+        public boolean contains(float x, float y) {
+            getBounds(bounds);
             return bounds.contains(x, y);
         }
 
@@ -427,9 +457,15 @@ public class DrawingOverlayView extends View {
         }
 
         @Override
-        public boolean contains(float x, float y) {
+        public void getBounds(RectF outBounds) {
             float pad = Math.max(30f, strokeWidth);
-            bounds.set(Math.min(x1, x2) - pad, Math.min(y1, y2) - pad, Math.max(x1, x2) + pad, Math.max(y1, y2) + pad);
+            outBounds.set(Math.min(x1, x2) - pad, Math.min(y1, y2) - pad,
+                    Math.max(x1, x2) + pad, Math.max(y1, y2) + pad);
+        }
+
+        @Override
+        public boolean contains(float x, float y) {
+            getBounds(bounds);
             return bounds.contains(x, y);
         }
 
@@ -467,9 +503,25 @@ public class DrawingOverlayView extends View {
         }
 
         @Override
-        public boolean contains(float x, float y) {
+        public void getBounds(RectF outBounds) {
+            float angle = (float) Math.atan2(y2 - y1, x2 - x1);
+            float arrowLength = strokeWidth * 3f + 16f;
+            float arrowAngle = (float) Math.toRadians(30);
+            float x3 = x2 - arrowLength * (float) Math.cos(angle + arrowAngle);
+            float y3 = y2 - arrowLength * (float) Math.sin(angle + arrowAngle);
+            float x4 = x2 - arrowLength * (float) Math.cos(angle - arrowAngle);
+            float y4 = y2 - arrowLength * (float) Math.sin(angle - arrowAngle);
+            float minX = Math.min(Math.min(x1, x2), Math.min(x3, x4));
+            float maxX = Math.max(Math.max(x1, x2), Math.max(x3, x4));
+            float minY = Math.min(Math.min(y1, y2), Math.min(y3, y4));
+            float maxY = Math.max(Math.max(y1, y2), Math.max(y3, y4));
             float pad = Math.max(30f, strokeWidth);
-            bounds.set(Math.min(x1, x2) - pad, Math.min(y1, y2) - pad, Math.max(x1, x2) + pad, Math.max(y1, y2) + pad);
+            outBounds.set(minX - pad, minY - pad, maxX + pad, maxY + pad);
+        }
+
+        @Override
+        public boolean contains(float x, float y) {
+            getBounds(bounds);
             return bounds.contains(x, y);
         }
 

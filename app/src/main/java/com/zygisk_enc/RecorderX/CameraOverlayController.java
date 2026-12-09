@@ -215,7 +215,7 @@ public class CameraOverlayController {
         if (rootLayout == null) return;
         GradientDrawable border = new GradientDrawable();
         border.setColor(Color.TRANSPARENT);
-        border.setStroke(dpToPx(2f), Color.WHITE);
+        border.setStroke(dpToPx(1.5f), Color.argb(180, 255, 255, 255));
         if (currentShape == SHAPE_CIRCLE) {
             border.setShape(GradientDrawable.OVAL);
         } else {

@@ -24,6 +24,9 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 public class FloatingController {
+    private static final float BUBBLE_SIZE_DP = 40f;
+    private static final float BUBBLE_RADIUS_DP = BUBBLE_SIZE_DP / 2f;
+
     private final Context context;
     private final WindowManager windowManager;
     private final RecorderService service;
@@ -35,14 +38,18 @@ public class FloatingController {
     private FrameLayout bubbleView;
     private LinearLayout menuView;
     private android.widget.TextView tvTimer;
+    private ImageView btnRecord;
     private ImageView btnMic;
     private ImageView btnPause;
+    private ImageView btnStop;
+    private ImageView btnScreenshot;
     private ImageView btnCamera;
     private CameraOverlayController cameraController;
     private View cameraPopupView;
     private BrushController brushController;
     private boolean isExpanded = false;
     private boolean isShowing = false;
+    private volatile boolean isRecordingActive = false;
 
     private final android.os.Handler timerHandler = new android.os.Handler(android.os.Looper.getMainLooper());
     private final Runnable timerRunnable = new Runnable() {
@@ -71,7 +78,7 @@ public class FloatingController {
         this.service = service;
         this.context = service;
         this.windowManager = (WindowManager) context.getSystemService(Context.WINDOW_SERVICE);
-        this.bubbleSize = dpToPx(48); // Reduced size from 56dp to 48dp
+        this.bubbleSize = dpToPx(BUBBLE_SIZE_DP); // Balanced 40dp floating bubble size
     }
     
     @SuppressLint("ClickableViewAccessibility")
@@ -102,8 +109,8 @@ public class FloatingController {
             boolean hasSaved = prefs.getBoolean("bubble_has_saved", false);
             if (hasSaved) {
                 params.gravity = prefs.getInt("bubble_gravity", Gravity.TOP | Gravity.START);
-                params.x = prefs.getInt("bubble_x", 100);
-                params.y = prefs.getInt("bubble_y", 500);
+                params.x = clampX(prefs.getInt("bubble_x", 100), bubbleSize);
+                params.y = clampY(prefs.getInt("bubble_y", 500), bubbleSize);
             } else {
                 params.gravity = Gravity.TOP | Gravity.END;
                 params.x = 0; // Snap to the right edge
@@ -112,63 +119,76 @@ public class FloatingController {
             
             rootLayout = new FrameLayout(context);
             
-            // 1. Bubble View (App Logo Only)
+            // 1. Bubble View (App Logo inside subtle glass ring)
+            int accentColor = getAccentColor();
             bubbleView = new FrameLayout(context);
             FrameLayout.LayoutParams bubbleParams = new FrameLayout.LayoutParams(bubbleSize, bubbleSize);
             bubbleView.setLayoutParams(bubbleParams);
-            bubbleView.setBackground(null);
-            
+            bubbleView.setPadding(dpToPx(2), dpToPx(2), dpToPx(2), dpToPx(2));
+            bubbleView.setBackground(GlassStyleHelper.createOverlayGlassDrawable(context, BUBBLE_RADIUS_DP, accentColor, true));
+            applyOvalClip(bubbleView);
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
-                bubbleView.setOutlineProvider(new android.view.ViewOutlineProvider() {
-                    @Override
-                    public void getOutline(View view, android.graphics.Outline outline) {
-                        int w = view.getWidth();
-                        int h = view.getHeight();
-                        if (w > 0 && h > 0) {
-                            outline.setOval(0, 0, w, h);
-                        }
-                    }
-                });
                 bubbleView.setElevation(dpToPx(6));
             }
-            
-            ImageView icon = new ImageView(context);
-            FrameLayout.LayoutParams iconParams = new FrameLayout.LayoutParams(
+
+            FrameLayout iconFrame = new FrameLayout(context);
+            iconFrame.setLayoutParams(new FrameLayout.LayoutParams(
                 FrameLayout.LayoutParams.MATCH_PARENT,
                 FrameLayout.LayoutParams.MATCH_PARENT
-            );
-            icon.setLayoutParams(iconParams);
+            ));
+            applyOvalClip(iconFrame);
+
+            ImageView icon = new ImageView(context);
+            icon.setLayoutParams(new FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT,
+                FrameLayout.LayoutParams.MATCH_PARENT
+            ));
             icon.setScaleType(ImageView.ScaleType.FIT_CENTER);
+            icon.setScaleX(1.16f);
+            icon.setScaleY(1.16f);
             icon.setImageResource(R.mipmap.ic_launcher);
-            bubbleView.addView(icon);
+            iconFrame.addView(icon);
+            bubbleView.addView(iconFrame);
             
-            // 2. Menu View (Controls)
+            // 2. Menu View (Frosted Liquid-Glass Controls)
             menuView = new LinearLayout(context);
             menuView.setOrientation(LinearLayout.HORIZONTAL);
+            menuView.setGravity(Gravity.CENTER_VERTICAL);
             menuView.setVisibility(View.GONE);
+            menuView.setBackground(GlassStyleHelper.createOverlayGlassDrawable(context, 28f, accentColor, false));
+            menuView.setPadding(dpToPx(8), dpToPx(6), dpToPx(8), dpToPx(6));
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+                menuView.setElevation(dpToPx(6));
+            }
             
-            GradientDrawable menuBg = new GradientDrawable();
-            menuBg.setCornerRadius(dpToPx(28));
-            menuBg.setColor(Color.parseColor("#B31F1F1F")); // 70% transparent dark grey
-            menuBg.setStroke(dpToPx(1.5f), Color.parseColor("#66FFFFFF")); // 40% transparent white border
-            menuView.setBackground(menuBg);
-            menuView.setPadding(dpToPx(8), dpToPx(4), dpToPx(8), dpToPx(4));
-            
-            // Create Timer TextView
+            // Create Timer TextView inside a glass pill
             tvTimer = new android.widget.TextView(context);
             LinearLayout.LayoutParams timerParams = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.WRAP_CONTENT,
-                LinearLayout.LayoutParams.MATCH_PARENT
+                dpToPx(34)
             );
             timerParams.gravity = Gravity.CENTER_VERTICAL;
-            timerParams.setMargins(dpToPx(8), 0, dpToPx(8), 0);
+            timerParams.setMargins(dpToPx(4), 0, dpToPx(4), 0);
             tvTimer.setLayoutParams(timerParams);
+            tvTimer.setBackground(GlassStyleHelper.createOverlayPillDrawable(context, 14f, accentColor, false));
+            tvTimer.setPadding(dpToPx(10), 0, dpToPx(10), 0);
             tvTimer.setTextColor(Color.WHITE);
-            tvTimer.setTextSize(14f);
+            tvTimer.setTextSize(13f);
             tvTimer.setGravity(Gravity.CENTER);
             tvTimer.setTypeface(android.graphics.Typeface.MONOSPACE);
             tvTimer.setText("00:00");
             
+            btnRecord = createMenuButton(new RecIconDrawable(), v -> {
+                collapse();
+                try {
+                    Intent intent = new Intent(context, RequestCaptureActivity.class);
+                    intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_MULTIPLE_TASK);
+                    context.startActivity(intent);
+                } catch (Exception e) {
+                    android.util.Log.e("FloatingController", "Failed to launch screen capture request", e);
+                }
+            });
+
             btnPause = createMenuButton(new PauseIconDrawable(service.isPaused()), v -> {
                 if (service.isPaused()) {
                     service.resumeRecording();
@@ -179,11 +199,11 @@ public class FloatingController {
                 }
             });
             
-            ImageView btnStop = createMenuButton(new StopIconDrawable(), v -> {
+            btnStop = createMenuButton(new StopIconDrawable(), v -> {
                 service.stopRecordingExternally();
             });
             
-            ImageView btnScreenshot = createMenuButton(new ScreenshotIconDrawable(), v -> {
+            btnScreenshot = createMenuButton(new ScreenshotIconDrawable(), v -> {
                 collapse();
                 if (rootLayout != null) {
                     rootLayout.setVisibility(View.GONE);
@@ -282,7 +302,7 @@ public class FloatingController {
             
             boolean initialCamActive = CameraOverlayController.isOverlayShowing() ||
                     new SettingsManager(context).isCameraOverlayEnabled();
-            btnCamera = createMenuButton(new CameraIconDrawable(initialCamActive, getAccentColor()), v -> {
+            btnCamera = createMenuButton(new CameraIconDrawable(initialCamActive, accentColor), v -> {
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M &&
                     context.checkSelfPermission(android.Manifest.permission.CAMERA) != android.content.pm.PackageManager.PERMISSION_GRANTED) {
                     try {
@@ -302,13 +322,16 @@ public class FloatingController {
                 if (cameraController.isShowing()) {
                     cameraController.dismiss();
                     ((ImageView) v).setImageDrawable(new CameraIconDrawable(false, getAccentColor()));
+                    v.setBackground(GlassStyleHelper.createOverlayPillDrawable(context, 19f, getAccentColor(), false));
                 } else {
                     cameraController.show();
                     ((ImageView) v).setImageDrawable(new CameraIconDrawable(true, getAccentColor()));
+                    v.setBackground(GlassStyleHelper.createOverlayPillDrawable(context, 19f, getAccentColor(), true));
                 }
                 new SettingsManager(context).setCameraOverlayEnabled(cameraController.isShowing());
                 ControlCenterWidgetProvider.updateAllWidgets(context);
             });
+            btnCamera.setBackground(GlassStyleHelper.createOverlayPillDrawable(context, 19f, accentColor, initialCamActive));
 
             btnCamera.setOnLongClickListener(v -> {
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M &&
@@ -328,6 +351,7 @@ public class FloatingController {
                 if (!cameraController.isShowing()) {
                     cameraController.show();
                     btnCamera.setImageDrawable(new CameraIconDrawable(true, getAccentColor()));
+                    btnCamera.setBackground(GlassStyleHelper.createOverlayPillDrawable(context, 19f, getAccentColor(), true));
                     new SettingsManager(context).setCameraOverlayEnabled(true);
                     ControlCenterWidgetProvider.updateAllWidgets(context);
                 }
@@ -336,6 +360,7 @@ public class FloatingController {
             });
 
             menuView.addView(tvTimer);
+            menuView.addView(btnRecord);
             menuView.addView(btnPause);
             menuView.addView(btnStop);
             menuView.addView(btnMic);
@@ -343,6 +368,7 @@ public class FloatingController {
             menuView.addView(btnScreenshot);
             menuView.addView(btnBrush);
             menuView.addView(btnCollapse);
+            syncModeViews();
             
             rootLayout.addView(bubbleView);
             rootLayout.addView(menuView);
@@ -439,18 +465,20 @@ public class FloatingController {
             return;
         }
         isShowing = true;
-        if (isExpanded) {
+        syncModeViews();
+        if (isExpanded && isRecordingActive) {
             timerHandler.post(timerRunnable);
         }
     }
     
     private ImageView createMenuButton(Drawable iconDrawable, View.OnClickListener listener) {
         ImageView button = new ImageView(context);
-        LinearLayout.LayoutParams btnParams = new LinearLayout.LayoutParams(dpToPx(40), dpToPx(40));
-        btnParams.setMargins(dpToPx(4), dpToPx(4), dpToPx(4), dpToPx(4));
+        LinearLayout.LayoutParams btnParams = new LinearLayout.LayoutParams(dpToPx(38), dpToPx(38));
+        btnParams.setMargins(dpToPx(3), dpToPx(2), dpToPx(3), dpToPx(2));
         button.setLayoutParams(btnParams);
         button.setImageDrawable(iconDrawable);
         button.setPadding(dpToPx(8), dpToPx(8), dpToPx(8), dpToPx(8));
+        button.setBackground(GlassStyleHelper.createOverlayPillDrawable(context, 19f, getAccentColor(), false));
         button.setOnClickListener(listener);
         return button;
     }
@@ -463,34 +491,93 @@ public class FloatingController {
         return context.getResources().getConfiguration().orientation == android.content.res.Configuration.ORIENTATION_LANDSCAPE;
     }
 
-    private void expand() {
-        if (isExpanded) return;
-        
-        boolean showMic = service.isAudioSourceSystem();
-        
+    private int[] getMeasuredMenuSize() {
         if (menuView != null) {
-            menuView.setOrientation(LinearLayout.HORIZONTAL);
-            menuView.setPadding(dpToPx(8), dpToPx(4), dpToPx(8), dpToPx(4));
+            menuView.measure(
+                View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED),
+                View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED)
+            );
+            if (menuView.getMeasuredWidth() > 0 && menuView.getMeasuredHeight() > 0) {
+                return new int[]{menuView.getMeasuredWidth(), menuView.getMeasuredHeight()};
+            }
         }
+        return new int[]{dpToPx(240), dpToPx(56)};
+    }
 
-        int menuWidth = showMic ? dpToPx(352) : dpToPx(304);
-        int menuHeight = dpToPx(56);
-        
+    private void syncModeViews() {
+        boolean showMic = isRecordingActive && service.isAudioSourceSystem();
+        boolean showScreenshot = isRecordingActive || Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE;
+
+        if (tvTimer != null) tvTimer.setVisibility(isRecordingActive ? View.VISIBLE : View.GONE);
+        if (btnRecord != null) btnRecord.setVisibility(isRecordingActive ? View.GONE : View.VISIBLE);
+        if (btnPause != null) {
+            btnPause.setVisibility(isRecordingActive ? View.VISIBLE : View.GONE);
+            btnPause.setImageDrawable(new PauseIconDrawable(isRecordingActive && service.isPaused()));
+        }
+        if (btnStop != null) btnStop.setVisibility(isRecordingActive ? View.VISIBLE : View.GONE);
         if (btnMic != null) {
             btnMic.setVisibility(showMic ? View.VISIBLE : View.GONE);
-            btnMic.setImageDrawable(new MicIconDrawable(service.isMicMuted()));
+            if (showMic) {
+                btnMic.setImageDrawable(new MicIconDrawable(service.isMicMuted()));
+            }
         }
+        if (btnScreenshot != null) {
+            btnScreenshot.setVisibility(showScreenshot ? View.VISIBLE : View.GONE);
+        }
+    }
+
+    public void setRecordingState(boolean recording) {
+        this.isRecordingActive = recording;
+        new android.os.Handler(android.os.Looper.getMainLooper()).post(() -> {
+            if (!recording && tvTimer != null) {
+                tvTimer.setText("00:00");
+            }
+            syncModeViews();
+            if (isExpanded) {
+                if (recording) {
+                    timerHandler.removeCallbacks(timerRunnable);
+                    timerHandler.post(timerRunnable);
+                } else {
+                    timerHandler.removeCallbacks(timerRunnable);
+                }
+                if (rootLayout != null && isShowing) {
+                    int[] menuSize = getMeasuredMenuSize();
+                    params.x = clampX(params.x, menuSize[0]);
+                    params.y = clampY(params.y, menuSize[1]);
+                    windowManager.updateViewLayout(rootLayout, params);
+                }
+            }
+        });
+    }
+
+    private void expand() {
+        if (isExpanded) return;
+
+        int accent = getAccentColor();
+        if (menuView != null) {
+            menuView.setOrientation(LinearLayout.HORIZONTAL);
+            menuView.setGravity(Gravity.CENTER_VERTICAL);
+            menuView.setBackground(GlassStyleHelper.createOverlayGlassDrawable(context, 28f, accent, false));
+            menuView.setPadding(dpToPx(8), dpToPx(6), dpToPx(8), dpToPx(6));
+        }
+        if (tvTimer != null) {
+            tvTimer.setBackground(GlassStyleHelper.createOverlayPillDrawable(context, 14f, accent, false));
+        }
+
+        syncModeViews();
 
         if (btnCamera != null) {
             boolean isCamActive = CameraOverlayController.isOverlayShowing() ||
                     (cameraController != null && cameraController.isShowing()) ||
                     new SettingsManager(context).isCameraOverlayEnabled();
-            btnCamera.setImageDrawable(new CameraIconDrawable(isCamActive, getAccentColor()));
+            btnCamera.setImageDrawable(new CameraIconDrawable(isCamActive, accent));
+            btnCamera.setBackground(GlassStyleHelper.createOverlayPillDrawable(context, 19f, accent, isCamActive));
         }
-        
+
+        int[] menuSize = getMeasuredMenuSize();
         // Adjust coordinate so the expanded menu stays completely on screen
-        params.x = clampX(params.x, menuWidth);
-        params.y = clampY(params.y, menuHeight);
+        params.x = clampX(params.x, menuSize[0]);
+        params.y = clampY(params.y, menuSize[1]);
         
         isExpanded = true;
         
@@ -519,8 +606,9 @@ public class FloatingController {
             
         windowManager.updateViewLayout(rootLayout, params);
         
-        // Start duration timer updates
-        timerHandler.post(timerRunnable);
+        if (isRecordingActive) {
+            timerHandler.post(timerRunnable);
+        }
     }
     
     public void collapse() {
@@ -530,6 +618,9 @@ public class FloatingController {
         // Stop duration timer updates
         timerHandler.removeCallbacks(timerRunnable);
         isExpanded = false;
+        if (bubbleView != null) {
+            bubbleView.setBackground(GlassStyleHelper.createOverlayGlassDrawable(context, BUBBLE_RADIUS_DP, getAccentColor(), true));
+        }
         
         // Animate menuView shrinking and fading out
         menuView.animate()
@@ -607,7 +698,9 @@ public class FloatingController {
                 boolean isCamActive = CameraOverlayController.isOverlayShowing() ||
                         (cameraController != null && cameraController.isShowing()) ||
                         new SettingsManager(context).isCameraOverlayEnabled();
-                btnCamera.setImageDrawable(new CameraIconDrawable(isCamActive, getAccentColor()));
+                int accent = getAccentColor();
+                btnCamera.setImageDrawable(new CameraIconDrawable(isCamActive, accent));
+                btnCamera.setBackground(GlassStyleHelper.createOverlayPillDrawable(context, 19f, accent, isCamActive));
             });
         }
     }
@@ -707,6 +800,30 @@ public class FloatingController {
                 canvas.drawRect(w * 0.3f, h * 0.25f, w * 0.42f, h * 0.75f, paint);
                 canvas.drawRect(w * 0.58f, h * 0.25f, w * 0.7f, h * 0.75f, paint);
             }
+        }
+
+        @Override public void setAlpha(int alpha) {}
+        @Override public void setColorFilter(android.graphics.ColorFilter filter) {}
+        @Override public int getOpacity() { return PixelFormat.TRANSLUCENT; }
+    }
+
+    private static class RecIconDrawable extends Drawable {
+        private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+
+        @Override
+        public void draw(Canvas canvas) {
+            int w = getBounds().width();
+            int h = getBounds().height();
+            float cx = w / 2f;
+            float cy = h / 2f;
+            paint.setColor(Color.WHITE);
+            paint.setStyle(Paint.Style.STROKE);
+            paint.setStrokeWidth(3.5f);
+            canvas.drawCircle(cx, cy, Math.min(w, h) * 0.30f, paint);
+
+            paint.setColor(Color.parseColor("#EF4444"));
+            paint.setStyle(Paint.Style.FILL);
+            canvas.drawCircle(cx, cy, Math.min(w, h) * 0.18f, paint);
         }
 
         @Override public void setAlpha(int alpha) {}
@@ -854,17 +971,24 @@ public class FloatingController {
         @Override public int getOpacity() { return PixelFormat.TRANSLUCENT; }
     }
 
+    private void applyOvalClip(View view) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+            view.setOutlineProvider(new android.view.ViewOutlineProvider() {
+                @Override
+                public void getOutline(View v, android.graphics.Outline outline) {
+                    int w = v.getWidth();
+                    int h = v.getHeight();
+                    if (w > 0 && h > 0) {
+                        outline.setOval(0, 0, w, h);
+                    }
+                }
+            });
+            view.setClipToOutline(true);
+        }
+    }
+
     private int getAccentColor() {
-        SharedPreferences themePrefs = context.getSharedPreferences("theme_prefs", Context.MODE_PRIVATE);
-        int index = themePrefs.getInt("accent_color_index", 1);
-        int[] colors = {
-            Color.parseColor("#9575CD"), Color.parseColor("#FBBF24"), Color.parseColor("#10B981"),
-            Color.parseColor("#EF4444"), Color.parseColor("#3B82F6"), Color.parseColor("#EC4899"),
-            Color.parseColor("#06B6D4"), Color.parseColor("#7C3AED"), Color.parseColor("#84CC16"),
-            Color.parseColor("#F97316"), Color.parseColor("#14B8A6"), Color.parseColor("#6366F1")
-        };
-        if (index < 0 || index >= colors.length) index = 1;
-        return colors[index];
+        return GlassStyleHelper.getActiveAccentColor(context);
     }
 
     private void showFacecamPopup() {
@@ -874,16 +998,15 @@ public class FloatingController {
             cameraController = CameraOverlayController.getInstance(context);
         }
 
+        int accent = getAccentColor();
         LinearLayout layout = new LinearLayout(context);
         layout.setOrientation(LinearLayout.HORIZONTAL);
-        layout.setGravity(Gravity.CENTER);
-
-        GradientDrawable bg = new GradientDrawable();
-        bg.setColor(Color.parseColor("#E6181818"));
-        bg.setCornerRadius(dpToPx(24));
-        bg.setStroke(dpToPx(1.5f), Color.parseColor("#66FFFFFF"));
-        layout.setBackground(bg);
-        layout.setPadding(dpToPx(8), dpToPx(4), dpToPx(8), dpToPx(4));
+        layout.setGravity(Gravity.CENTER_VERTICAL);
+        layout.setBackground(GlassStyleHelper.createOverlayGlassDrawable(context, 24f, accent, false));
+        layout.setPadding(dpToPx(8), dpToPx(6), dpToPx(8), dpToPx(6));
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+            layout.setElevation(dpToPx(6));
+        }
 
         String frontStr = context.getString(R.string.camera_front);
         String backStr = context.getString(R.string.camera_back);
@@ -954,12 +1077,9 @@ public class FloatingController {
         int popupWidth = layout.getMeasuredWidth();
         int popupHeight = layout.getMeasuredHeight();
 
-        int menuWidth = (menuView != null && menuView.getWidth() > 0)
-                ? menuView.getWidth()
-                : (service.isAudioSourceSystem() ? dpToPx(352) : dpToPx(304));
-        int menuHeight = (menuView != null && menuView.getHeight() > 0)
-                ? menuView.getHeight()
-                : dpToPx(56);
+        int[] menuSize = getMeasuredMenuSize();
+        int menuWidth = (menuView != null && menuView.getWidth() > 0) ? menuView.getWidth() : menuSize[0];
+        int menuHeight = (menuView != null && menuView.getHeight() > 0) ? menuView.getHeight() : menuSize[1];
 
         // Center popup horizontally relative to the floating menu
         int menuCenterX = params.x + (menuWidth / 2);
@@ -1015,12 +1135,8 @@ public class FloatingController {
         tv.setTextColor(Color.WHITE);
         tv.setTextSize(12f);
         tv.setGravity(Gravity.CENTER);
-        tv.setPadding(dpToPx(8), 0, dpToPx(8), 0);
-
-        GradientDrawable itemBg = new GradientDrawable();
-        itemBg.setColor(Color.parseColor("#33FFFFFF"));
-        itemBg.setCornerRadius(dpToPx(14));
-        tv.setBackground(itemBg);
+        tv.setPadding(dpToPx(10), 0, dpToPx(10), 0);
+        tv.setBackground(GlassStyleHelper.createOverlayPillDrawable(context, 14f, getAccentColor(), false));
 
         tv.setOnClickListener(listener);
         return tv;

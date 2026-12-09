@@ -5,4 +5,17 @@
     <color name="text_primary">#FFFFFF</color>
     <color name="text_secondary">#80FFFFFF</color>
     <color name="slider_track_inactive">#121212</color>
+
+    <!-- Glass UI Tokens (AMOLED Dark) -->
+    <color name="glass_backdrop_base">#000000</color>
+    <color name="glass_surface">#17FFFFFF</color>
+    <color name="glass_surface_strong">#CC0D0F14</color>
+    <color name="glass_sheen_top">#1CFFFFFF</color>
+    <color name="glass_border_top">#4DFFFFFF</color>
+    <color name="glass_border_mid">#24FFFFFF</color>
+    <color name="glass_border_bottom">#14FFFFFF</color>
+    <color name="glass_pill_fill">#1CFFFFFF</color>
+    <color name="glass_pill_border">#33FFFFFF</color>
+    <color name="glass_overlay_surface">#9914161E</color>
+    <color name="glass_overlay_fallback">#DC14161E</color>
 </resources>

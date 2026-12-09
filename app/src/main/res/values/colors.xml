@@ -12,4 +12,17 @@
     <color name="text_primary">#121212</color>
     <color name="text_secondary">#666666</color>
     <color name="slider_track_inactive">#E0E0E0</color>
+
+    <!-- Glass UI Tokens (Light) -->
+    <color name="glass_backdrop_base">#FFFFFF</color>
+    <color name="glass_surface">#BDFFFFFF</color>
+    <color name="glass_surface_strong">#E6FFFFFF</color>
+    <color name="glass_sheen_top">#4DFFFFFF</color>
+    <color name="glass_border_top">#FFFFFFFF</color>
+    <color name="glass_border_mid">#80CBD5E1</color>
+    <color name="glass_border_bottom">#5994A3B8</color>
+    <color name="glass_pill_fill">#A6FFFFFF</color>
+    <color name="glass_pill_border">#99CBD5E1</color>
+    <color name="glass_overlay_surface">#A6161820</color>
+    <color name="glass_overlay_fallback">#DE161820</color>
 </resources>

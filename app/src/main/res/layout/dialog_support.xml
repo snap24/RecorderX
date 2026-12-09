@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/dialogGlassCard"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@drawable/glass_card_bg"
+    android:padding="24dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginBottom="14dp">
+
+        <ImageView
+            android:id="@+id/ivSupportDialogIcon"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:src="@drawable/ic_coffee"
+            app:tint="@color/accent_lavender"
+            android:tag="dynamic_accent"
+            android:layout_marginEnd="12dp"
+            android:contentDescription="@null" />
+
+        <TextView
+            android:id="@+id/dialogSupportTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/support_title"
+            android:fontFamily="sans-serif-black"
+            android:textColor="@color/accent_lavender"
+            android:textSize="16sp"
+            android:letterSpacing="0.08" />
+    </LinearLayout>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/support_dialog_message"
+        android:textColor="@color/text_primary"
+        android:textSize="13sp"
+        android:fontFamily="sans-serif"
+        android:lineSpacingExtra="3dp"
+        android:layout_marginBottom="20dp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnSupportLater"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1"
+            android:layout_marginEnd="10dp"
+            android:text="@string/btn_maybe_later"
+            android:textColor="@color/text_primary"
+            android:textSize="11.5sp"
+            android:fontFamily="sans-serif-black"
+            app:strokeColor="@color/accent_lavender"
+            app:strokeWidth="1dp"
+            app:cornerRadius="14dp"
+            android:insetTop="0dp"
+            android:insetBottom="0dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnSupportCoffee"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1.35"
+            android:text="@string/btn_buy_me_coffee"
+            android:textColor="@color/black"
+            android:textSize="11.5sp"
+            android:fontFamily="sans-serif-black"
+            android:letterSpacing="0.04"
+            app:backgroundTint="@color/accent_lavender"
+            app:cornerRadius="14dp"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:elevation="0dp" />
+    </LinearLayout>
+
+</LinearLayout>

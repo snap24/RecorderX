@@ -1,18 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
-<com.google.android.material.card.MaterialCardView
+<LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/dialogGlassCard"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    app:cardCornerRadius="12dp"
-    app:strokeWidth="0dp"
-    app:cardBackgroundColor="@color/bg_main">
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="24dp">
+    android:orientation="vertical"
+    android:background="@drawable/glass_card_bg"
+    android:padding="24dp">
 
         <!-- Header Section -->
         <TextView
@@ -243,8 +238,9 @@
             android:fontFamily="sans-serif-black"
             android:letterSpacing="0.05"
             app:backgroundTint="@color/accent_lavender"
-            app:cornerRadius="4dp"
+            app:cornerRadius="16dp"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
             android:elevation="0dp" />
 
-    </LinearLayout>
-</com.google.android.material.card.MaterialCardView>
+</LinearLayout>

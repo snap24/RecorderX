@@ -12,5 +12,6 @@
         <item name="android:windowLightStatusBar">true</item>
         <item name="elevationOverlayEnabled">false</item>
         <item name="colorSurface">@color/bg_main</item>
+        <item name="sliderStyle">@style/Widget.RecorderX.Slider</item>
     </style>
 </resources>

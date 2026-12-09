@@ -1,0 +1,7 @@
+<resources>
+    <style name="Widget.RecorderX.Slider" parent="Widget.Material3.Slider">
+        <item name="tickVisible">false</item>
+        <item name="labelBehavior">gone</item>
+        <item name="haloColor">@color/glass_surface</item>
+    </style>
+</resources>

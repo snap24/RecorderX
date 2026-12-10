@@ -177,11 +177,16 @@ public final class RecordingStorageHelper {
                 }
             }
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                String selection = "(" + MediaStore.Video.Media.DATA + "=? OR ("
+                        + MediaStore.Video.Media.DISPLAY_NAME + "=? AND "
+                        + MediaStore.Video.Media.RELATIVE_PATH + " LIKE ?)) AND "
+                        + MediaStore.Video.Media.IS_PENDING + "=0 AND "
+                        + MediaStore.Video.Media.SIZE + ">0";
                 try (Cursor cursor = context.getContentResolver().query(
                         MediaStore.Video.Media.EXTERNAL_CONTENT_URI,
                         new String[]{MediaStore.Video.Media._ID},
-                        MediaStore.Video.Media.DATA + "=? OR " + MediaStore.Video.Media.DISPLAY_NAME + "=?",
-                        new String[]{lastFile.getAbsolutePath(), lastFile.getName()},
+                        selection,
+                        new String[]{lastFile.getAbsolutePath(), lastFile.getName(), "%Movies/RecorderX%"},
                         MediaStore.Video.Media._ID + " DESC")) {
                     if (cursor != null && cursor.moveToFirst()) {
                         long id = cursor.getLong(cursor.getColumnIndexOrThrow(MediaStore.Video.Media._ID));
@@ -196,7 +201,9 @@ public final class RecordingStorageHelper {
             try (Cursor cursor = context.getContentResolver().query(
                     MediaStore.Video.Media.EXTERNAL_CONTENT_URI,
                     new String[]{MediaStore.Video.Media._ID},
-                    MediaStore.Video.Media.RELATIVE_PATH + " LIKE ?",
+                    MediaStore.Video.Media.RELATIVE_PATH + " LIKE ? AND "
+                            + MediaStore.Video.Media.IS_PENDING + "=0 AND "
+                            + MediaStore.Video.Media.SIZE + ">0",
                     new String[]{"%Movies/RecorderX%"},
                     MediaStore.Video.Media.DATE_MODIFIED + " DESC")) {
                 if (cursor != null && cursor.moveToFirst()) {

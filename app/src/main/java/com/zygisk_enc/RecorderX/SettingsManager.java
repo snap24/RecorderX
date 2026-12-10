@@ -34,8 +34,9 @@ public class SettingsManager {
     private final Context context;
 
     public SettingsManager(Context context) {
-        this.context = context;
-        this.prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
+        Context appContext = context.getApplicationContext();
+        this.context = appContext != null ? appContext : context;
+        this.prefs = this.context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
     }
 
     public void setOrientation(int index) { prefs.edit().putInt(KEY_ORIENTATION, index).apply(); }

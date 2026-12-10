@@ -109,6 +109,9 @@ public class RecordingSession {
     private AudioRecord audioRecord;
     private AudioRecord audioRecordSecondary;
     private final Object audioRecordLock = new Object();
+    private final Object micToggleOpLock = new Object();
+    private boolean secondaryAudioInUse = false;
+    private MediaFormat pendingAudioFormat = null;
     private VirtualDisplay virtualDisplay;
     private Surface inputSurface;
     private ParcelFileDescriptor pfd;
@@ -185,6 +188,13 @@ public class RecordingSession {
     private volatile int sessionGeneration = 0;
     private volatile int sessionResolutionOverride = -1;
     private final Handler mainHandler = new Handler(Looper.getMainLooper());
+    private final Object sessionLifecycleLock = new Object();
+    private final AtomicBoolean watchdogInProgress = new AtomicBoolean(false);
+    private final Object screenshotLock = new Object();
+    private android.media.ImageReader activeScreenshotReader;
+    private VirtualDisplay activeScreenshotDisplay;
+    private Runnable activeScreenshotTimeoutRunnable;
+    private ByteBuffer cachedZeroAudioBuffer;
     private Runnable watchdogRunnable;
     private Runnable watchdogFollowupRunnable;
 
@@ -281,87 +291,96 @@ public class RecordingSession {
     }
 
     public RecordingSession(Context context, MediaProjection mediaProjection, SettingsManager settings) {
-        this.context = context;
+        this.context = context != null ? context.getApplicationContext() : null;
         this.mediaProjection = mediaProjection;
         this.settings = settings;
     }
 
     public void start() throws IOException {
-        Log.i(TAG, "start() called. Initializing session components...");
-        resetMuxerAndTimingState();
-        sessionStartTimeMs = System.currentTimeMillis();
-        totalPauseDurationMs = 0;
-        pauseStartTimeMs = -1;
-        String timestamp = new SimpleDateFormat("yyyyMMdd_HHmmss", Locale.getDefault()).format(new Date());
-        String template = settings.getNamingTemplate().replaceAll("[^a-zA-Z0-9_\\-{}, ]", "");
-        String fileName = template.replace("{timestamp}", timestamp) + ".mp4";
+        synchronized (sessionLifecycleLock) {
+            if (released.get()) {
+                throw new IOException("Recording session already stopped");
+            }
+            Log.i(TAG, "start() called. Initializing session components...");
+            resetMuxerAndTimingState();
+            sessionStartTimeMs = System.currentTimeMillis();
+            totalPauseDurationMs = 0;
+            pauseStartTimeMs = -1;
+            String timestamp = new SimpleDateFormat("yyyyMMdd_HHmmss", Locale.getDefault()).format(new Date());
+            String template = settings.getNamingTemplate().replaceAll("[^a-zA-Z0-9_\\-{}, ]", "").trim();
+            if (template.isEmpty()) {
+                template = "RecorderX_{timestamp}";
+            }
+            String fileName = template.replace("{timestamp}", timestamp) + ".mp4";
 
-        try {
-            openOutputMuxer(fileName);
+            try {
+                openOutputMuxer(fileName);
 
-            setupVideoEncoder();
-            reportNegotiatedVideoConfig(settings.getVideoMimeType());
+                setupVideoEncoder();
+                reportNegotiatedVideoConfig(settings.getVideoMimeType());
 
-            if (settings.getAudioSource() != 0) {
-                try {
-                    setupAudioEncoder();
-                } catch (Exception e) {
-                    Log.e(TAG, "Audio setup failed, falling back to video-only", e);
-                    releaseAudioResources();
+                if (settings.getAudioSource() != 0) {
+                    try {
+                        setupAudioEncoder();
+                        if (audioEncoder != null) {
+                            audioEncoder.start();
+                        }
+                    } catch (Exception e) {
+                        Log.e(TAG, "Audio setup failed, falling back to video-only", e);
+                        releaseAudioResources();
+                        audioTrackAbandoned = true;
+                        notifyAudioFallbackToast();
+                    }
+                } else {
                     audioTrackAbandoned = true;
-                    notifyAudioFallbackToast();
                 }
-            } else {
-                audioTrackAbandoned = true;
-            }
-            
-            isRecording.set(true);
-            Log.d(TAG, "Starting encoders...");
-            // videoEncoder is already started inside setupVideoEncoder() so start() failures trigger fallback cleanly
-            if (audioEncoder != null) audioEncoder.start();
-            
-            DisplayMetrics metrics = new DisplayMetrics();
-            WindowManager wm = (WindowManager) context.getSystemService(Context.WINDOW_SERVICE);
-            if (wm != null) wm.getDefaultDisplay().getRealMetrics(metrics);
-            int density = metrics.densityDpi > 0 ? metrics.densityDpi : 300;
 
-            Log.d(TAG, "Registering MediaProjection callback (required for Android 14+)...");
-            if (projectionCallback != null) {
-                mediaProjection.unregisterCallback(projectionCallback);
-            }
-            projectionCallback = new MediaProjection.Callback() {
-                @Override
-                public void onStop() {
-                    if (released.get()) {
-                        Log.i(TAG, "Ignoring onStop() for an already-released session");
-                        return;
-                    }
-                    Log.i(TAG, "MediaProjection onStop() triggered by system");
-                    if (listener != null) {
-                        listener.onSystemStop();
-                    } else {
-                        stop();
-                    }
+                isRecording.set(true);
+                Log.d(TAG, "Starting encoders...");
+
+                DisplayMetrics metrics = new DisplayMetrics();
+                WindowManager wm = (WindowManager) context.getSystemService(Context.WINDOW_SERVICE);
+                if (wm != null) wm.getDefaultDisplay().getRealMetrics(metrics);
+                int density = metrics.densityDpi > 0 ? metrics.densityDpi : 300;
+
+                Log.d(TAG, "Registering MediaProjection callback (required for Android 14+)...");
+                if (projectionCallback != null) {
+                    mediaProjection.unregisterCallback(projectionCallback);
                 }
-            };
-            mediaProjection.registerCallback(projectionCallback, new Handler(Looper.getMainLooper()));
+                projectionCallback = new MediaProjection.Callback() {
+                    @Override
+                    public void onStop() {
+                        if (released.get()) {
+                            Log.i(TAG, "Ignoring onStop() for an already-released session");
+                            return;
+                        }
+                        Log.i(TAG, "MediaProjection onStop() triggered by system");
+                        if (listener != null) {
+                            listener.onSystemStop();
+                        } else {
+                            stop();
+                        }
+                    }
+                };
+                mediaProjection.registerCallback(projectionCallback, mainHandler);
 
-            Log.d(TAG, "Creating VirtualDisplay (" + activeWidth + "x" + activeHeight + "@" + activeFps + "fps)...");
-            virtualDisplay = mediaProjection.createVirtualDisplay("RecorderX",
-                    activeWidth, activeHeight, density,
-                    DisplayManager.VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR,
-                    inputSurface, null, null);
-            
-            if (virtualDisplay == null) {
-                throw new IOException("Failed to create virtual display");
+                Log.d(TAG, "Creating VirtualDisplay (" + activeWidth + "x" + activeHeight + "@" + activeFps + "fps)...");
+                virtualDisplay = mediaProjection.createVirtualDisplay("RecorderX",
+                        activeWidth, activeHeight, density,
+                        DisplayManager.VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR,
+                        inputSurface, null, null);
+
+                if (virtualDisplay == null) {
+                    throw new IOException("Failed to create virtual display");
+                }
+
+                startEncodingThreads();
+                Log.i(TAG, "Recording session started successfully");
+            } catch (Exception e) {
+                Log.e(TAG, "CRITICAL: Failed to start recording session", e);
+                stop();
+                throw e;
             }
-
-            startEncodingThreads();
-            Log.i(TAG, "Recording session started successfully");
-        } catch (Exception e) {
-            Log.e(TAG, "CRITICAL: Failed to start recording session", e);
-            stop();
-            throw e;
         }
     }
 
@@ -514,11 +533,73 @@ public class RecordingSession {
         }
     }
 
-    private void releaseEncoderAndSurface(MediaCodec codec, Surface surface) {
+    private void safeReleaseCodec(MediaCodec codec) {
         if (codec != null) {
             try { codec.stop(); } catch (Exception ignored) {}
             try { codec.release(); } catch (Exception ignored) {}
         }
+    }
+
+    private void safeStopAudioRecord(AudioRecord record) {
+        if (record != null) {
+            try { record.stop(); } catch (Exception ignored) {}
+        }
+    }
+
+    private void safeReleaseAudioRecord(AudioRecord record) {
+        if (record != null) {
+            safeStopAudioRecord(record);
+            try { record.release(); } catch (Exception ignored) {}
+        }
+    }
+
+    private void stopAudioCaptureRecords() {
+        AudioRecord primary;
+        AudioRecord secondary;
+        synchronized (audioRecordLock) {
+            primary = audioRecord;
+            secondary = audioRecordSecondary;
+        }
+        safeStopAudioRecord(primary);
+        safeStopAudioRecord(secondary);
+    }
+
+    private void waitForSecondaryAudioIdleLocked(long timeoutMs) {
+        long deadline = SystemClock.elapsedRealtime() + timeoutMs;
+        while (secondaryAudioInUse) {
+            long rem = deadline - SystemClock.elapsedRealtime();
+            if (rem <= 0L) break;
+            try {
+                audioRecordLock.wait(Math.min(rem, 50L));
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                break;
+            }
+        }
+    }
+
+    private void releaseCaptureAudioRecords() {
+        AudioRecord primary;
+        AudioRecord secondary;
+        synchronized (audioRecordLock) {
+            primary = audioRecord;
+            audioRecord = null;
+            secondary = audioRecordSecondary;
+            audioRecordSecondary = null;
+        }
+        safeStopAudioRecord(primary);
+        safeStopAudioRecord(secondary);
+        if (secondary != null) {
+            synchronized (audioRecordLock) {
+                waitForSecondaryAudioIdleLocked(200L);
+            }
+        }
+        safeReleaseAudioRecord(primary);
+        safeReleaseAudioRecord(secondary);
+    }
+
+    private void releaseEncoderAndSurface(MediaCodec codec, Surface surface) {
+        safeReleaseCodec(codec);
         if (surface != null) {
             try { surface.release(); } catch (Exception ignored) {}
         }
@@ -1064,6 +1145,7 @@ public class RecordingSession {
                             primary.release();
                             return false;
                         }
+                        isMicMuted.set(true);
                         Log.w(TAG, "Secondary MIC AudioRecord failed at " + sampleRate + "Hz; continuing with system audio");
                     }
                 }
@@ -1076,44 +1158,27 @@ public class RecordingSession {
                 isMicMuted.set(false);
             }
 
-            audioRecord = primary;
             synchronized (audioRecordLock) {
+                audioRecord = primary;
                 audioRecordSecondary = secondary;
             }
             return true;
         } catch (Exception e) {
             Log.w(TAG, "Exception initializing AudioRecord at " + sampleRate + "Hz", e);
-            if (primary != null) {
-                try { primary.release(); } catch (Exception ignored) {}
-            }
-            if (secondary != null) {
-                try { secondary.release(); } catch (Exception ignored) {}
-            }
+            safeReleaseAudioRecord(primary);
+            safeReleaseAudioRecord(secondary);
             return false;
         }
     }
 
     private void releaseAudioResources() {
-        try {
-            if (audioEncoder != null) {
-                audioEncoder.release();
-                audioEncoder = null;
-            }
-        } catch (Exception ignored) {}
-        try {
-            if (audioRecord != null) {
-                audioRecord.release();
-                audioRecord = null;
-            }
-        } catch (Exception ignored) {}
-        synchronized (audioRecordLock) {
-            try {
-                if (audioRecordSecondary != null) {
-                    audioRecordSecondary.release();
-                    audioRecordSecondary = null;
-                }
-            } catch (Exception ignored) {}
+        MediaCodec encoderToRelease;
+        synchronized (muxerLock) {
+            encoderToRelease = audioEncoder;
+            audioEncoder = null;
         }
+        safeReleaseCodec(encoderToRelease);
+        releaseCaptureAudioRecords();
     }
 
     private void notifyAudioFallbackToast() {
@@ -1141,15 +1206,15 @@ public class RecordingSession {
             muxerWaitStartMs = SystemClock.elapsedRealtime();
         }
 
+        final int expectedGen = sessionGeneration;
         muxerWriterThread = new Thread(this::runMuxerWriterLoop, "MuxerWriterThread");
         muxerWriterThread.start();
 
-        videoThread = new Thread(this::drainVideoEncoder, "VideoEncoderThread");
+        videoThread = new Thread(() -> drainVideoEncoder(expectedGen), "VideoEncoderThread");
         videoThread.start();
 
         // WATCHDOG TIMER (ignores paused/stopped sessions and nudges static screens before triggering fallback)
         cancelWatchdogTimers();
-        final int expectedGen = sessionGeneration;
         watchdogRunnable = () -> {
             if (expectedGen != sessionGeneration || released.get() || isStopping.get()) {
                 return;
@@ -1182,37 +1247,43 @@ public class RecordingSession {
                     Process.setThreadPriority(Process.THREAD_PRIORITY_URGENT_AUDIO);
                 } catch (Throwable ignored) {}
                 try {
-                    if (audioEncoder != null && audioRecord != null) {
-                        if (audioRecord.getState() != AudioRecord.STATE_INITIALIZED) {
+                    AudioRecord primaryRecord;
+                    synchronized (audioRecordLock) {
+                        primaryRecord = audioRecord;
+                    }
+                    if (audioEncoder != null && primaryRecord != null && expectedGen == sessionGeneration) {
+                        if (primaryRecord.getState() != AudioRecord.STATE_INITIALIZED) {
                             throw new IOException("AudioRecord failed to initialize");
                         }
                         synchronized (audioRecordLock) {
                             if (audioRecordSecondary != null && audioRecordSecondary.getState() != AudioRecord.STATE_INITIALIZED) {
                                 Log.w(TAG, "Secondary AudioRecord failed. Falling back to single audio.");
-                                audioRecordSecondary.release();
+                                safeReleaseAudioRecord(audioRecordSecondary);
                                 audioRecordSecondary = null;
                             }
                         }
 
-                        audioRecord.startRecording();
+                        primaryRecord.startRecording();
                         synchronized (audioRecordLock) {
                             if (audioRecordSecondary != null) {
                                 audioRecordSecondary.startRecording();
                             }
                         }
 
-                        if (audioRecord.getRecordingState() != AudioRecord.RECORDSTATE_RECORDING) {
+                        if (primaryRecord.getRecordingState() != AudioRecord.RECORDSTATE_RECORDING) {
                             throw new IOException("AudioRecord failed to start");
                         }
-                        drainAudio();
-                    } else {
+                        drainAudio(expectedGen);
+                    } else if (expectedGen == sessionGeneration) {
                         notifyAudioFallbackToast();
-                        markAudioAbandonedAndTryStartMuxer();
+                        markAudioAbandonedAndTryStartMuxer(expectedGen);
                     }
                 } catch (Exception e) {
-                    Log.e(TAG, "Fatal audio thread error", e);
-                    notifyAudioFallbackToast();
-                    markAudioAbandonedAndTryStartMuxer();
+                    if (expectedGen == sessionGeneration) {
+                        Log.e(TAG, "Fatal audio thread error", e);
+                        notifyAudioFallbackToast();
+                        markAudioAbandonedAndTryStartMuxer(expectedGen);
+                    }
                 }
             }, "AudioEncoderThread");
             audioThread.start();
@@ -1296,6 +1367,7 @@ public class RecordingSession {
         synchronized (muxerLock) {
             videoTrackIndex = -1;
             audioTrackIndex = -1;
+            pendingAudioFormat = null;
             muxerStarted = false;
             audioTrackAbandoned = false;
             audioDrainCompleted = false;
@@ -1315,6 +1387,10 @@ public class RecordingSession {
             pauseIntervals.clear();
             activePauseStartUs = -1L;
         }
+        synchronized (audioRecordLock) {
+            secondaryAudioInUse = false;
+            audioRecordLock.notifyAll();
+        }
         isStopping.set(false);
         eosDeadlineMs = 0L;
         videoEosRequestedOrFailed = false;
@@ -1332,15 +1408,27 @@ public class RecordingSession {
         sessionGeneration++;
     }
 
-    private void markAudioAbandonedAndTryStartMuxer() {
-        boolean needSync;
+    private void markAudioAbandonedAndTryStartMuxer(int expectedGen) {
+        if (expectedGen != sessionGeneration) {
+            return;
+        }
+        MediaCodec encoderToRelease = null;
+        boolean needSync = false;
         synchronized (muxerLock) {
+            if (expectedGen != sessionGeneration) {
+                return;
+            }
+            encoderToRelease = audioEncoder;
             audioEncoder = null;
+            pendingAudioFormat = null;
             audioTrackAbandoned = true;
+            audioDrainCompleted = true;
             pendingAudioSamples.clear();
             pendingAudioBytes = 0L;
             needSync = maybeStartMuxerLocked();
         }
+        safeReleaseCodec(encoderToRelease);
+        releaseCaptureAudioRecords();
         if (needSync) {
             requestVideoSyncFrame();
         }
@@ -1363,6 +1451,12 @@ public class RecordingSession {
     }
 
     private void enqueuePendingVideoLocked(EncodedSample sample) {
+        while (pendingVideoBytes + sample.info.size > MAX_MUXER_QUEUE_BYTES && !pendingVideoSamples.isEmpty()) {
+            EncodedSample dropped = pendingVideoSamples.pollFirst();
+            if (dropped != null) {
+                pendingVideoBytes = Math.max(0L, pendingVideoBytes - dropped.info.size);
+            }
+        }
         pendingVideoSamples.addLast(sample);
         pendingVideoBytes += sample.info.size;
     }
@@ -1409,6 +1503,7 @@ public class RecordingSession {
                     + "). Starting muxer without waiting further.");
             if (audioTrackIndex == -1) {
                 audioTrackAbandoned = true;
+                pendingAudioFormat = null;
                 pendingAudioSamples.clear();
                 pendingAudioBytes = 0L;
             }
@@ -1419,22 +1514,31 @@ public class RecordingSession {
             return false;
         }
 
-        long firstVidUs = pendingVideoSamples.peekFirst().info.presentationTimeUs;
-        long firstAudUs = (audioTrackIndex != -1 && !pendingAudioSamples.isEmpty())
+        long rawFirstVidUs = pendingVideoSamples.peekFirst().info.presentationTimeUs;
+        long rawFirstAudUs = (audioTrackIndex != -1 && !pendingAudioSamples.isEmpty())
                 ? pendingAudioSamples.peekFirst().info.presentationTimeUs
                 : Long.MAX_VALUE;
-        originUs = Math.min(firstVidUs, firstAudUs);
+        long adjFirstVidUs = adjustForPausesUs(rawFirstVidUs);
+        long adjFirstAudUs = (rawFirstAudUs == Long.MAX_VALUE)
+                ? Long.MAX_VALUE
+                : adjustForPausesUs(rawFirstAudUs);
+        originUs = Math.min(adjFirstVidUs, adjFirstAudUs);
 
         try {
             muxer.start();
             muxerStarted = true;
             Log.i(TAG, "Muxer started (videoTrack=" + videoTrackIndex + ", audioTrack=" + audioTrackIndex
-                    + ", originUs=" + originUs + ", firstVidUs=" + firstVidUs
-                    + ", firstAudUs=" + (firstAudUs == Long.MAX_VALUE ? -1L : firstAudUs)
+                    + ", originUs=" + originUs + ", firstVidUs=" + adjFirstVidUs
+                    + ", firstAudUs=" + (adjFirstAudUs == Long.MAX_VALUE ? -1L : adjFirstAudUs)
                     + ", preBufferedVideo=" + pendingVideoSamples.size()
                     + ", preBufferedAudio=" + pendingAudioSamples.size() + ")");
         } catch (Exception e) {
             Log.e(TAG, "Muxer start failed", e);
+            writerFailed = true;
+            pendingAudioFormat = null;
+            clearPendingSamplesLocked();
+            muxerLock.notifyAll();
+            postStopOnFatalError();
             return false;
         }
 
@@ -1528,10 +1632,23 @@ public class RecordingSession {
         muxerLock.notifyAll();
     }
 
-    private void handleEncodedSample(EncodedSample sample) {
+    private void postStopOnFatalError() {
+        mainHandler.post(() -> {
+            if (released.get() || isStopping.get()) {
+                return;
+            }
+            if (listener != null) {
+                listener.onSystemStop();
+            } else {
+                stop();
+            }
+        });
+    }
+
+    private void handleEncodedSample(int expectedGen, EncodedSample sample) {
         boolean needSync = false;
         synchronized (muxerLock) {
-            if (writerAbortRequested || writerFailed || muxer == null) {
+            if (expectedGen != sessionGeneration || writerAbortRequested || writerFailed || muxer == null) {
                 return;
             }
             if (muxerStarted) {
@@ -1542,6 +1659,7 @@ public class RecordingSession {
                 while ((muxerWriteQueueBytes + sample.info.size > MAX_MUXER_QUEUE_BYTES
                         || muxerWriteQueue.size() >= MAX_MUXER_QUEUE_ITEMS)
                         && !writerAbortRequested && !writerFailed
+                        && expectedGen == sessionGeneration
                         && (isRecording.get() || isStopping.get())) {
                     try {
                         muxerLock.wait(20L);
@@ -1550,7 +1668,7 @@ public class RecordingSession {
                         return;
                     }
                 }
-                if (writerAbortRequested || writerFailed || !muxerStarted) {
+                if (expectedGen != sessionGeneration || writerAbortRequested || writerFailed || !muxerStarted) {
                     return;
                 }
                 enqueueNormalizedToWriterLocked(sample);
@@ -1558,8 +1676,21 @@ public class RecordingSession {
                 enqueuePendingVideoLocked(sample);
                 needSync = maybeStartMuxerLocked();
             } else if (!audioTrackAbandoned) {
-                enqueuePendingAudioLocked(sample);
-                needSync = maybeStartMuxerLocked();
+                if (audioTrackIndex == -1 && pendingAudioFormat != null) {
+                    try {
+                        audioTrackIndex = muxer.addTrack(pendingAudioFormat);
+                        pendingAudioFormat = null;
+                    } catch (Exception e) {
+                        Log.e(TAG, "Failed to add audio track", e);
+                        pendingAudioFormat = null;
+                        audioTrackAbandoned = true;
+                        needSync = maybeStartMuxerLocked();
+                    }
+                }
+                if (!audioTrackAbandoned && audioTrackIndex != -1) {
+                    enqueuePendingAudioLocked(sample);
+                    needSync = maybeStartMuxerLocked();
+                }
             }
         }
         if (needSync) {
@@ -1624,6 +1755,7 @@ public class RecordingSession {
                             muxerWriteQueueBytes = 0L;
                             muxerLock.notifyAll();
                         }
+                        postStopOnFatalError();
                         return;
                     }
                 }
@@ -1644,7 +1776,7 @@ public class RecordingSession {
         }
     }
 
-    private void drainVideoEncoder() {
+    private void drainVideoEncoder(int expectedGen) {
         try {
             Process.setThreadPriority(Process.THREAD_PRIORITY_DISPLAY);
         } catch (Throwable ignored) {}
@@ -1652,13 +1784,13 @@ public class RecordingSession {
         if (encoder == null) return;
         MediaCodec.BufferInfo bufferInfo = new MediaCodec.BufferInfo();
         try {
-            while (isRecording.get()
-                    || (isStopping.get() && !videoEosRequestedOrFailed && SystemClock.elapsedRealtime() < eosDeadlineMs)) {
+            while (expectedGen == sessionGeneration && (isRecording.get()
+                    || (isStopping.get() && !videoEosRequestedOrFailed && SystemClock.elapsedRealtime() < eosDeadlineMs))) {
                 int outputIndex = encoder.dequeueOutputBuffer(bufferInfo, 10000);
                 if (outputIndex == MediaCodec.INFO_OUTPUT_FORMAT_CHANGED) {
                     boolean needSync = false;
                     synchronized (muxerLock) {
-                        if (muxer != null && !muxerStarted && videoTrackIndex == -1) {
+                        if (expectedGen == sessionGeneration && muxer != null && !muxerStarted && videoTrackIndex == -1) {
                             MediaFormat newFormat = encoder.getOutputFormat();
                             Log.d(TAG, "Video format changed: " + newFormat);
                             videoTrackIndex = muxer.addTrack(newFormat);
@@ -1674,14 +1806,14 @@ public class RecordingSession {
                         bufferInfo.size = 0;
                     }
 
-                    if (outputBuffer != null && bufferInfo.size > 0) {
+                    if (expectedGen == sessionGeneration && outputBuffer != null && bufferInfo.size > 0) {
                         long monoPtsUs = normalizeVideoToMonotonicUs(bufferInfo.presentationTimeUs);
                         bufferInfo.presentationTimeUs = monoPtsUs;
                         EncodedSample sample = new EncodedSample(outputBuffer, bufferInfo, true);
                         if (firstVideoMonoUs == -1L) {
                             firstVideoMonoUs = monoPtsUs;
                         }
-                        handleEncodedSample(sample);
+                        handleEncodedSample(expectedGen, sample);
                         videoFrameCount++;
                     }
                     encoder.releaseOutputBuffer(outputIndex, false);
@@ -1693,24 +1825,27 @@ public class RecordingSession {
                     if (!muxerStarted) {
                         boolean needSync;
                         synchronized (muxerLock) {
-                            needSync = maybeStartMuxerLocked();
+                            needSync = (expectedGen == sessionGeneration) && maybeStartMuxerLocked();
                         }
                         if (needSync) requestVideoSyncFrame();
                     }
                 }
             }
         } catch (Exception e) {
+            if (expectedGen != sessionGeneration) {
+                return;
+            }
             Log.e(TAG, "Drain video error", e);
             videoEosRequestedOrFailed = true;
             if (!released.get() && isRecording.get() && !isStopping.get()) {
-                handleFatalVideoEncoderFailure();
+                handleFatalVideoEncoderFailure(expectedGen);
             }
         }
     }
 
-    private void handleFatalVideoEncoderFailure() {
+    private void handleFatalVideoEncoderFailure(int expectedGen) {
         mainHandler.post(() -> {
-            if (released.get() || isStopping.get()) {
+            if (expectedGen != sessionGeneration || released.get() || isStopping.get()) {
                 return;
             }
             if (videoFrameCount == 0) {
@@ -1772,18 +1907,24 @@ public class RecordingSession {
         return ptsUs;
     }
 
-    private int queuePcmToEncoder(MediaCodec encoder, ByteBuffer pcmBuffer, int totalBytes, long startPtsUs, int sampleRate) {
+    private int queuePcmToEncoder(
+            MediaCodec encoder,
+            ByteBuffer pcmBuffer,
+            int totalBytes,
+            long startPtsUs,
+            int sampleRate,
+            int expectedGen) {
         int offset = 0;
         long ptsUs = startPtsUs;
         int consecutiveBusy = 0;
 
-        while (offset < totalBytes && !audioTrackAbandoned && !isPaused.get()) {
+        while (offset < totalBytes && expectedGen == sessionGeneration && !audioTrackAbandoned && !isPaused.get()) {
             if (!isRecording.get() && !isStopping.get()) {
                 break;
             }
             int inputIndex = encoder.dequeueInputBuffer(10000);
             if (inputIndex < 0) {
-                drainAudioOutput(false);
+                drainAudioOutput(false, expectedGen);
                 if (++consecutiveBusy > 200) {
                     Log.w(TAG, "Audio encoder input stalled; dropping remaining " + (totalBytes - offset) + " PCM bytes");
                     break;
@@ -1812,7 +1953,7 @@ public class RecordingSession {
             encoder.queueInputBuffer(inputIndex, 0, bytesToCopy, ptsUs, 0);
             offset += bytesToCopy;
             ptsUs += queuedDurationUs;
-            drainAudioOutput(false);
+            drainAudioOutput(false, expectedGen);
         }
         return offset;
     }
@@ -1823,15 +1964,19 @@ public class RecordingSession {
             long gapUs,
             int sampleRate,
             int maxChunkBytes,
-            String reason) {
+            String reason,
+            int expectedGen) {
         long remainingFrames = (gapUs * sampleRate) / 1_000_000L;
         if (remainingFrames <= 0L) return startPtsUs;
 
-        ByteBuffer zeroBuffer = ByteBuffer.allocateDirect(maxChunkBytes);
+        if (cachedZeroAudioBuffer == null || cachedZeroAudioBuffer.capacity() < maxChunkBytes) {
+            cachedZeroAudioBuffer = ByteBuffer.allocateDirect(maxChunkBytes);
+        }
+        ByteBuffer zeroBuffer = cachedZeroAudioBuffer;
         long silencePtsUs = startPtsUs;
         Log.d(TAG, "Injecting " + (gapUs / 1000L) + "ms audio silence (" + reason + ")");
 
-        while (remainingFrames > 0L && !audioTrackAbandoned && !isPaused.get()) {
+        while (remainingFrames > 0L && expectedGen == sessionGeneration && !audioTrackAbandoned && !isPaused.get()) {
             if (!isRecording.get() && !isStopping.get()) {
                 break;
             }
@@ -1841,7 +1986,7 @@ public class RecordingSession {
 
             zeroBuffer.clear();
             zeroBuffer.limit(bytesToWrite);
-            int queuedBytes = queuePcmToEncoder(encoder, zeroBuffer, bytesToWrite, silencePtsUs, sampleRate);
+            int queuedBytes = queuePcmToEncoder(encoder, zeroBuffer, bytesToWrite, silencePtsUs, sampleRate, expectedGen);
             if (queuedBytes <= 0) {
                 break;
             }
@@ -1890,20 +2035,35 @@ public class RecordingSession {
         return outLen;
     }
 
-    private void drainPausedSecondaryAndOutput(ByteBuffer secBuffer, int bufferSize) {
+    private void releaseSecondaryAudioInUse() {
         synchronized (audioRecordLock) {
-            if (audioRecordSecondary != null) {
-                try {
-                    secBuffer.clear();
-                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-                        audioRecordSecondary.read(secBuffer, bufferSize, AudioRecord.READ_NON_BLOCKING);
-                    } else {
-                        audioRecordSecondary.read(secBuffer, bufferSize);
-                    }
-                } catch (Exception ignored) {}
+            secondaryAudioInUse = false;
+            audioRecordLock.notifyAll();
+        }
+    }
+
+    private void drainPausedSecondaryAndOutput(ByteBuffer secBuffer, int bufferSize, int expectedGen) {
+        AudioRecord secToRead;
+        synchronized (audioRecordLock) {
+            secToRead = audioRecordSecondary;
+            if (secToRead != null) {
+                secondaryAudioInUse = true;
             }
         }
-        drainAudioOutput(false);
+        if (secToRead != null) {
+            try {
+                secBuffer.clear();
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                    secToRead.read(secBuffer, bufferSize, AudioRecord.READ_NON_BLOCKING);
+                } else {
+                    secToRead.read(secBuffer, bufferSize);
+                }
+            } catch (Exception ignored) {
+            } finally {
+                releaseSecondaryAudioInUse();
+            }
+        }
+        drainAudioOutput(false, expectedGen);
     }
 
     private boolean isFatalAudioReadError(int readResult, int consecutiveErrors) {
@@ -1913,10 +2073,14 @@ public class RecordingSession {
         return consecutiveErrors >= MAX_CONSECUTIVE_AUDIO_READ_ERRORS;
     }
 
-    private void drainAudio() {
+    private void drainAudio(int expectedGen) {
         MediaCodec encoder = audioEncoder;
-        if (encoder == null || audioRecord == null) return;
-        int sampleRate = audioRecord.getSampleRate();
+        AudioRecord primaryRecord;
+        synchronized (audioRecordLock) {
+            primaryRecord = audioRecord;
+        }
+        if (encoder == null || primaryRecord == null) return;
+        int sampleRate = primaryRecord.getSampleRate();
         int bufferSize = 4096;
         ByteBuffer pcmBuffer = ByteBuffer.allocateDirect(bufferSize);
         ByteBuffer secBuffer = ByteBuffer.allocateDirect(bufferSize);
@@ -1925,6 +2089,7 @@ public class RecordingSession {
         AudioTimestamp primaryTimestamp = new AudioTimestamp();
         AudioTimestamp secondaryTimestamp = new AudioTimestamp();
 
+        AudioRecord lastSecRecord = null;
         long totalPrimaryFramesRead = 0L;
         long totalSecondaryFramesRead = 0L;
         long expectedNextAudioPtsUs = -1L;
@@ -1934,17 +2099,17 @@ public class RecordingSession {
         int consecutiveReadErrors = 0;
 
         try {
-            while (isRecording.get() && !audioTrackAbandoned) {
+            while (expectedGen == sessionGeneration && isRecording.get() && !audioTrackAbandoned) {
                 pcmBuffer.clear();
                 long primaryFramesBefore = totalPrimaryFramesRead;
-                int read = audioRecord.read(pcmBuffer, bufferSize);
+                int read = primaryRecord.read(pcmBuffer, bufferSize);
                 if (read > 0) {
                     totalPrimaryFramesRead += (read / PCM_BYTES_PER_FRAME);
                 }
 
                 if (isPaused.get()) {
                     wasPaused = true;
-                    drainPausedSecondaryAndOutput(secBuffer, bufferSize);
+                    drainPausedSecondaryAndOutput(secBuffer, bufferSize, expectedGen);
                     if (read <= 0) {
                         if (isFatalAudioReadError(read, ++consecutiveReadErrors)) {
                             throw new IOException("AudioRecord failed while paused (read=" + read + ")");
@@ -1956,73 +2121,102 @@ public class RecordingSession {
                     continue;
                 }
 
+                boolean secHeld = false;
                 int readSec = 0;
                 long secondaryFramesBefore = totalSecondaryFramesRead;
                 AudioRecord activeSecRecord = null;
-                synchronized (audioRecordLock) {
-                    if (audioRecordSecondary != null) {
+                long chunkMonoStartUs = -1L;
+                int alignedBytes = 0;
+                int chunkFrames = 0;
+                long chunkDurationUs = 0L;
+
+                try {
+                    AudioRecord secToRead;
+                    synchronized (audioRecordLock) {
+                        secToRead = audioRecordSecondary;
+                        if (secToRead != null) {
+                            secondaryAudioInUse = true;
+                            secHeld = true;
+                        }
+                    }
+                    if (secToRead != null) {
+                        if (secToRead != lastSecRecord) {
+                            totalSecondaryFramesRead = 0L;
+                            secondaryFramesBefore = 0L;
+                            lastSecRecord = secToRead;
+                        }
                         secBuffer.clear();
                         try {
-                            int bytesRead = audioRecordSecondary.read(secBuffer, bufferSize);
+                            int bytesRead = secToRead.read(secBuffer, bufferSize);
                             if (bytesRead > 0) {
                                 totalSecondaryFramesRead += (bytesRead / PCM_BYTES_PER_FRAME);
                                 if (!isMicMuted.get()) {
                                     readSec = bytesRead;
-                                    activeSecRecord = audioRecordSecondary;
+                                    activeSecRecord = secToRead;
                                 }
                             }
                         } catch (Exception e) {
                             Log.w(TAG, "Error reading from secondary audio record", e);
                         }
                     }
-                }
 
-                if (read <= 0 && readSec <= 0) {
-                    if (isFatalAudioReadError(read, ++consecutiveReadErrors)) {
-                        throw new IOException("AudioRecord read failed (read=" + read + ")");
+                    if (read <= 0 && readSec <= 0) {
+                        if (secHeld) {
+                            secHeld = false;
+                            releaseSecondaryAudioInUse();
+                        }
+                        if (isFatalAudioReadError(read, ++consecutiveReadErrors)) {
+                            throw new IOException("AudioRecord read failed (read=" + read + ")");
+                        }
+                        drainAudioOutput(false, expectedGen);
+                        SystemClock.sleep(10);
+                        continue;
                     }
-                    drainAudioOutput(false);
-                    SystemClock.sleep(10);
-                    continue;
+                    consecutiveReadErrors = 0;
+
+                    boolean usedPrimaryClock = (read > 0);
+                    AudioRecord clockSourceRecord = usedPrimaryClock ? primaryRecord : activeSecRecord;
+                    long framesBeforeClock = usedPrimaryClock ? primaryFramesBefore : secondaryFramesBefore;
+                    AudioTimestamp tsScratch = usedPrimaryClock ? primaryTimestamp : secondaryTimestamp;
+
+                    if (read > 0 && readSec > 0) {
+                        read = mixPcmBuffers(pcmBuffer, primaryBytes, read, secBuffer, secondaryBytes, readSec);
+                    } else if (read <= 0 && readSec > 0) {
+                        secBuffer.get(secondaryBytes, 0, readSec);
+                        pcmBuffer.clear();
+                        pcmBuffer.put(secondaryBytes, 0, readSec);
+                        pcmBuffer.position(0);
+                        read = readSec;
+                    }
+
+                    alignedBytes = (read / PCM_BYTES_PER_FRAME) * PCM_BYTES_PER_FRAME;
+                    if (alignedBytes > 0) {
+                        chunkFrames = alignedBytes / PCM_BYTES_PER_FRAME;
+                        chunkDurationUs = (chunkFrames * 1_000_000L) / sampleRate;
+                        if (wasPaused) {
+                            wasPaused = false;
+                            // Reset continuous expectation so paused gaps are not filled with silence
+                            expectedNextAudioPtsUs = -1L;
+                        }
+
+                        chunkMonoStartUs = computeAudioChunkPtsUs(
+                                clockSourceRecord, tsScratch, framesBeforeClock,
+                                chunkFrames, sampleRate, expectedNextAudioPtsUs, lastQueuedAudioInputPtsUs);
+                    }
+                } finally {
+                    if (secHeld) {
+                        releaseSecondaryAudioInUse();
+                    }
                 }
-                consecutiveReadErrors = 0;
 
-                boolean usedPrimaryClock = (read > 0);
-                AudioRecord clockSourceRecord = usedPrimaryClock ? audioRecord : activeSecRecord;
-                long framesBeforeClock = usedPrimaryClock ? primaryFramesBefore : secondaryFramesBefore;
-                AudioTimestamp tsScratch = usedPrimaryClock ? primaryTimestamp : secondaryTimestamp;
-
-                if (read > 0 && readSec > 0) {
-                    read = mixPcmBuffers(pcmBuffer, primaryBytes, read, secBuffer, secondaryBytes, readSec);
-                } else if (read <= 0 && readSec > 0) {
-                    secBuffer.get(secondaryBytes, 0, readSec);
-                    pcmBuffer.clear();
-                    pcmBuffer.put(secondaryBytes, 0, readSec);
-                    pcmBuffer.position(0);
-                    read = readSec;
-                }
-
-                int alignedBytes = (read / PCM_BYTES_PER_FRAME) * PCM_BYTES_PER_FRAME;
                 if (alignedBytes > 0) {
-                    int chunkFrames = alignedBytes / PCM_BYTES_PER_FRAME;
-                    long chunkDurationUs = (chunkFrames * 1_000_000L) / sampleRate;
-                    if (wasPaused) {
-                        wasPaused = false;
-                        // Reset continuous expectation so paused gaps are not filled with silence
-                        expectedNextAudioPtsUs = -1L;
-                    }
-
-                    long chunkMonoStartUs = computeAudioChunkPtsUs(
-                            clockSourceRecord, tsScratch, framesBeforeClock,
-                            chunkFrames, sampleRate, expectedNextAudioPtsUs, lastQueuedAudioInputPtsUs);
-
                     if (!firstAudioChunkHandled) {
                         firstAudioChunkHandled = true;
                         long vFirst = firstVideoMonoUs;
                         if (!audioTrackAbandoned && vFirst != -1L && chunkMonoStartUs > vFirst + chunkDurationUs) {
                             long gapUs = Math.min(chunkMonoStartUs - vFirst, MAX_LEADING_SILENCE_US);
                             long silenceEndUs = queueSilenceDuration(
-                                    encoder, chunkMonoStartUs - gapUs, gapUs, sampleRate, bufferSize, "leading startup alignment");
+                                    encoder, chunkMonoStartUs - gapUs, gapUs, sampleRate, bufferSize, "leading startup alignment", expectedGen);
                             if (silenceEndUs > chunkMonoStartUs) {
                                 chunkMonoStartUs = silenceEndUs;
                             }
@@ -2032,14 +2226,14 @@ public class RecordingSession {
                             && !audioTrackAbandoned) {
                         long gapUs = Math.min(chunkMonoStartUs - expectedNextAudioPtsUs, MAX_MID_GAP_SILENCE_US);
                         long silenceEndUs = queueSilenceDuration(
-                                encoder, expectedNextAudioPtsUs, gapUs, sampleRate, bufferSize, "capture gap fill");
+                                encoder, expectedNextAudioPtsUs, gapUs, sampleRate, bufferSize, "capture gap fill", expectedGen);
                         if (silenceEndUs > chunkMonoStartUs) {
                             chunkMonoStartUs = silenceEndUs;
                         }
                     }
 
                     if (!audioTrackAbandoned) {
-                        int queuedBytes = queuePcmToEncoder(encoder, pcmBuffer, alignedBytes, chunkMonoStartUs, sampleRate);
+                        int queuedBytes = queuePcmToEncoder(encoder, pcmBuffer, alignedBytes, chunkMonoStartUs, sampleRate, expectedGen);
                         if (queuedBytes > 0) {
                             long queuedFrames = queuedBytes / PCM_BYTES_PER_FRAME;
                             long queuedDurationUs = (queuedFrames * 1_000_000L) / sampleRate;
@@ -2049,92 +2243,86 @@ public class RecordingSession {
                         }
                     }
                 }
-                drainAudioOutput(false);
+                drainAudioOutput(false, expectedGen);
             }
 
-            if (isStopping.get() && !audioTrackAbandoned) {
+            if (expectedGen == sessionGeneration && isStopping.get() && !audioTrackAbandoned) {
                 long eosPtsUs = expectedNextAudioPtsUs >= 0L
                         ? expectedNextAudioPtsUs
                         : Math.max(0L, lastQueuedAudioInputPtsUs + 1L);
-                flushAudioEos(encoder, eosPtsUs);
+                flushAudioEos(encoder, eosPtsUs, expectedGen);
             }
         } catch (Exception e) {
-            Log.e(TAG, "Audio capture error", e);
-            notifyAudioFallbackToast();
-            markAudioAbandonedAndTryStartMuxer();
-        } finally {
-            audioDrainCompleted = true;
-            boolean needSync;
-            synchronized (muxerLock) {
-                needSync = maybeStartMuxerLocked();
+            if (expectedGen == sessionGeneration) {
+                Log.e(TAG, "Audio capture error", e);
+                notifyAudioFallbackToast();
+                markAudioAbandonedAndTryStartMuxer(expectedGen);
             }
-            if (needSync) {
-                requestVideoSyncFrame();
+        } finally {
+            if (expectedGen == sessionGeneration) {
+                audioDrainCompleted = true;
+                boolean needSync;
+                synchronized (muxerLock) {
+                    needSync = (expectedGen == sessionGeneration) && maybeStartMuxerLocked();
+                }
+                if (needSync) {
+                    requestVideoSyncFrame();
+                }
             }
         }
     }
 
-    private void flushAudioEos(MediaCodec encoder, long eosPtsUs) {
-        if (encoder == null || audioTrackAbandoned) return;
+    private void flushAudioEos(MediaCodec encoder, long eosPtsUs, int expectedGen) {
+        if (encoder == null || audioTrackAbandoned || expectedGen != sessionGeneration) return;
         boolean eosQueued = false;
         long deadlineMs = eosDeadlineMs > 0L ? eosDeadlineMs : (SystemClock.elapsedRealtime() + EOS_DRAIN_TIMEOUT_MS);
 
-        while (SystemClock.elapsedRealtime() < deadlineMs && !audioTrackAbandoned) {
+        while (SystemClock.elapsedRealtime() < deadlineMs && expectedGen == sessionGeneration && !audioTrackAbandoned) {
             int inputIndex = encoder.dequeueInputBuffer(10000);
             if (inputIndex >= 0) {
                 encoder.queueInputBuffer(inputIndex, 0, 0, eosPtsUs, MediaCodec.BUFFER_FLAG_END_OF_STREAM);
                 eosQueued = true;
                 break;
             }
-            drainAudioOutput(false);
+            drainAudioOutput(false, expectedGen);
         }
 
         if (eosQueued) {
-            drainAudioOutput(true);
+            drainAudioOutput(true, expectedGen);
         } else {
             Log.w(TAG, "Timed out queuing audio EOS; draining available output");
-            drainAudioOutput(false);
+            drainAudioOutput(false, expectedGen);
         }
     }
 
-    private void drainAudioOutput(boolean waitForEos) {
+    private void drainAudioOutput(boolean waitForEos, int expectedGen) {
         MediaCodec encoder = audioEncoder;
-        if (encoder == null) return;
+        if (encoder == null || expectedGen != sessionGeneration) return;
         MediaCodec.BufferInfo bufferInfo = new MediaCodec.BufferInfo();
         long timeoutUs = waitForEos ? 10000L : 0L;
 
-        while (true) {
+        while (expectedGen == sessionGeneration) {
             if (waitForEos && SystemClock.elapsedRealtime() >= eosDeadlineMs) {
                 Log.w(TAG, "Timed out waiting for audio encoder EOS");
                 break;
             }
             int outputIndex = encoder.dequeueOutputBuffer(bufferInfo, timeoutUs);
             if (outputIndex == MediaCodec.INFO_OUTPUT_FORMAT_CHANGED) {
-                boolean needSync = false;
                 synchronized (muxerLock) {
-                    if (muxer != null && !muxerStarted && !audioTrackAbandoned && audioTrackIndex == -1) {
-                        MediaFormat format = encoder.getOutputFormat();
-                        Log.d(TAG, "Audio format changed: " + format);
-                        try {
-                            audioTrackIndex = muxer.addTrack(format);
-                            needSync = maybeStartMuxerLocked();
-                        } catch (Exception e) {
-                            Log.e(TAG, "Failed to add audio track", e);
-                            audioTrackAbandoned = true;
-                            needSync = maybeStartMuxerLocked();
-                        }
+                    if (expectedGen == sessionGeneration && muxer != null && !muxerStarted && !audioTrackAbandoned && audioTrackIndex == -1) {
+                        pendingAudioFormat = encoder.getOutputFormat();
+                        Log.d(TAG, "Audio format changed (deferred track add until first frame): " + pendingAudioFormat);
                     }
                 }
-                if (needSync) requestVideoSyncFrame();
             } else if (outputIndex >= 0) {
                 boolean isEos = (bufferInfo.flags & MediaCodec.BUFFER_FLAG_END_OF_STREAM) != 0;
                 ByteBuffer outputBuffer = encoder.getOutputBuffer(outputIndex);
                 if ((bufferInfo.flags & MediaCodec.BUFFER_FLAG_CODEC_CONFIG) != 0) {
                     bufferInfo.size = 0;
                 }
-                if (outputBuffer != null && bufferInfo.size > 0) {
+                if (expectedGen == sessionGeneration && outputBuffer != null && bufferInfo.size > 0) {
                     EncodedSample sample = new EncodedSample(outputBuffer, bufferInfo, false);
-                    handleEncodedSample(sample);
+                    handleEncodedSample(expectedGen, sample);
                 }
                 encoder.releaseOutputBuffer(outputIndex, false);
                 if (isEos) {
@@ -2152,93 +2340,105 @@ public class RecordingSession {
     }
 
     public void stop() {
-        if (!released.compareAndSet(false, true)) return;
-        cancelWatchdogTimers();
-        eosDeadlineMs = SystemClock.elapsedRealtime() + EOS_DRAIN_TIMEOUT_MS;
-        isStopping.set(true);
-        isRecording.set(false);
+        synchronized (sessionLifecycleLock) {
+            if (!released.compareAndSet(false, true)) return;
+            cancelWatchdogTimers();
+            cancelActiveScreenshot();
+            eosDeadlineMs = SystemClock.elapsedRealtime() + EOS_DRAIN_TIMEOUT_MS;
+            isStopping.set(true);
+            isRecording.set(false);
 
-        if (projectionCallback != null) {
-            try { mediaProjection.unregisterCallback(projectionCallback); } catch (Exception ignored) {}
-            projectionCallback = null;
-        }
-
-        if (isPaused.getAndSet(false)) {
-            finalizeActivePauseInterval(System.nanoTime() / 1000L);
-            if (pauseStartTimeMs != -1L) {
-                totalPauseDurationMs += (System.currentTimeMillis() - pauseStartTimeMs);
-                pauseStartTimeMs = -1L;
+            if (projectionCallback != null) {
+                try { mediaProjection.unregisterCallback(projectionCallback); } catch (Exception ignored) {}
+                projectionCallback = null;
             }
-            if (videoEncoder != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.KITKAT) {
+
+            if (isPaused.getAndSet(false)) {
+                finalizeActivePauseInterval(System.nanoTime() / 1000L);
+                if (pauseStartTimeMs != -1L) {
+                    totalPauseDurationMs += (System.currentTimeMillis() - pauseStartTimeMs);
+                    pauseStartTimeMs = -1L;
+                }
+                if (videoEncoder != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.KITKAT) {
+                    try {
+                        Bundle params = new Bundle();
+                        params.putInt(MediaCodec.PARAMETER_KEY_SUSPEND, 0);
+                        videoEncoder.setParameters(params);
+                    } catch (Exception ignored) {}
+                }
+            }
+
+            if (virtualDisplay != null) {
+                try { virtualDisplay.release(); } catch (Exception ignored) {}
+                virtualDisplay = null;
+            }
+
+            boolean videoEosSignaled = false;
+            if (videoEncoder != null && videoThread != null) {
                 try {
-                    Bundle params = new Bundle();
-                    params.putInt(MediaCodec.PARAMETER_KEY_SUSPEND, 0);
-                    videoEncoder.setParameters(params);
-                } catch (Exception ignored) {}
+                    videoEncoder.signalEndOfInputStream();
+                    videoEosSignaled = true;
+                } catch (Exception e) {
+                    Log.w(TAG, "signalEndOfInputStream failed", e);
+                }
             }
-        }
+            if (!videoEosSignaled) {
+                videoEosRequestedOrFailed = true;
+            }
 
-        if (virtualDisplay != null) {
-            try { virtualDisplay.release(); } catch (Exception ignored) {}
-            virtualDisplay = null;
-        }
-
-        boolean videoEosSignaled = false;
-        if (videoEncoder != null && videoThread != null) {
+            stopAudioCaptureRecords();
             try {
-                videoEncoder.signalEndOfInputStream();
-                videoEosSignaled = true;
-            } catch (Exception e) {
-                Log.w(TAG, "signalEndOfInputStream failed", e);
-            }
+                if (videoThread != null) videoThread.join(EOS_DRAIN_TIMEOUT_MS + 500L);
+                if (audioThread != null) audioThread.join(EOS_DRAIN_TIMEOUT_MS + 500L);
+            } catch (InterruptedException ignored) {}
+            sessionGeneration++;
+            videoThread = null;
+            audioThread = null;
+            synchronized (audioRecordLock) {
+            secondaryAudioInUse = false;
+            audioRecordLock.notifyAll();
         }
-        if (!videoEosSignaled) {
-            videoEosRequestedOrFailed = true;
-        }
-
-        try {
-            if (videoThread != null) videoThread.join(EOS_DRAIN_TIMEOUT_MS + 500L);
-            if (audioThread != null) audioThread.join(EOS_DRAIN_TIMEOUT_MS + 500L);
-        } catch (InterruptedException ignored) {}
         isStopping.set(false);
-        synchronized (muxerLock) {
-            muxerLock.notifyAll();
-        }
-
-        try { if (videoEncoder != null) { videoEncoder.stop(); videoEncoder.release(); } } catch (Exception ignored) {}
-        try { if (inputSurface != null) { inputSurface.release(); inputSurface = null; } } catch (Exception ignored) {}
-        try { if (audioEncoder != null) { audioEncoder.stop(); audioEncoder.release(); } } catch (Exception ignored) {}
-        try { if (audioRecord != null) { audioRecord.stop(); audioRecord.release(); } } catch (Exception ignored) {}
-        synchronized (audioRecordLock) {
-            try { if (audioRecordSecondary != null) { audioRecordSecondary.stop(); audioRecordSecondary.release(); audioRecordSecondary = null; } } catch (Exception ignored) {}
-        }
-
-        boolean hadStartedMuxer = shutdownMuxerWriterAndMuxer(false, MUXER_WRITER_JOIN_TIMEOUT_MS);
-
-        try { if (pfd != null) { pfd.close(); pfd = null; } } catch (Exception ignored) {}
-
-        try { mediaProjection.stop(); } catch (Exception ignored) {}
-
-        // Finalize MediaStore or notify Scanner (delete empty entry if muxer never started)
-        if (!hadStartedMuxer) {
-            RecordingStorageHelper.deleteOutput(context, outputUri, outputFilePath);
-            outputFilePath = null;
-            outputUri = null;
-        } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            if (outputUri != null && !usingSafOutput) {
-                ContentValues values = new ContentValues();
-                values.put(MediaStore.Video.Media.IS_PENDING, 0);
-                context.getContentResolver().update(outputUri, values, null, null);
+            synchronized (muxerLock) {
+                muxerLock.notifyAll();
             }
-        } else if (outputFilePath != null) {
-            MediaScannerConnection.scanFile(context, new String[]{outputFilePath}, null, null);
+
+            releaseEncoderAndSurface(videoEncoder, inputSurface);
+            videoEncoder = null;
+            inputSurface = null;
+            releaseAudioResources();
+
+            boolean hadStartedMuxer = shutdownMuxerWriterAndMuxer(false, MUXER_WRITER_JOIN_TIMEOUT_MS);
+
+            try { if (pfd != null) { pfd.close(); pfd = null; } } catch (Exception ignored) {}
+
+            try { mediaProjection.stop(); } catch (Exception ignored) {}
+
+            // Finalize MediaStore or notify Scanner (delete empty entry if muxer never started)
+            if (!hadStartedMuxer) {
+                RecordingStorageHelper.deleteOutput(context, outputUri, outputFilePath);
+                outputFilePath = null;
+                outputUri = null;
+            } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                if (outputUri != null && !usingSafOutput) {
+                    try {
+                        ContentValues values = new ContentValues();
+                        values.put(MediaStore.Video.Media.IS_PENDING, 0);
+                        context.getContentResolver().update(outputUri, values, null, null);
+                    } catch (Exception e) {
+                        Log.w(TAG, "Failed to clear IS_PENDING on MediaStore output", e);
+                    }
+                }
+            } else if (outputFilePath != null) {
+                MediaScannerConnection.scanFile(context, new String[]{outputFilePath}, null, null);
+            }
+            long activeMs = Math.max(0L, getActiveDurationMs());
+            double avgFps = activeMs > 0L ? (writtenVideoFrames * 1000.0d) / activeMs : 0.0d;
+            Log.i(TAG, String.format(Locale.US,
+                    "Session summary: writtenVideoFrames=%d, activeDurationMs=%d, avgFps=%.2f, configuredFps=%d (VFR: static screens emit fewer frames)",
+                    writtenVideoFrames, activeMs, avgFps, activeFps));
+            Log.d(TAG, "Session stopped and saved.");
         }
-        long activeMs = Math.max(0L, getActiveDurationMs());
-        double avgFps = activeMs > 0L ? (writtenVideoFrames * 1000.0d) / activeMs : 0.0d;
-        Log.i(TAG, String.format(Locale.US,
-                "Session summary: writtenVideoFrames=%d, activeDurationMs=%d, avgFps=%.2f, configuredFps=%d (VFR: static screens emit fewer frames)",
-                writtenVideoFrames, activeMs, avgFps, activeFps));
-        Log.d(TAG, "Session stopped and saved.");
     }
 
     private boolean shutdownMuxerWriterAndMuxer(boolean abortWriter, long joinTimeoutMs) {
@@ -2266,20 +2466,31 @@ public class RecordingSession {
             muxerWriterThread = null;
         }
 
-        boolean hadStartedMuxer;
+        boolean muxerStoppedCleanly = false;
+        boolean hadWrittenFrames;
+        boolean wasStarted;
         synchronized (muxerIoLock) {
             synchronized (muxerLock) {
-                hadStartedMuxer = muxerStarted;
+                wasStarted = muxerStarted;
+                hadWrittenFrames = writtenVideoFrames > 0L && !writerFailed;
                 if (muxer != null) {
-                    try { if (muxerStarted) muxer.stop(); } catch (Exception ignored) {}
+                    if (wasStarted) {
+                        try {
+                            muxer.stop();
+                            muxerStoppedCleanly = true;
+                        } catch (Exception e) {
+                            Log.e(TAG, "Muxer stop failed", e);
+                        }
+                    }
                     try { muxer.release(); } catch (Exception ignored) {}
                     muxer = null;
                 }
                 muxerStarted = false;
+                pendingAudioFormat = null;
                 clearPendingSamplesLocked();
             }
         }
-        return hadStartedMuxer;
+        return wasStarted && muxerStoppedCleanly && hadWrittenFrames;
     }
     
     private int findLowerResolutionFallbackIndex(int currentRes) {
@@ -2307,10 +2518,18 @@ public class RecordingSession {
         if (released.get() || isStopping.get()) {
             return;
         }
+        if (!watchdogInProgress.compareAndSet(false, true)) {
+            return;
+        }
         int currentRes = sessionResolutionOverride != -1 ? sessionResolutionOverride : settings.getResolution();
         int nextRes = findLowerResolutionFallbackIndex(currentRes);
         if (nextRes == -1) { // Already at or below 720p pixel count
-            if (listener != null) listener.onSystemStop();
+            watchdogInProgress.set(false);
+            if (listener != null) {
+                listener.onSystemStop();
+            } else {
+                stop();
+            }
             return;
         }
 
@@ -2321,187 +2540,338 @@ public class RecordingSession {
         });
 
         new Thread(() -> {
-            Log.i(TAG, "Performing cleanup for fallback (transient resolution index=" + nextRes + ")...");
-
-            // 1. Stop components without killing MediaProjection directly
-            isStopping.set(false);
-            isRecording.set(false);
-            isPaused.set(false);
-            synchronized (muxerLock) {
-                muxerLock.notifyAll();
-            }
             try {
-                if (videoThread != null) videoThread.join(500);
-                if (audioThread != null) audioThread.join(500);
-            } catch (InterruptedException ignored) {}
-            videoThread = null;
-            audioThread = null;
-            try { if (virtualDisplay != null) { virtualDisplay.release(); virtualDisplay = null; } } catch (Exception ignored) {}
-            try { if (videoEncoder != null) { videoEncoder.stop(); videoEncoder.release(); videoEncoder = null; } } catch (Exception ignored) {}
-            try { if (inputSurface != null) { inputSurface.release(); inputSurface = null; } } catch (Exception ignored) {}
-            try { if (audioEncoder != null) { audioEncoder.stop(); audioEncoder.release(); audioEncoder = null; } } catch (Exception ignored) {}
-            try { if (audioRecord != null) { audioRecord.stop(); audioRecord.release(); audioRecord = null; } } catch (Exception ignored) {}
-            synchronized (audioRecordLock) {
-                try { if (audioRecordSecondary != null) { audioRecordSecondary.stop(); audioRecordSecondary.release(); audioRecordSecondary = null; } } catch (Exception ignored) {}
-            }
-            shutdownMuxerWriterAndMuxer(true, 500L);
-            try { if (pfd != null) { pfd.close(); pfd = null; } } catch (Exception ignored) {}
+                Log.i(TAG, "Performing cleanup for fallback (transient resolution index=" + nextRes + ")...");
 
-            // 2. Delete the 0-byte file
-            RecordingStorageHelper.deleteOutput(context, outputUri, outputFilePath);
+                boolean shouldContinue;
+                synchronized (sessionLifecycleLock) {
+                    if (released.get() || isStopping.get()) {
+                        return;
+                    }
+                    // 1. Invalidate active worker generation and stop capture before joining threads
+                    sessionGeneration++;
+                    isStopping.set(false);
+                    isRecording.set(false);
+                    isPaused.set(false);
+                    stopAudioCaptureRecords();
+                    synchronized (muxerLock) {
+                        muxerLock.notifyAll();
+                    }
+                    try {
+                        if (videoThread != null) videoThread.join(500);
+                        if (audioThread != null) audioThread.join(500);
+                    } catch (InterruptedException ignored) {}
+                    releaseSecondaryAudioInUse();
+                    videoThread = null;
+                    audioThread = null;
+                    try { if (virtualDisplay != null) { virtualDisplay.release(); virtualDisplay = null; } } catch (Exception ignored) {}
+                    releaseEncoderAndSurface(videoEncoder, inputSurface);
+                    videoEncoder = null;
+                    inputSurface = null;
+                    releaseAudioResources();
+                    shutdownMuxerWriterAndMuxer(true, 500L);
+                    try { if (pfd != null) { pfd.close(); pfd = null; } } catch (Exception ignored) {}
 
-            outputFilePath = null;
-            outputUri = null;
+                    // 2. Delete the 0-byte file
+                    RecordingStorageHelper.deleteOutput(context, outputUri, outputFilePath);
 
-            if (released.get()) {
-                return;
-            }
-
-            if (Build.VERSION.SDK_INT >= 34) { // Android 14+ (UPSIDE_DOWN_CAKE)
-                Log.i(TAG, "Android 14+ detected. Re-prompting for MediaProjection...");
-
-                // Stop current service so it can be restarted cleanly
-                if (listener != null) {
-                    mainHandler.post(() -> listener.onSystemStop());
+                    outputFilePath = null;
+                    outputUri = null;
+                    shouldContinue = !released.get();
                 }
 
-                // Fire standard clickable Notification to bypass background restrictions smoothly
-                Intent promptIntent = new Intent(context, RequestCaptureActivity.class);
-                promptIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
-                promptIntent.putExtra(RecorderService.EXTRA_OVERRIDE_RESOLUTION, nextRes);
-                
-                PendingIntent pendingIntent = PendingIntent.getActivity(context, 0, promptIntent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
-                
-                NotificationCompat.Builder builder = new NotificationCompat.Builder(context, "saved_channel")
-                        .setSmallIcon(android.R.drawable.ic_dialog_alert)
-                        .setContentTitle(context.getString(R.string.notification_overloaded_title))
-                        .setContentText(context.getString(R.string.notification_overloaded_text))
-                        .setPriority(NotificationCompat.PRIORITY_MAX)
-                        .setContentIntent(pendingIntent) // Tap to open RequestCaptureActivity
-                        .setAutoCancel(true);
-                
-                NotificationManager manager = (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
-                if (manager != null) {
-                    manager.notify(9999, builder.build());
+                if (!shouldContinue) {
+                    return;
                 }
-                
-            } else {
-                Log.i(TAG, "Performing internal live-reboot for pre-A14...");
-                // 3. Wait a moment for hardware to reset
-                try { Thread.sleep(1000); } catch (InterruptedException ignored) {}
 
-                // 4. Re-run start logic natively
-                try {
-                    start();
-                } catch (Exception e) {
-                    Log.e(TAG, "Watchdog live-reboot failed", e);
-                    if (listener != null) listener.onSystemStop();
+                if (Build.VERSION.SDK_INT >= 34) { // Android 14+ (UPSIDE_DOWN_CAKE)
+                    Log.i(TAG, "Android 14+ detected. Re-prompting for MediaProjection...");
+
+                    // Stop current service cleanly on the main thread
+                    mainHandler.post(() -> {
+                        if (listener != null) {
+                            listener.onSystemStop();
+                        } else {
+                            stop();
+                        }
+                    });
+
+                    // Fire standard clickable Notification to bypass background restrictions smoothly
+                    Intent promptIntent = new Intent(context, RequestCaptureActivity.class);
+                    promptIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+                    promptIntent.putExtra(RecorderService.EXTRA_OVERRIDE_RESOLUTION, nextRes);
+
+                    PendingIntent pendingIntent = PendingIntent.getActivity(context, 0, promptIntent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+
+                    NotificationCompat.Builder builder = new NotificationCompat.Builder(context, "saved_channel")
+                            .setSmallIcon(android.R.drawable.ic_dialog_alert)
+                            .setContentTitle(context.getString(R.string.notification_overloaded_title))
+                            .setContentText(context.getString(R.string.notification_overloaded_text))
+                            .setPriority(NotificationCompat.PRIORITY_MAX)
+                            .setContentIntent(pendingIntent) // Tap to open RequestCaptureActivity
+                            .setAutoCancel(true);
+
+                    NotificationManager manager = (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
+                    if (manager != null) {
+                        manager.notify(9999, builder.build());
+                    }
+                } else {
+                    Log.i(TAG, "Performing internal live-reboot for pre-A14...");
+                    // 3. Wait a moment for hardware to reset without blocking stop()
+                    try { Thread.sleep(1000); } catch (InterruptedException ignored) {}
+
+                    // 4. Re-run start logic natively only if stop() did not release during sleep
+                    synchronized (sessionLifecycleLock) {
+                        if (released.get() || isStopping.get()) {
+                            return;
+                        }
+                        try {
+                            start();
+                        } catch (Exception e) {
+                            Log.e(TAG, "Watchdog live-reboot failed", e);
+                            mainHandler.post(() -> {
+                                if (!released.get()) {
+                                    if (listener != null) {
+                                        listener.onSystemStop();
+                                    } else {
+                                        stop();
+                                    }
+                                }
+                            });
+                        }
+                    }
                 }
+            } finally {
+                watchdogInProgress.set(false);
             }
-        }).start();
+        }, "WatchdogFallbackThread").start();
+    }
+
+    private void cleanupScreenshotResources(
+            VirtualDisplay display,
+            android.media.ImageReader reader,
+            Runnable timeoutRunnable,
+            Runnable onCompleted) {
+        if (timeoutRunnable != null) {
+            mainHandler.removeCallbacks(timeoutRunnable);
+        }
+        synchronized (screenshotLock) {
+            if (activeScreenshotDisplay == display) activeScreenshotDisplay = null;
+            if (activeScreenshotReader == reader) activeScreenshotReader = null;
+            if (activeScreenshotTimeoutRunnable == timeoutRunnable) activeScreenshotTimeoutRunnable = null;
+        }
+        if (display != null) {
+            try { display.release(); } catch (Exception ignored) {}
+        }
+        if (reader != null) {
+            try { reader.close(); } catch (Exception ignored) {}
+        }
+        if (onCompleted != null) {
+            mainHandler.post(onCompleted);
+        }
+    }
+
+    private void cancelActiveScreenshot() {
+        VirtualDisplay display;
+        android.media.ImageReader reader;
+        Runnable timeout;
+        synchronized (screenshotLock) {
+            display = activeScreenshotDisplay;
+            reader = activeScreenshotReader;
+            timeout = activeScreenshotTimeoutRunnable;
+            activeScreenshotDisplay = null;
+            activeScreenshotReader = null;
+            activeScreenshotTimeoutRunnable = null;
+        }
+        cleanupScreenshotResources(display, reader, timeout, null);
+    }
+
+    private void finishScreenshotAttempt(
+            AtomicBoolean finished,
+            VirtualDisplay display,
+            android.media.ImageReader reader,
+            Runnable timeoutRunnable,
+            Runnable onCompleted) {
+        if (!finished.compareAndSet(false, true)) {
+            return;
+        }
+        cleanupScreenshotResources(display, reader, timeoutRunnable, onCompleted);
     }
 
     public void takeScreenshot(final Runnable onCompleted) {
+        cancelActiveScreenshot();
+        if (released.get() || activeWidth <= 0 || activeHeight <= 0) {
+            if (onCompleted != null) mainHandler.post(onCompleted);
+            return;
+        }
+
         DisplayMetrics metrics = new DisplayMetrics();
         WindowManager wm = (WindowManager) context.getSystemService(Context.WINDOW_SERVICE);
         if (wm != null) wm.getDefaultDisplay().getRealMetrics(metrics);
         int density = metrics.densityDpi > 0 ? metrics.densityDpi : 300;
 
-        @android.annotation.SuppressLint("WrongConstant")
-        final android.media.ImageReader imageReader = android.media.ImageReader.newInstance(
-            activeWidth, activeHeight, android.graphics.PixelFormat.RGBA_8888, 2
-        );
+        final AtomicBoolean finished = new AtomicBoolean(false);
+        android.media.ImageReader imageReader = null;
+        VirtualDisplay screenDisplay = null;
+        Runnable timeoutRunnable = null;
 
-        final VirtualDisplay screenDisplay = mediaProjection.createVirtualDisplay(
-            "Screenshot",
-            activeWidth, activeHeight, density,
-            DisplayManager.VIRTUAL_DISPLAY_FLAG_OWN_CONTENT_ONLY | 
-            DisplayManager.VIRTUAL_DISPLAY_FLAG_PUBLIC,
-            imageReader.getSurface(), null, null
-        );
+        try {
+            @android.annotation.SuppressLint("WrongConstant")
+            android.media.ImageReader createdReader = android.media.ImageReader.newInstance(
+                    activeWidth, activeHeight, android.graphics.PixelFormat.RGBA_8888, 2);
+            imageReader = createdReader;
 
-        if (screenDisplay == null) {
-            imageReader.close();
-            if (onCompleted != null) onCompleted.run();
-            return;
-        }
+            VirtualDisplay createdDisplay = mediaProjection.createVirtualDisplay(
+                    "Screenshot",
+                    activeWidth, activeHeight, density,
+                    DisplayManager.VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR,
+                    createdReader.getSurface(), null, null);
+            screenDisplay = createdDisplay;
 
-        imageReader.setOnImageAvailableListener(new android.media.ImageReader.OnImageAvailableListener() {
-            private boolean captured = false;
-            @Override
-            public void onImageAvailable(android.media.ImageReader reader) {
-                if (captured) return;
-                android.media.Image image = null;
+            if (createdDisplay == null) {
+                finishScreenshotAttempt(finished, null, createdReader, null, onCompleted);
+                return;
+            }
+
+            final VirtualDisplay finalDisplay = createdDisplay;
+            final android.media.ImageReader finalReader = createdReader;
+            final Runnable finalTimeout = () -> {
+                Log.w(TAG, "Screenshot timed out waiting for frame");
+                finishScreenshotAttempt(finished, finalDisplay, finalReader, null, onCompleted);
+            };
+            timeoutRunnable = finalTimeout;
+
+            synchronized (screenshotLock) {
+                activeScreenshotDisplay = finalDisplay;
+                activeScreenshotReader = finalReader;
+                activeScreenshotTimeoutRunnable = finalTimeout;
+            }
+            mainHandler.postDelayed(finalTimeout, 3000L);
+
+            createdReader.setOnImageAvailableListener(reader -> {
+                if (finished.get()) return;
+                android.media.Image image;
                 try {
                     image = reader.acquireLatestImage();
-                    if (image != null) {
-                        captured = true;
-                        android.media.Image.Plane[] planes = image.getPlanes();
-                        java.nio.ByteBuffer buffer = planes[0].getBuffer();
-                        int pixelStride = planes[0].getPixelStride();
-                        int rowStride = planes[0].getRowStride();
-                        int rowPadding = rowStride - pixelStride * activeWidth;
-                        
-                        android.graphics.Bitmap bitmap = android.graphics.Bitmap.createBitmap(
-                            activeWidth + rowPadding / pixelStride, activeHeight, android.graphics.Bitmap.Config.ARGB_8888
-                        );
-                        bitmap.copyPixelsFromBuffer(buffer);
-                        
-                        android.graphics.Bitmap croppedBitmap = android.graphics.Bitmap.createBitmap(
-                            bitmap, 0, 0, activeWidth, activeHeight
-                        );
-                        bitmap.recycle();
-                        
-                        saveScreenshotToDisk(croppedBitmap);
-                        
-                        screenDisplay.release();
-                        imageReader.close();
-                        if (onCompleted != null) onCompleted.run();
-                    }
-                } catch (Exception e) {
-                    Log.e(TAG, "Failed to capture screenshot", e);
-                    screenDisplay.release();
-                    imageReader.close();
-                    if (onCompleted != null) onCompleted.run();
-                } finally {
-                    if (image != null) image.close();
+                } catch (Exception ignored) {
+                    return;
                 }
-            }
-        }, null);
+                if (image == null) {
+                    return;
+                }
+                if (!finished.compareAndSet(false, true)) {
+                    try { image.close(); } catch (Exception ignored) {}
+                    return;
+                }
+
+                android.graphics.Bitmap rawBitmap = null;
+                android.graphics.Bitmap outputBitmap = null;
+                try {
+                    android.media.Image.Plane[] planes = image.getPlanes();
+                    ByteBuffer buffer = planes[0].getBuffer();
+                    int pixelStride = planes[0].getPixelStride();
+                    int rowStride = planes[0].getRowStride();
+                    int rowPadding = rowStride - pixelStride * activeWidth;
+
+                    rawBitmap = android.graphics.Bitmap.createBitmap(
+                            activeWidth + (rowPadding / pixelStride),
+                            activeHeight,
+                            android.graphics.Bitmap.Config.ARGB_8888);
+                    rawBitmap.copyPixelsFromBuffer(buffer);
+
+                    if (rowPadding == 0) {
+                        outputBitmap = rawBitmap;
+                    } else {
+                        outputBitmap = android.graphics.Bitmap.createBitmap(rawBitmap, 0, 0, activeWidth, activeHeight);
+                        if (outputBitmap != rawBitmap) {
+                            rawBitmap.recycle();
+                            rawBitmap = null;
+                        }
+                    }
+
+                    // Close Image before closing ImageReader inside finally/cleanup
+                    image.close();
+                    image = null;
+
+                    saveScreenshotToDisk(outputBitmap);
+                } catch (Throwable t) {
+                    Log.e(TAG, "Failed to capture screenshot", t);
+                } finally {
+                    if (image != null) {
+                        try { image.close(); } catch (Exception ignored) {}
+                    }
+                    if (outputBitmap != null && !outputBitmap.isRecycled()) {
+                        outputBitmap.recycle();
+                    }
+                    if (rawBitmap != null && rawBitmap != outputBitmap && !rawBitmap.isRecycled()) {
+                        rawBitmap.recycle();
+                    }
+                    cleanupScreenshotResources(finalDisplay, finalReader, finalTimeout, onCompleted);
+                }
+            }, mainHandler);
+        } catch (Throwable t) {
+            Log.e(TAG, "Failed to initialize screenshot capture", t);
+            finishScreenshotAttempt(finished, screenDisplay, imageReader, timeoutRunnable, onCompleted);
+        }
     }
 
     private void saveScreenshotToDisk(android.graphics.Bitmap bitmap) {
+        if (bitmap == null || bitmap.isRecycled()) return;
         String timestamp = new SimpleDateFormat("yyyyMMdd_HHmmss", Locale.getDefault()).format(new Date());
         String fileName = "Screenshot_" + timestamp + ".png";
-        
+
+        Uri insertedUri = null;
+        File legacyFile = null;
+        java.io.OutputStream fos = null;
+        boolean saved = false;
         try {
-            java.io.OutputStream fos;
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
                 ContentValues values = new ContentValues();
                 values.put(MediaStore.Images.Media.DISPLAY_NAME, fileName);
                 values.put(MediaStore.Images.Media.MIME_TYPE, "image/png");
                 values.put(MediaStore.Images.Media.RELATIVE_PATH, Environment.DIRECTORY_PICTURES + "/RecorderX");
-                
-                Uri uri = context.getContentResolver().insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values);
-                if (uri == null) throw new IOException("Failed to create MediaStore entry");
-                fos = context.getContentResolver().openOutputStream(uri);
+                values.put(MediaStore.Images.Media.IS_PENDING, 1);
+
+                insertedUri = context.getContentResolver().insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values);
+                if (insertedUri == null) throw new IOException("Failed to create MediaStore entry");
+                fos = context.getContentResolver().openOutputStream(insertedUri);
             } else {
                 File storageDir = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_PICTURES), "RecorderX");
                 storageDir.mkdirs();
-                File file = new File(storageDir, fileName);
-                fos = new java.io.FileOutputStream(file);
+                legacyFile = new File(storageDir, fileName);
+                fos = new java.io.FileOutputStream(legacyFile);
             }
-            
-            if (fos != null) {
-                bitmap.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, fos);
-                fos.close();
-                
-                new Handler(Looper.getMainLooper()).post(() -> {
-                    android.widget.Toast.makeText(context, R.string.toast_screenshot_saved, android.widget.Toast.LENGTH_SHORT).show();
-                });
+
+            if (fos == null) {
+                throw new IOException("Failed to open screenshot OutputStream");
             }
+            if (!bitmap.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, fos)) {
+                throw new IOException("Bitmap.compress returned false");
+            }
+            fos.flush();
+            fos.close();
+            fos = null;
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && insertedUri != null) {
+                ContentValues doneValues = new ContentValues();
+                doneValues.put(MediaStore.Images.Media.IS_PENDING, 0);
+                context.getContentResolver().update(insertedUri, doneValues, null, null);
+            }
+            saved = true;
+
+            mainHandler.post(() ->
+                    android.widget.Toast.makeText(context, R.string.toast_screenshot_saved, android.widget.Toast.LENGTH_SHORT).show());
         } catch (Exception e) {
             Log.e(TAG, "Error saving screenshot", e);
+        } finally {
+            if (fos != null) {
+                try { fos.close(); } catch (Exception ignored) {}
+            }
+            if (!saved) {
+                String deletePath = legacyFile != null ? legacyFile.getAbsolutePath() : null;
+                if (insertedUri != null || deletePath != null) {
+                    RecordingStorageHelper.deleteOutput(context, insertedUri, deletePath);
+                }
+            }
         }
     }
 
@@ -2521,44 +2891,77 @@ public class RecordingSession {
     public void setMicMuted(boolean muted) {
         isMicMuted.set(muted);
         Log.i(TAG, "Microphone mute state changed to: " + muted);
-        
+
         // Dynamically start/stop mic input to control system indicator
         if (settings.getAudioSource() == 2 || settings.getAudioSource() == 3) {
             new Thread(() -> {
-                synchronized (audioRecordLock) {
-                    if (muted) {
-                        if (audioRecordSecondary != null) {
-                            Log.i(TAG, "Muting mic: releasing secondary AudioRecord");
-                            try {
-                                audioRecordSecondary.stop();
-                            } catch (Exception ignored) {}
-                            try {
-                                audioRecordSecondary.release();
-                            } catch (Exception ignored) {}
-                            audioRecordSecondary = null;
-                        }
-                    } else {
-                        if (audioRecordSecondary == null) {
-                            Log.i(TAG, "Unmuting mic: initializing secondary AudioRecord");
-                            try {
-                                int sampleRate = audioRecord != null ? audioRecord.getSampleRate() : 44100;
-                                int channelConfig = android.media.AudioFormat.CHANNEL_IN_STEREO;
-                                int audioFormat = android.media.AudioFormat.ENCODING_PCM_16BIT;
-                                int minBuf = AudioRecord.getMinBufferSize(sampleRate, channelConfig, audioFormat);
-                                int bufferSize = Math.max(minBuf > 0 ? minBuf * 4 : 8192, 8192);
-                                
-                                audioRecordSecondary = new AudioRecord(android.media.MediaRecorder.AudioSource.MIC, sampleRate, channelConfig, audioFormat, bufferSize);
-                                if (audioRecordSecondary.getState() == AudioRecord.STATE_INITIALIZED) {
-                                    audioRecordSecondary.startRecording();
-                                } else {
-                                    Log.e(TAG, "Failed to initialize secondary AudioRecord during unmute");
-                                    audioRecordSecondary.release();
-                                    audioRecordSecondary = null;
-                                }
-                            } catch (Exception e) {
-                                Log.e(TAG, "Error starting secondary AudioRecord", e);
+                synchronized (micToggleOpLock) {
+                    if (isMicMuted.get()) {
+                        AudioRecord toRelease = null;
+                        synchronized (audioRecordLock) {
+                            if (audioRecordSecondary != null) {
+                                Log.i(TAG, "Muting mic: releasing secondary AudioRecord");
+                                toRelease = audioRecordSecondary;
                                 audioRecordSecondary = null;
                             }
+                        }
+                        if (toRelease != null) {
+                            safeStopAudioRecord(toRelease);
+                            synchronized (audioRecordLock) {
+                                waitForSecondaryAudioIdleLocked(500L);
+                            }
+                            safeReleaseAudioRecord(toRelease);
+                        }
+                        return;
+                    }
+
+                    int sampleRate;
+                    synchronized (audioRecordLock) {
+                        if (audioRecordSecondary != null
+                                || isMicMuted.get()
+                                || !isRecording.get()
+                                || released.get()
+                                || isStopping.get()
+                                || audioTrackAbandoned
+                                || audioRecord == null) {
+                            return;
+                        }
+                        sampleRate = audioRecord.getSampleRate();
+                    }
+
+                    Log.i(TAG, "Unmuting mic: initializing secondary AudioRecord");
+                    AudioRecord candidate = null;
+                    boolean assigned = false;
+                    try {
+                        int channelConfig = android.media.AudioFormat.CHANNEL_IN_STEREO;
+                        int audioFormat = android.media.AudioFormat.ENCODING_PCM_16BIT;
+                        int minBuf = AudioRecord.getMinBufferSize(sampleRate, channelConfig, audioFormat);
+                        int bufferSize = Math.max(minBuf > 0 ? minBuf * 4 : 8192, 8192);
+
+                        candidate = new AudioRecord(android.media.MediaRecorder.AudioSource.MIC, sampleRate, channelConfig, audioFormat, bufferSize);
+                        if (candidate.getState() == AudioRecord.STATE_INITIALIZED) {
+                            candidate.startRecording();
+                            if (candidate.getRecordingState() == AudioRecord.RECORDSTATE_RECORDING) {
+                                synchronized (audioRecordLock) {
+                                    if (audioRecordSecondary == null
+                                            && !isMicMuted.get()
+                                            && isRecording.get()
+                                            && !released.get()
+                                            && !isStopping.get()
+                                            && !audioTrackAbandoned
+                                            && audioRecord != null) {
+                                        audioRecordSecondary = candidate;
+                                        assigned = true;
+                                    }
+                                }
+                            }
+                        }
+                    } catch (Exception e) {
+                        Log.e(TAG, "Error starting secondary AudioRecord", e);
+                    } finally {
+                        if (!assigned && candidate != null) {
+                            Log.e(TAG, "Releasing unused secondary AudioRecord after unmute attempt");
+                            safeReleaseAudioRecord(candidate);
                         }
                     }
                 }

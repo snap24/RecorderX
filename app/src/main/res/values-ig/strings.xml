@@ -165,7 +165,7 @@
     <string name="toast_camera_off">Mkpuchi Igwefoto: GBANYỤỌ</string>
     <string name="toast_camera_armed">Igwefoto: GBANYE (Na-amalite na ndekọ)</string>
     <string name="whats_new_title">IHE ỌHỤRỤ</string>
-    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_version">v3.2.1</string>
     <string name="whats_new_glass_title">Liquid-Glass UI &amp; Nchekwa Faịlụ Pụrụ Iche</string>
     <string name="whats_new_glass_desc">Emegharịrị ngwa, windo na ngwaọrụ n\'ụdị enyo nwere Android 12+ blur, obere bọọlụ 40dp, na nhọrọ ebe nchekwa vidiyo nke pụtara n\'elu.</string>
     <string name="whats_new_engine_title">DYN FPS, Bitrate &amp; Ndozi Ndị Isi Ndekọ</string>

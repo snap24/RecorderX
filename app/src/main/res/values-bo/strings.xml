@@ -165,7 +165,7 @@
     <string name="toast_camera_off">པར་ཆས་ཐོག་བརྩེགས: ཁ་བརྒྱབ།</string>
     <string name="toast_camera_armed">པར་ཆས: ཁ་ཕྱེས། (སྒྲ་ཕབ་དང་མཉམ་དུ་འགོ་ཚུགས)</string>
     <string name="whats_new_title">གསར་སྒྱུར་ནང་དོན།</string>
-    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_version">v3.2.1</string>
     <string name="whats_new_glass_title">Liquid-Glass མཛེས་བཟོ་དང་རང་འདེམས་སྒྲ་ཕབ་ཁུལ།</string>
     <string name="whats_new_glass_desc">བཀོལ་ཆས་དང་གླེང་སྒྲོམ། འཕྱོ་བའི་ཚོད་འཛིན། པིར་སྒྲོམ་བཅས་Android 12+ ཤེལ་རབ་ཏུ་བསྒྱུར་ཅིང་40dpཟླུམ་ཚོམ་དང་རང་འདེམས་གནས་སྒྲོམ་བསྣན།</string>
     <string name="whats_new_engine_title">འགུལ་རང་བཞིན་FPSདང་Bitrateདང་སྒྲ་ཕབ་བཅོས།</string>

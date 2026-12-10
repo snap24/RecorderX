@@ -165,7 +165,7 @@
     <string name="toast_camera_off">Накладення камери: ВИМК</string>
     <string name="toast_camera_armed">Камера: УВІМК (Запуск разом із записом)</string>
     <string name="whats_new_title">ЩО НОВОГО</string>
-    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_version">v3.2.1</string>
     <string name="whats_new_glass_title">Liquid-Glass UI та власна папка запису</string>
     <string name="whats_new_glass_desc">Оновлено інтерфейс, діалоги, плаваючу кнопку та пензель у стилі матового скла з розмиттям Android 12+, компактна бульбашка 40dp і вибір папки в шапці.</string>
     <string name="whats_new_engine_title">Динамічні FPS, бітрейт і фікси запису</string>

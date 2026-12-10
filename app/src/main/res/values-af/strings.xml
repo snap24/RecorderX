@@ -165,7 +165,7 @@
     <string name="toast_camera_off">Kamera-oorleg: AF</string>
     <string name="toast_camera_armed">Kamera: AAN (Begin met opname)</string>
     <string name="whats_new_title">WAT IS NUUT</string>
-    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_version">v3.2.1</string>
     <string name="whats_new_glass_title">Liquid-Glass UI &amp; Pasgemaakte Gids</string>
     <string name="whats_new_glass_desc">Herdiseineerde toepassing, dialoë, swewende kontroles en kwaspaneel met matglas en Android 12+ vervaging, kompakte 40dp-borrel en pasgemaakte opnameligging in die kopbalk.</string>
     <string name="whats_new_engine_title">Dinamiese FPS, Biettempo &amp; Opnameherstel</string>

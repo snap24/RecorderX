@@ -165,7 +165,7 @@
     <string name="toast_camera_off">Kameraoverlegg: AV</string>
     <string name="toast_camera_armed">Kamera: PÅ (Starter med opptak)</string>
     <string name="whats_new_title">HVA ER NYTT</string>
-    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_version">v3.2.1</string>
     <string name="whats_new_glass_title">Liquid-Glass UI og egen lagringsmappe</string>
     <string name="whats_new_glass_desc">Nydesignet app, dialoger, flytende kontroller og pensellinje i frostet glass med Android 12+-uskarphet, kompakt 40dp-boble og valgfri opptaksmappe vist i topplinjen.</string>
     <string name="whats_new_engine_title">Dynamisk FPS, bitrate og opptaksfikser</string>

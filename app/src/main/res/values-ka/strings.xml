@@ -165,7 +165,7 @@
     <string name="toast_camera_off">კამერის გადაფარვა: გამორთულია</string>
     <string name="toast_camera_armed">კამერა: ჩართულია (იწყება ჩაწერასთან ერთად)</string>
     <string name="whats_new_title">რა არის ახალი</string>
-    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_version">v3.2.1</string>
     <string name="whats_new_glass_title">Liquid-Glass UI და შენახვის საქაღალდე</string>
     <string name="whats_new_glass_desc">განახლებული მქრქალი შუშის ინტერფეისი Android 12+ ბუნდოვანებით, კომპაქტური 40dp ბუშტი და სათაურში ნაჩვენები ჩაწერის საქაღალდის არჩევა.</string>
     <string name="whats_new_engine_title">დინამიური FPS, ბიტრეიტი და გასწორებები</string>

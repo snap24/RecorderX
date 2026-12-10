@@ -165,7 +165,7 @@
     <string name="toast_camera_off">Наслагване на камера: ИЗКЛ</string>
     <string name="toast_camera_armed">Камера: ВКЛ (Стартира със записа)</string>
     <string name="whats_new_title">КАКВО НОВО</string>
-    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_version">v3.2.1</string>
     <string name="whats_new_glass_title">Liquid-Glass UI и папка за запис</string>
     <string name="whats_new_glass_desc">Обновен интерфейс, диалози, плаващи бутони и лента за четка с матирано стъкло и замъгляване за Android 12+, компактен 40dp балон и избор на папка за запис в горната лента.</string>
     <string name="whats_new_engine_title">Динамични FPS, битрейт и поправки на записа</string>

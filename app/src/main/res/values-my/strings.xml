@@ -165,7 +165,7 @@
     <string name="toast_camera_off">ကင်မရာ အလွှာ: ပိတ်ထားသည်</string>
     <string name="toast_camera_armed">ကင်မရာ: ဖွင့်ထားသည် (ဖမ်းယူမှုနှင့်အတူ စတင်မည်)</string>
     <string name="whats_new_title">အသစ်ပါဝင်မှုများ</string>
-    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_version">v3.2.1</string>
     <string name="whats_new_glass_title">Liquid-Glass UI နှင့် စိတ်ကြိုက်သိမ်းဆည်းရန် နေရာ</string>
     <string name="whats_new_glass_desc">အက်ပ်၊ ဒိုင်ယာလော့ခ်၊ ဘောလုံးခလုတ်နှင့် စုတ်တံတူးလ်ဘားကို Android 12+ မှုန်ဝါးမှုပါ ဖန်သားပုံစံသစ်၊ 40dp ဘောလုံးအသေးနှင့် အပေါ်ဘားတွင် ဖော်ပြသော မှတ်တမ်းတင်ရာနေရာဖြင့် မွမ်းမံထားသည်။</string>
     <string name="whats_new_engine_title">Dynamic FPS, Bitrate နှင့် ရိုက်ကူးမှု ပြင်ဆင်ချက်များ</string>

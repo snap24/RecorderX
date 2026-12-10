@@ -165,7 +165,7 @@
     <string name="toast_camera_off">Преклапање камере: ИСКЉ</string>
     <string name="toast_camera_armed">Камера: УКЉ (Покреће се са снимањем)</string>
     <string name="whats_new_title">ШТА ЈЕ НОВО</string>
-    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_version">v3.2.1</string>
     <string name="whats_new_glass_title">Liquid-Glass UI и фасцикла снимања</string>
     <string name="whats_new_glass_desc">Апликација, дијалози, плутајуће контроле и палета четкице у мат стаклу уз Android 12+ замућење, компактан 40dp балончић и избор локације у заглављу.</string>
     <string name="whats_new_engine_title">Динамички FPS, битрејт и исправке снимања</string>

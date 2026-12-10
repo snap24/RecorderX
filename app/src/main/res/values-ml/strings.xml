@@ -165,7 +165,7 @@
     <string name="toast_camera_off">ക്യാമറ ഓവർലേ: ഓഫ്</string>
     <string name="toast_camera_armed">ക്യാമറ: ഓൺ (റെക്കോർഡിംഗിനൊപ്പം ആരംഭിക്കുന്നു)</string>
     <string name="whats_new_title">പുതിയതെന്താണ്</string>
-    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_version">v3.2.1</string>
     <string name="whats_new_glass_title">ലിക്വിഡ്-ഗ്ലാസ് UI &amp; കസ്റ്റം സേവ് ഫോൾഡർ</string>
     <string name="whats_new_glass_desc">ആപ്പ്, ഡയലോഗുകൾ, ഫ്ലോട്ടിംഗ് ബബിൾ, ബ്രഷ് ടൂൾബാർ എന്നിവ Android 12+ ബ്ലർ സഹിതം ഫ്രോസ്റ്റഡ് ഗ്ലാസാക്കി; ചെറിയ 40dp ബബിളും ഹെഡറിൽ കാണിക്കുന്ന കസ്റ്റം റെക്കോർഡിംഗ് ലൊക്കേഷനും ചേർത്തു.</string>
     <string name="whats_new_engine_title">ഡൈനാമിക് FPS, ബിറ്റ്‌റേറ്റ് &amp; റെക്കോർഡിംഗ് ഫിക്സുകൾ</string>

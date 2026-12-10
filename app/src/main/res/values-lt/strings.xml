@@ -165,7 +165,7 @@
     <string name="toast_camera_off">Kameros perdanga: IŠJUNGTA</string>
     <string name="toast_camera_armed">Kamera: ĮJUNGTA (Prasideda su įrašu)</string>
     <string name="whats_new_title">KAS NAUJO</string>
-    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_version">v3.2.1</string>
     <string name="whats_new_glass_title">Liquid-Glass UI ir pasirinktinis aplankas</string>
     <string name="whats_new_glass_desc">Programėlė, dialogai, slankūs valdikliai ir teptuko juosta atnaujinti matiniu stiklu su Android 12+ suliejimu, kompaktišku 40dp burbulu ir antraštėje rodoma įrašymo vieta.</string>
     <string name="whats_new_engine_title">Dinaminis FPS, bitų sparta ir pataisymai</string>

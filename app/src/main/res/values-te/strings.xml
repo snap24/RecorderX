@@ -165,7 +165,7 @@
     <string name="toast_camera_off">కెమెరా ఓవర్లే: ఆఫ్</string>
     <string name="toast_camera_armed">కెమెరా: ఆన్ (రికార్డింగ్‌తో ప్రారంభమవుతుంది)</string>
     <string name="whats_new_title">కొత్త విశేషాలు</string>
-    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_version">v3.2.1</string>
     <string name="whats_new_glass_title">లిక్విడ్-గ్లాస్ UI &amp; కస్టమ్ సేవ్ ఫోల్డర్</string>
     <string name="whats_new_glass_desc">Android 12+ బ్లర్‌తో యాప్, డైలాగ్‌లు, ఫ్లోటింగ్ బబుల్ &amp; బ్రష్ టూల్‌బార్ ఫ్రాస్టెడ్ గ్లాస్ లుక్, చిన్న 40dp బబుల్ మరియు హెడర్‌లో కనిపించే కస్టమ్ రికార్డింగ్ లొకేషన్‌తో అప్‌డేట్ చేయబడ్డాయి.</string>
     <string name="whats_new_engine_title">డైనమిక్ FPS, బిట్‌రేట్ &amp; రికార్డింగ్ ఫిక్స్‌లు</string>

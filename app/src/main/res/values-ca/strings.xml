@@ -165,7 +165,7 @@
     <string name="toast_camera_off">Superposició de càmera: DESACTIVADA</string>
     <string name="toast_camera_armed">Càmera: ACTIVADA (Comença amb la gravació)</string>
     <string name="whats_new_title">NOVETATS</string>
-    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_version">v3.2.1</string>
     <string name="whats_new_glass_title">Interfície Liquid-Glass i carpeta pròpia</string>
     <string name="whats_new_glass_desc">Aplicació, diàlegs, controls flotants i barra de pinzell redissenyats amb vidre esmerilat i desenfocament Android 12+, bombolla compacta de 40dp i ubicació de gravació a la capçalera.</string>
     <string name="whats_new_engine_title">FPS i bitrate dinàmics i correccions</string>

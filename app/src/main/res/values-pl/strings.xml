@@ -165,7 +165,7 @@
     <string name="toast_camera_off">Nakładka kamery: WYŁ.</string>
     <string name="toast_camera_armed">Kamera: WŁ. (Uruchamia się wraz z nagrywaniem)</string>
     <string name="whats_new_title">CO NOWEGO</string>
-    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_version">v3.2.1</string>
     <string name="whats_new_glass_title">Interfejs Liquid-Glass i własny folder</string>
     <string name="whats_new_glass_desc">Odświeżono aplikację, okna, pływające przyciski i przybornik pędzla w stylu matowego szkła z rozmyciem Androida 12+, dodano mały dymek 40dp oraz wybór folderu w nagłówku.</string>
     <string name="whats_new_engine_title">Dynamiczne FPS, bitrate i poprawki nagrań</string>

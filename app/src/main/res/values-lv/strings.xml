@@ -165,7 +165,7 @@
     <string name="toast_camera_off">Kameras pārklājums: IZSLĒGTS</string>
     <string name="toast_camera_armed">Kamera: IESLĒGTA (Sākas ar ierakstīšanu)</string>
     <string name="whats_new_title">JAUNUMI</string>
-    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_version">v3.2.1</string>
     <string name="whats_new_glass_title">Liquid-Glass UI un pielāgota mape</string>
     <string name="whats_new_glass_desc">Lietotne, dialogi, peldošās vadīklas un otas josla pārveidota matēta stikla stilā ar Android 12+ izpludināšanu, kompaktu 40dp burbuli un galvenē redzamu ieraksta vietu.</string>
     <string name="whats_new_engine_title">Dinamisks FPS, bitu pārraide un labojumi</string>

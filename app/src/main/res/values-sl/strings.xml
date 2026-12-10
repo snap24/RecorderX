@@ -165,7 +165,7 @@
     <string name="toast_camera_off">Prekrivanje kamere: IZKLOP</string>
     <string name="toast_camera_armed">Kamera: VKLOP (Začne se s snemanjem)</string>
     <string name="whats_new_title">KAJ JE NOVEGA</string>
-    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_version">v3.2.1</string>
     <string name="whats_new_glass_title">Liquid-Glass UI in mapa po meri</string>
     <string name="whats_new_glass_desc">Prenovljen videz motnega stekla z zameglitvijo za Android 12+, kompakten 40dp mehurček in izbira mape snemanja, prikazana v zgornji vrstici.</string>
     <string name="whats_new_engine_title">Dinamični FPS, bitna hitrost in popravki</string>

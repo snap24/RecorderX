@@ -165,7 +165,7 @@
     <string name="toast_camera_off">پوشش دوربین: خاموش</string>
     <string name="toast_camera_armed">دوربین: روشن (همزمان با شروع ضبط)</string>
     <string name="whats_new_title">تغییرات جدید</string>
-    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_version">v3.2.1</string>
     <string name="whats_new_glass_title">رابط کاربری شیشه‌ای و پوشه ذخیره دلخواه</string>
     <string name="whats_new_glass_desc">طراحی مجدد برنامه، پنجره‌ها، کنترل‌های شناور و نوار قلم‌مو با شیشه مات و محوشدگی Android 12+، حباب فشرده 40dp و انتخاب مسیر ذخیره در نوار بالا.</string>
     <string name="whats_new_engine_title">FPS و بیت‌ریت پویا + رفع باگ‌های ضبط</string>

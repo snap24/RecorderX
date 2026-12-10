@@ -165,7 +165,7 @@
     <string name="toast_camera_off">Kamera örtügi: ÖÇÜK</string>
     <string name="toast_camera_armed">Kamera: AÇYK (Ýazgy bilen başlaýar)</string>
     <string name="whats_new_title">TÄZELIKLER</string>
-    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_version">v3.2.1</string>
     <string name="whats_new_glass_title">Liquid-Glass UI we Ýörite Bukja</string>
     <string name="whats_new_glass_desc">Programma, penjireler, ýüzýän dolandyryş we çotga paneli Android 12+ bulaşyklygy bilen aýna görnüşe öwrüldi, kiçi 40dp köpürjik we ýokarky setirde ýazgy ýeri goşuldy.</string>
     <string name="whats_new_engine_title">Dinamiki FPS, Bitreýt we Ýazgy Düzedişleri</string>

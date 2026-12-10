@@ -165,7 +165,7 @@
     <string name="toast_camera_off">Оверлей камеры: ВЫКЛ</string>
     <string name="toast_camera_armed">Камера: ВКЛ (Запуск вместе с записью)</string>
     <string name="whats_new_title">ЧТО НОВОГО</string>
-    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_version">v3.2.1</string>
     <string name="whats_new_glass_title">Liquid-Glass UI и выбор папки записи</string>
     <string name="whats_new_glass_desc">Обновлены экран, диалоги, плавающие кнопки и панель кисти с матовым стеклом и размытием Android 12+, компактный пузырь 40dp и выбор папки записи в шапке.</string>
     <string name="whats_new_engine_title">Динамический FPS, битрейт и фиксы записи</string>

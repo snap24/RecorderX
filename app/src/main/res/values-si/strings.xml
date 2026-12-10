@@ -165,7 +165,7 @@
     <string name="toast_camera_off">කැමරා ආවරණය: අක්‍රියයි</string>
     <string name="toast_camera_armed">කැමරාව: ක්‍රියාත්මකයි (පටිගත කිරීම සමඟ ආරම්භ වේ)</string>
     <string name="whats_new_title">අලුත් මොනවාද</string>
-    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_version">v3.2.1</string>
     <string name="whats_new_glass_title">Liquid-Glass UI සහ අභිරුචි සුරැකුම් ෆෝල්ඩරය</string>
     <string name="whats_new_glass_desc">Android 12+ බ්ලර් සමඟ යෙදුම, සංවාද, පාවෙන පාලන සහ බුරුසු තීරුව ෆ්‍රොස්ටඩ් වීදුරු ලෙස, කුඩා 40dp බුබුල සහ ශීර්ෂයේ පෙන්වන අභිරුචි පටිගත කිරීමේ ස්ථානය සමඟ යාවත්කාලීන කළා.</string>
     <string name="whats_new_engine_title">ගතික FPS, Bitrate සහ පටිගත කිරීමේ දෝෂ නිවැරදි කිරීම්</string>

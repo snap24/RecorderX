@@ -165,7 +165,7 @@
     <string name="toast_camera_off">Kamera Qatı: BAĞLI</string>
     <string name="toast_camera_armed">Kamera: AÇIQ (Yazılma ilə başlayır)</string>
     <string name="whats_new_title">YENİLİKLƏR</string>
-    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_version">v3.2.1</string>
     <string name="whats_new_glass_title">Liquid-Glass UI və Xüsusi Yaddaş Qovluğu</string>
     <string name="whats_new_glass_desc">Tətbiq, dialoqlar, üzən idarəetmə və fırça paneli Android 12+ bulanıqlığı ilə şüşə üslubda yeniləndi, yığcam 40dp köpük və başlıqda görünən xüsusi yazma yeri əlavə olundu.</string>
     <string name="whats_new_engine_title">Dinamik FPS, Bitreyt və Yazma Düzəlişləri</string>

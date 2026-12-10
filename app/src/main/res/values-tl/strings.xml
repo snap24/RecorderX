@@ -165,7 +165,7 @@
     <string name="toast_camera_off">Camera Overlay: SARADO</string>
     <string name="toast_camera_armed">Kamera: BUKAS (Magsisimula kasabay ng pag-record)</string>
     <string name="whats_new_title">MGA BAGONG TAMPOK</string>
-    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_version">v3.2.1</string>
     <string name="whats_new_glass_title">Liquid-Glass UI &amp; Custom Save Folder</string>
     <string name="whats_new_glass_desc">Bagong frosted glass look na may Android 12+ blur sa app, dialogs, bubble at brush toolbar, mas maliit na 40dp bubble, at custom Recording Location sa itaas.</string>
     <string name="whats_new_engine_title">Dynamic FPS, Bitrate at Recording Fixes</string>

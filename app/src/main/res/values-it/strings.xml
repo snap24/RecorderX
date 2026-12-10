@@ -165,7 +165,7 @@
     <string name="toast_camera_off">Overlay fotocamera: DISATTIVO</string>
     <string name="toast_camera_armed">Fotocamera: ATTIVA (Si avvia con la registrazione)</string>
     <string name="whats_new_title">NOVITÀ</string>
-    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_version">v3.2.1</string>
     <string name="whats_new_glass_title">UI Liquid-Glass e cartella personalizzata</string>
     <string name="whats_new_glass_desc">App, dialoghi, controlli flottanti e barra pennello ridisegnati in vetro satinato con sfocatura Android 12+, bolla compatta da 40dp e percorso di salvataggio nell\'intestazione.</string>
     <string name="whats_new_engine_title">FPS/Bitrate dinamici e fix registrazione</string>

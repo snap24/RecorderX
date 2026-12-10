@@ -165,7 +165,7 @@
     <string name="toast_camera_off">கேமரா மேலடுக்கு: ஆஃப்</string>
     <string name="toast_camera_armed">கேமரா: ஆன் (பதிவுடன் தொடங்கும்)</string>
     <string name="whats_new_title">புதிய அம்சங்கள்</string>
-    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_version">v3.2.1</string>
     <string name="whats_new_glass_title">லிக்விட்-கிளாஸ் UI &amp; தனிப்பயன் சேமிப்பு இடம்</string>
     <string name="whats_new_glass_desc">ஆப், உரையாடல்கள், மிதக்கும் குமிழி மற்றும் பிரஷ் கருவிப்பட்டை Android 12+ மங்கலுடன் ஃப்ராஸ்டட் கிளாஸ் தோற்றம், சிறிய 40dp குமிழி மற்றும் மேல் பட்டையில் சேமிப்பு இடத்துடன் மேம்படுத்தப்பட்டன.</string>
     <string name="whats_new_engine_title">டைனமிக் FPS, பிட்ரேட் &amp; பதிவு திருத்தங்கள்</string>

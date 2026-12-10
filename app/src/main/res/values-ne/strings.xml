@@ -165,7 +165,7 @@
     <string name="toast_camera_off">क्यामेरा ओभरले: अफ</string>
     <string name="toast_camera_armed">क्यामेरा: अन (रेकर्डिङसँगै सुरु हुन्छ)</string>
     <string name="whats_new_title">नयाँ के छ</string>
-    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_version">v3.2.1</string>
     <string name="whats_new_glass_title">लिक्विड-ग्लास UI र कस्टम सेभ फोल्डर</string>
     <string name="whats_new_glass_desc">एप, डायलग, फ्लोटिङ बबल र ब्रश टुलबारलाई Android 12+ ब्लर सहित फ्रस्टेड ग्लास लुक, सानो 40dp बबल र हेडरमा देखिने कस्टम रेकर्डिङ लोकेशन सहित अपडेट गरियो।</string>
     <string name="whats_new_engine_title">डायनामिक FPS, बिटरेट र रेकर्डिङ सुधार</string>

@@ -165,7 +165,7 @@
     <string name="toast_camera_off">Kaamera ülekate: VÄLJAS</string>
     <string name="toast_camera_armed">Kaamera: SEES (Käivitub salvestamisega)</string>
     <string name="whats_new_title">MIS ON UUT</string>
-    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_version">v3.2.1</string>
     <string name="whats_new_glass_title">Liquid-Glass UI ja kohandatud kaust</string>
     <string name="whats_new_glass_desc">Rakendus, dialoogid, hõljuvad nupud ja pintsliriba said Android 12+ häguga mattklaasi ilme, kompaktse 40dp mulli ja ülaribal kuvatava salvestuskoha valija.</string>
     <string name="whats_new_engine_title">Dünaamiline FPS, bitikiirus ja parandused</string>

@@ -165,7 +165,7 @@
     <string name="toast_camera_off">Տեսախցիկի շերտ: ԱՆՋԱՏՎԱԾ</string>
     <string name="toast_camera_armed">Տեսախցիկ: ՄԻԱՑՎԱԾ (Սկսվում է ձայնագրման հետ)</string>
     <string name="whats_new_title">ԻՆՉՆ Է ՆՈՐ</string>
-    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_version">v3.2.1</string>
     <string name="whats_new_glass_title">Liquid-Glass UI և հատուկ պահպանման պանակ</string>
     <string name="whats_new_glass_desc">Թարմացված դիզայն՝ Android 12+ մշուշով ապակե էֆեկտով, կոմպակտ 40dp պղպջակով և վերնագրում ցուցադրվող ձայնագրման վայրի ընտրիչով։</string>
     <string name="whats_new_engine_title">Դինամիկ FPS, բիթռեյթ և ձայնագրման ուղղումներ</string>

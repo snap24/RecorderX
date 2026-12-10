@@ -168,7 +168,7 @@
     <string name="toast_camera_off">Επικάλυψη κάμερας: ΑΝΕΝΕΡΓΗ</string>
     <string name="toast_camera_armed">Κάμερα: ΕΝΕΡΓΗ (Ξεκινά με την εγγραφή)</string>
     <string name="whats_new_title">ΤΙ ΝΕΟ ΥΠΑΡΧΕΙ</string>
-    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_version">v3.2.1</string>
     <string name="whats_new_glass_title">Liquid-Glass UI &amp; Προσαρμοσμένος Φάκελος</string>
     <string name="whats_new_glass_desc">Ανανεωμένη εφαρμογή, παράθυρα, αιωρούμενα χειριστήρια και γραμμή πινέλου με παγωμένο γυαλί και θάμπωμα Android 12+, συμπαγής φυσαλίδα 40dp και επιλογή φακέλου εγγραφής στην κεφαλίδα.</string>
     <string name="whats_new_engine_title">Δυναμικά FPS, Bitrate &amp; Διορθώσεις Εγγραφής</string>

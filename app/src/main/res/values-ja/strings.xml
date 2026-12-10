@@ -165,7 +165,7 @@
     <string name="toast_camera_off">カメラオーバーレイ: OFF</string>
     <string name="toast_camera_armed">カメラ: ON (録画開始と同時に起動)</string>
     <string name="whats_new_title">更新内容</string>
-    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_version">v3.2.1</string>
     <string name="whats_new_glass_title">Liquid-Glass UI &amp; 保存フォルダ選択</string>
     <string name="whats_new_glass_desc">アプリ・ダイアログ・フローティング操作・ブラシをAndroid 12+ブラー対応のすりガラス調に刷新。40dpの小型バブルとヘッダーに表示される保存先選択を追加。</string>
     <string name="whats_new_engine_title">動的FPS・ビットレートと録画修正</string>

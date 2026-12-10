@@ -165,7 +165,7 @@
     <string name="toast_camera_off">Lớp phủ máy ảnh: TẮT</string>
     <string name="toast_camera_armed">Máy ảnh: BẬT (Bắt đầu khi ghi hình)</string>
     <string name="whats_new_title">CÓ GÌ MỚI</string>
-    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_version">v3.2.1</string>
     <string name="whats_new_glass_title">Giao diện Liquid-Glass &amp; Thư mục tùy chọn</string>
     <string name="whats_new_glass_desc">Thiết kế lại ứng dụng, hộp thoại, nút nổi và thanh cọ vẽ bằng kính mờ hỗ trợ làm mờ Android 12+, bóng nổi 40dp gọn hơn và chọn thư mục lưu hiển thị ở thanh trên.</string>
     <string name="whats_new_engine_title">FPS/Bitrate động &amp; Sửa lỗi quay màn hình</string>

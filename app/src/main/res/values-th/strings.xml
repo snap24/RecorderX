@@ -165,7 +165,7 @@
     <string name="toast_camera_off">กล้องโอเวอร์เลย์: ปิด</string>
     <string name="toast_camera_armed">กล้อง: เปิด (เริ่มพร้อมกับการบันทึก)</string>
     <string name="whats_new_title">มีอะไรใหม่</string>
-    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_version">v3.2.1</string>
     <string name="whats_new_glass_title">ดีไซน์ Liquid-Glass และเลือกโฟลเดอร์บันทึก</string>
     <string name="whats_new_glass_desc">ปรับโฉมแอป กล่องโต้ตอบ ปุ่มลอย และแถบแปรงเป็นกระจกฝ้าพร้อมเบลอ Android 12+, ฟองอากาศเล็ก 40dp และตัวเลือกตำแหน่งบันทึกที่แสดงบนแถบด้านบน</string>
     <string name="whats_new_engine_title">FPS/Bitrate ไดนามิก &amp; แก้ไขการบันทึก</string>

@@ -165,7 +165,7 @@
     <string name="toast_camera_off">Пӯшонидани камера: ХОМӮШ</string>
     <string name="toast_camera_armed">Камера: ФАЪОЛ (Бо сабт оғоз меёбад)</string>
     <string name="whats_new_title">НАВГОНИҲО</string>
-    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_version">v3.2.1</string>
     <string name="whats_new_glass_title">Интерфейси Liquid-Glass ва папкаи сабт</string>
     <string name="whats_new_glass_desc">Барнома, равзанаҳо, идоракунии шинокунанда ва қалам бо шишаи хира ва Android 12+ blur, пуфаки хурди 40dp ва интихоби макони сабт дар сарлавҳа навсозӣ шуданд.</string>
     <string name="whats_new_engine_title">FPS, битрейти динамикӣ ва ислоҳи сабт</string>

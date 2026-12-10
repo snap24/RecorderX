@@ -224,9 +224,9 @@
     <string name="toast_camera_off">Camera Overlay: OFF</string>
     <string name="toast_camera_armed">Camera: ON (Starts with recording)</string>
 
-    <!-- What's New Dialog (v3.2.0) -->
+    <!-- What's New Dialog (v3.2.1) -->
     <string name="whats_new_title">WHAT\'S NEW</string>
-    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_version">v3.2.1</string>
     <string name="whats_new_glass_title">Liquid-Glass UI &amp; Custom Save Folder</string>
     <string name="whats_new_glass_desc">Redesigned app, dialogs, floating controls &amp; brush toolbar in frosted glass with Android 12+ blur, a compact 40dp bubble, and custom Recording Location shown in the header.</string>
     <string name="whats_new_engine_title">Dynamic FPS, Bitrate &amp; Recording Fixes</string>

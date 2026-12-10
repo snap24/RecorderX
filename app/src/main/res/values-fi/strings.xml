@@ -165,7 +165,7 @@
     <string name="toast_camera_off">Kameran peittokuva: POIS</string>
     <string name="toast_camera_armed">Kamera: PÄÄLLÄ (Käynnistyy tallennuksen mukana)</string>
     <string name="whats_new_title">MITÄ UUTTA</string>
-    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_version">v3.2.1</string>
     <string name="whats_new_glass_title">Liquid-Glass UI ja oma tallennuskansio</string>
     <string name="whats_new_glass_desc">Sovellus, valintaikkunat, kelluvat painikkeet ja sivellin uudistettu huurrelasiksi Android 12+ -sumennuksella, kompakti 40dp kupla ja otsikossa näkyvä tallennuskansion valitsin.</string>
     <string name="whats_new_engine_title">Dynaaminen FPS, bittinopeus ja korjaukset</string>

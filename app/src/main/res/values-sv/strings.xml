@@ -165,7 +165,7 @@
     <string name="toast_camera_off">Kameraöverlagring: AV</string>
     <string name="toast_camera_armed">Kamera: PÅ (Startar med inspelning)</string>
     <string name="whats_new_title">VAD ÄR NYTT</string>
-    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_version">v3.2.1</string>
     <string name="whats_new_glass_title">Liquid-Glass UI &amp; egen sparmapp</string>
     <string name="whats_new_glass_desc">Omdesignad app, dialoger, flytande kontroller och penselfält i frostat glas med Android 12+-oskärpa, kompakt 40dp-bubbla och anpassad inspelningsplats i sidhuvudet.</string>
     <string name="whats_new_engine_title">Dynamisk FPS, bitrate &amp; inspelningsfixar</string>

@@ -165,7 +165,7 @@
     <string name="toast_camera_off">Mbulimi i Kamerës: JOAKTIV</string>
     <string name="toast_camera_armed">Kamera: AKTIVE (Fillon me regjistrimin)</string>
     <string name="whats_new_title">ÇFARË KA TË RE</string>
-    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_version">v3.2.1</string>
     <string name="whats_new_glass_title">Ndërfaqja Liquid-Glass &amp; Dosja e Ruajtjes</string>
     <string name="whats_new_glass_desc">Aplikacioni, dritaret, kontrollet pluskuese dhe shiriti i furçës në xham të ngrirë me turbullim Android 12+, flluskë kompakte 40dp dhe vendndodhje e personalizuar në krye.</string>
     <string name="whats_new_engine_title">FPS &amp; Bitrate Dinamike dhe Rregullime</string>

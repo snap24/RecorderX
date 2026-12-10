@@ -165,7 +165,7 @@
     <string name="toast_camera_off">Suprapunere cameră: DEZACTIVATĂ</string>
     <string name="toast_camera_armed">Cameră: PORNITĂ (Începe cu înregistrarea)</string>
     <string name="whats_new_title">CE ESTE NOU</string>
-    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_version">v3.2.1</string>
     <string name="whats_new_glass_title">Interfață Liquid-Glass și folder propriu</string>
     <string name="whats_new_glass_desc">Aplicație, dialoguri, controale plutitoare și pensulă refăcute în sticlă mată cu estompare Android 12+, bulă compactă de 40dp și locație de salvare afișată în antet.</string>
     <string name="whats_new_engine_title">FPS și Bitrate dinamic + Corecții majore</string>

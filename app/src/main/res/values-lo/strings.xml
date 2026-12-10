@@ -165,7 +165,7 @@
     <string name="toast_camera_off">ກ້ອງຊ້ອນທັບ: ປິດ</string>
     <string name="toast_camera_armed">ກ້ອງ: ເປີດ (ເລີ່ມພ້ອມກັບການບັນທຶກ)</string>
     <string name="whats_new_title">ມີຫຍັງໃໝ່</string>
-    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_version">v3.2.1</string>
     <string name="whats_new_glass_title">Liquid-Glass UI ແລະ ໂຟນເດີບັນທຶກເອງ</string>
     <string name="whats_new_glass_desc">ອອກແບບແອັບ, ປ໊ອບອັບ, ປຸ່ມລອຍ ແລະ ແຖບແປງໃໝ່ດ້ວຍແກ້ວຂຸ່ນພ້ອມເບີ Android 12+, ຟອງກົມ 40dp ກະທັດຮັດ ແລະ ເລືອກບ່ອນບັນທຶກທີ່ສະແດງໃນແຖບດ້ານເທິງ.</string>
     <string name="whats_new_engine_title">FPS/Bitrate ແບບໄດນາມິກ ແລະ ແກ້ໄຂການບັນທຶກ</string>

@@ -165,7 +165,7 @@
     <string name="toast_camera_off">የካሜራ ተደራቢ፦ ጠፍቷል</string>
     <string name="toast_camera_armed">ካሜራ፦ በርቷል (ከመቅረጽ ጋር ይጀምራል)</string>
     <string name="whats_new_title">ምን አዲስ ነገር አለ</string>
-    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_version">v3.2.1</string>
     <string name="whats_new_glass_title">Liquid-Glass UI እና ብጁ የማስቀመጫ አቃፊ</string>
     <string name="whats_new_glass_desc">መተግበሪያው፣ መገናኛዎች፣ ተንሳፋፊ መቆጣጠሪያዎች እና የብሩሽ መሳሪያ አሞሌ በቀዝቃዛ መስታወት እና በAndroid 12+ ብዥታ፣ በ40dp ክብ አረፋ እና በራስጌ ውስጥ በሚታይ ብጁ የመቅጃ ቦታ ተዘምነዋል።</string>
     <string name="whats_new_engine_title">ተለዋዋጭ FPS፣ ቢትሬት እና የቀረጻ ማስተካከያዎች</string>

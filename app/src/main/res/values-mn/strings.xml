@@ -165,7 +165,7 @@
     <string name="toast_camera_off">Камер давхарга: УНТРААЛТТАЙ</string>
     <string name="toast_camera_armed">Камер: АСААЛТТАЙ (Бичлэг эхлэх үед эхэлнэ)</string>
     <string name="whats_new_title">ШИНЭ БОЛОМЖУУД</string>
-    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_version">v3.2.1</string>
     <string name="whats_new_glass_title">Liquid-Glass UI ба хадгалах хавтас</string>
     <string name="whats_new_glass_desc">Апп, цонх, хөвөгч удирдлага болон бийрийн самбарыг Android 12+ бүрсийлттэй царцсан шилэн загвараар шинэчилж, жижиг 40dp бөмбөлөг ба дээд хэсэгт бичлэгийн хавтас нэмлээ.</string>
     <string name="whats_new_engine_title">Динамик FPS, битрейт ба бичлэгийн засвар</string>

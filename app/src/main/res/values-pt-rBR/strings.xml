@@ -165,7 +165,7 @@
     <string name="toast_camera_off">Sobreposição de câmera: DESLIGADA</string>
     <string name="toast_camera_armed">Câmera: LIGADA (Inicia com a gravação)</string>
     <string name="whats_new_title">NOVIDADES</string>
-    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_version">v3.2.1</string>
     <string name="whats_new_glass_title">Visual Liquid-Glass e Pasta Personalizada</string>
     <string name="whats_new_glass_desc">App, diálogos, controles flutuantes e pincel redesenhados em vidro fosco com desfoque Android 12+, bolha compacta de 40dp e pasta de gravação personalizada no cabeçalho.</string>
     <string name="whats_new_engine_title">FPS/Bitrate Dinâmicos e Correções Gerais</string>

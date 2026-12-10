@@ -165,7 +165,7 @@
     <string name="toast_camera_off">ផ្ទាំងកាមេរ៉ា: បិទ</string>
     <string name="toast_camera_armed">កាមេរ៉ា: បើក (ចាប់ផ្តើមជាមួយការថត)</string>
     <string name="whats_new_title">មានអ្វីថ្មី</string>
-    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_version">v3.2.1</string>
     <string name="whats_new_glass_title">Liquid-Glass UI និងថតរក្សាទុកផ្ទាល់ខ្លួន</string>
     <string name="whats_new_glass_desc">កែលម្អកម្មវិធី ផ្ទាំងសន្ទនា ប៊ូតុងអណ្តែត និងជក់ជាកញ្ចក់ស្រអាប់ជាមួយ Android 12+ blur ពពុះតូច 40dp និងការជ្រើសរើសទីតាំងរក្សាទុកក្នុងរបារខាងលើ។</string>
     <string name="whats_new_engine_title">FPS និង Bitrate ថាមវន្ត + ការកែសម្រួលថត</string>

@@ -165,7 +165,7 @@
     <string name="toast_camera_off">Kamera-Overlay: AUS</string>
     <string name="toast_camera_armed">Kamera: EIN (Startet mit Aufnahme)</string>
     <string name="whats_new_title">WAS GIBT\'S NEUES</string>
-    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_version">v3.2.1</string>
     <string name="whats_new_glass_title">Liquid-Glass-UI &amp; eigener Speicherordner</string>
     <string name="whats_new_glass_desc">App, Dialoge, schwebende Steuerung und Pinselleiste im Milchglas-Look mit Android 12+ Unschärfe, kompakte 40dp-Blase und eigener Aufnahmeordner in der Kopfzeile.</string>
     <string name="whats_new_engine_title">Dynamische FPS, Bitrate &amp; Aufnahme-Fixes</string>

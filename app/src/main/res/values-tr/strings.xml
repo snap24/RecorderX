@@ -165,7 +165,7 @@
     <string name="toast_camera_off">Kamera Katmanı: KAPALI</string>
     <string name="toast_camera_armed">Kamera: AÇIK (Kayıtla birlikte başlar)</string>
     <string name="whats_new_title">YENİLİKLER</string>
-    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_version">v3.2.1</string>
     <string name="whats_new_glass_title">Liquid-Glass Arayüzü ve Özel Klasör</string>
     <string name="whats_new_glass_desc">Uygulama, pencereler, yüzen balon ve fırça çubuğu Android 12+ bulanıklıklı buzlu cam tasarımı, kompakt 40dp balon ve üst çubukta görünen özel kayıt konumuyla yenilendi.</string>
     <string name="whats_new_engine_title">Dinamik FPS, Bit Hızı ve Kayıt Düzeltmeleri</string>

@@ -165,7 +165,7 @@
     <string name="toast_camera_off">שכבת מצלמה: כבוי</string>
     <string name="toast_camera_armed">מצלמה: פועל (מתחיל עם ההקלטה)</string>
     <string name="whats_new_title">מה חדש</string>
-    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_version">v3.2.1</string>
     <string name="whats_new_glass_title">ממשק Liquid-Glass ותיקיית שמירה מותאמת</string>
     <string name="whats_new_glass_desc">עיצוב זכוכית חלבית לאפליקציה, חלונות, פקדים צפים וסרגל מברשת עם טשטוש Android 12+, בועה עגולה 40dp ובחירת מיקום שמירה המוצג בכותרת.</string>
     <string name="whats_new_engine_title">FPS וביטרייט דינמיים ותיקוני הקלטה</string>

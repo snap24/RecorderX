@@ -165,7 +165,7 @@
     <string name="toast_camera_off">ক্যামেরা ওভারলে: বন্ধ</string>
     <string name="toast_camera_armed">ক্যামেরা: চালু (রেকর্ডিংয়ের সাথে শুরু হবে)</string>
     <string name="whats_new_title">নতুন কী আছে</string>
-    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_version">v3.2.1</string>
     <string name="whats_new_glass_title">লিকুইড-গ্লাস UI ও কাস্টম সেভ ফোল্ডার</string>
     <string name="whats_new_glass_desc">অ্যাপ, ডায়ালগ, ফ্লোটিং বাবল ও ব্রাশ টুলবার Android 12+ ব্লারসহ ফ্রস্টেড গ্লাসে নতুনভাবে সাজানো হয়েছে; সাথে আছে ছোট 40dp বাবল ও হেডারে কাস্টম রেকর্ডিং লোকেশন।</string>
     <string name="whats_new_engine_title">ডাইনামিক FPS, বিটরেট ও রেকর্ডিং ফিক্স</string>

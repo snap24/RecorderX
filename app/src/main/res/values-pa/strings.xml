@@ -165,7 +165,7 @@
     <string name="toast_camera_off">ਕੈਮਰਾ ਓਵਰਲੇ: ਬੰਦ</string>
     <string name="toast_camera_armed">ਕੈਮਰਾ: ਚਾਲੂ (ਰਿਕਾਰਡਿੰਗ ਨਾਲ ਸ਼ੁਰੂ ਹੁੰਦਾ ਹੈ)</string>
     <string name="whats_new_title">ਨਵਾਂ ਕੀ ਹੈ</string>
-    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_version">v3.2.1</string>
     <string name="whats_new_glass_title">ਲਿਕਵਿਡ-ਗਲਾਸ UI ਅਤੇ ਕਸਟਮ ਸੇਵ ਫੋਲਡਰ</string>
     <string name="whats_new_glass_desc">ਐਪ, ਡਾਇਲਾਗ, ਫਲੋਟਿੰਗ ਬਬਲ ਅਤੇ ਬ੍ਰਸ਼ ਟੂਲਬਾਰ ਨੂੰ Android 12+ ਬਲਰ ਨਾਲ ਫਰੌਸਟਡ ਗਲਾਸ ਲੁੱਕ, 40dp ਛੋਟਾ ਬਬਲ ਅਤੇ ਹੈਡਰ ਵਿੱਚ ਦਿਸਣ ਵਾਲੀ ਕਸਟਮ ਰਿਕਾਰਡਿੰਗ ਲੋਕੇਸ਼ਨ ਦਿੱਤੀ ਗਈ।</string>
     <string name="whats_new_engine_title">ਡਾਇਨਾਮਿਕ FPS, ਬਿੱਟਰੇਟ ਅਤੇ ਰਿਕਾਰਡਿੰਗ ਸੁਧਾਰ</string>

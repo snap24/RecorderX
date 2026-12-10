@@ -165,7 +165,7 @@
     <string name="toast_camera_off">Lapisan Kamera: MATI</string>
     <string name="toast_camera_armed">Kamera: URIP (Mulai bareng rekaman)</string>
     <string name="whats_new_title">SING ANYAR</string>
-    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_version">v3.2.1</string>
     <string name="whats_new_glass_title">UI Liquid-Glass &amp; Folder Simpen Kustom</string>
     <string name="whats_new_glass_desc">Desain kaca buram anyar kanggo app, dialog, kontrol ngambang &amp; kuas nganggo blur Android 12+, gelembung cilik 40dp, lan pilihan panggonan ngrekam ing ndhuwur.</string>
     <string name="whats_new_engine_title">FPS &amp; Bitrate Dinamis + Dandani Rekam</string>

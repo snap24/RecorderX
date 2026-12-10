@@ -165,7 +165,7 @@
     <string name="toast_camera_off">카메라 오버레이: 꺼짐</string>
     <string name="toast_camera_armed">카메라: 켜짐 (녹화 시작 시 표시)</string>
     <string name="whats_new_title">업데이트 소식</string>
-    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_version">v3.2.1</string>
     <string name="whats_new_glass_title">Liquid-Glass UI 및 사용자 지정 저장 폴더</string>
     <string name="whats_new_glass_desc">앱, 대화상자, 플로팅 컨트롤 및 브러시 툴바를 Android 12+ 블러가 적용된 반투명 글래스로 개편하고, 40dp 소형 버블과 상단 바에 표시되는 저장 위치 선택기를 추가했습니다.</string>
     <string name="whats_new_engine_title">동적 FPS/비트레이트 및 주요 녹화 수정</string>

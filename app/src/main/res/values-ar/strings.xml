@@ -165,7 +165,7 @@
     <string name="toast_camera_off">تراكب الكاميرا: إيقاف</string>
     <string name="toast_camera_armed">الكاميرا: تفعيل (تبدأ مع التسجيل)</string>
     <string name="whats_new_title">ما الجديد</string>
-    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_version">v3.2.1</string>
     <string name="whats_new_glass_title">واجهة زجاج سائل ومجلد حفظ مخصص</string>
     <string name="whats_new_glass_desc">إعادة تصميم التطبيق والنوافذ والأزرار العائمة وشريط الفرشاة بزجاج ضبابي مع تمويه Android 12+ وفقاعة دائرية مدمجة 40dp وموقع تسجيل مخصص يظهر في الشريط العلوي.</string>
     <string name="whats_new_engine_title">FPS وبيتريت ديناميكي وإصلاحات التسجيل</string>

@@ -165,7 +165,7 @@
     <string name="toast_camera_off">Camera-overlay: UIT</string>
     <string name="toast_camera_armed">Camera: AAN (Start met opname)</string>
     <string name="whats_new_title">WAT IS ER NIEUW</string>
-    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_version">v3.2.1</string>
     <string name="whats_new_glass_title">Liquid-Glass UI &amp; Eigen Opslagmap</string>
     <string name="whats_new_glass_desc">App, dialogen, zwevende bediening en penseelbalk vernieuwd in matglas met Android 12+ vervaging, compacte 40dp-bubbel en opnamelocatie zichtbaar in de kopbalk.</string>
     <string name="whats_new_engine_title">Dynamische FPS, Bitrate &amp; Opnamefixes</string>

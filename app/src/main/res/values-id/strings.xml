@@ -165,7 +165,7 @@
     <string name="toast_camera_off">Hamparan Kamera: NONAKTIF</string>
     <string name="toast_camera_armed">Kamera: AKTIF (Mulai saat merekam)</string>
     <string name="whats_new_title">YANG BARU</string>
-    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_version">v3.2.1</string>
     <string name="whats_new_glass_title">UI Liquid-Glass &amp; Folder Simpan Kustom</string>
     <string name="whats_new_glass_desc">Desain baru kaca buram untuk aplikasi, dialog, kontrol melayang &amp; bilah kuas dengan blur Android 12+, gelembung ringkas 40dp, serta pemilih lokasi rekam di bar atas.</string>
     <string name="whats_new_engine_title">FPS &amp; Bitrate Dinamis + Perbaikan Rekam</string>

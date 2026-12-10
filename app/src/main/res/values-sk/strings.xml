@@ -165,7 +165,7 @@
     <string name="toast_camera_off">Prekrytie kamerou: VYP</string>
     <string name="toast_camera_armed">Kamera: ZAP (Spustí sa s nahrávaním)</string>
     <string name="whats_new_title">ČO JE NOVÉ</string>
-    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_version">v3.2.1</string>
     <string name="whats_new_glass_title">Liquid-Glass UI a vlastný priečinok</string>
     <string name="whats_new_glass_desc">Aplikácia, dialógy, plávajúce ovládanie a lišta štetca v matnom skle s rozmazaním pre Android 12+, kompaktná 40dp bublina a vlastné umiestnenie záznamu v hlavičke.</string>
     <string name="whats_new_engine_title">Dynamické FPS, bitrate a opravy záznamu</string>

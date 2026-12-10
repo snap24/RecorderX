@@ -165,7 +165,7 @@
     <string name="toast_camera_off">相機畫面：關閉</string>
     <string name="toast_camera_armed">相機：開啟（隨錄影一同啟動）</string>
     <string name="whats_new_title">最新功能</string>
-    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_version">v3.2.1</string>
     <string name="whats_new_glass_title">液態玻璃 UI 與自訂儲存目錄</string>
     <string name="whats_new_glass_desc">全新霧面玻璃介面、對話框、懸浮球與畫筆工具列（支援 Android 12+ 背景模糊），精巧 40dp 圓形懸浮球，並於頂欄顯示自訂錄製儲存位置。</string>
     <string name="whats_new_engine_title">動態 FPS / 位元率與核心錄製修復</string>

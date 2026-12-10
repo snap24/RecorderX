@@ -165,7 +165,7 @@
     <string name="toast_camera_off">Камера катмары: ӨЧҮК</string>
     <string name="toast_camera_armed">Камера: КҮЙҮК (Жазуу менен бирге башталат)</string>
     <string name="whats_new_title">ЖАҢЫЛЫКТАР</string>
-    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_version">v3.2.1</string>
     <string name="whats_new_glass_title">Liquid-Glass UI жана сактоо папкасы</string>
     <string name="whats_new_glass_desc">Тиркеме, терезелер, калкыма баскычтар жана щетка панели Android 12+ бүдөмүктөөсү менен күңүрт айнек стилинде жаңыртылып, 40dp көбүкчө жана жогоруда көрүнгөн жазуу папкасы кошулду.</string>
     <string name="whats_new_engine_title">Динамикалык FPS, битрейт жана оңдоолор</string>

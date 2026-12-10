@@ -1,0 +1,3 @@
+- AMOLED Monochrome Theme & Icons: Added pitch-black monochrome theme with matching switch contrast and crisp Sun / Moon / A header theme icons.
+- Memory & Resource Leak Fixes: Fixed MediaCodec, AudioRecord, Watchdog, Camera2 Surface/device, WindowManager overlay, handler, timer, and dialog leaks across RecorderService, RecordingSession, CameraOverlayController, FloatingController, BrushController, and MainActivity.
+- Recording & Control Reliability: Fixed Android 14+ SYS+MIC live unmute permissions, background Saved-Notification Delete via BroadcastReceiver, SAF "Last Recording" widget lookup, Facecam popup/rotation alignment, Brush exit-to-bubble restore and post-stop cleanup, and theme/widget state sync.

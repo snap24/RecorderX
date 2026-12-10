@@ -165,7 +165,7 @@
     <string name="toast_camera_off">Kamera qoplamasi: OʻCHIK</string>
     <string name="toast_camera_armed">Kamera: YONIQ (Yozish bilan birga boshlanadi)</string>
     <string name="whats_new_title">YANGILIKLAR</string>
-    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_version">v3.2.1</string>
     <string name="whats_new_glass_title">Liquid-Glass UI va Maxsus Saqlash Papkasi</string>
     <string name="whats_new_glass_desc">Ilova, oynalar, suzuvchi tugma va cho\'tka paneli Android 12+ xiralashtirishli muzli shisha uslubiga, ixcham 40dp pufakchaga va yuqoridagi maxsus saqlash joyiga yangilandi.</string>
     <string name="whats_new_engine_title">Dinamik FPS, Bitreyt va Yozuv Tuzatishlari</string>

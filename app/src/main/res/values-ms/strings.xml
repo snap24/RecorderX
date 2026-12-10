@@ -165,7 +165,7 @@
     <string name="toast_camera_off">Hamparan Kamera: PADAM</string>
     <string name="toast_camera_armed">Kamera: HIDUP (Bermula bersama rakaman)</string>
     <string name="whats_new_title">APA YANG BAHARU</string>
-    <string name="whats_new_version">v3.2.0</string>
+    <string name="whats_new_version">v3.2.1</string>
     <string name="whats_new_glass_title">UI Liquid-Glass &amp; Folder Simpan Tersuai</string>
     <string name="whats_new_glass_desc">Rekaan kaca beku baharu dengan kabur Android 12+ untuk aplikasi, dialog, kawalan terapung &amp; bar berus, gelembung padat 40dp dan lokasi rakaman tersuai di pengepala.</string>
     <string name="whats_new_engine_title">FPS &amp; Bitrate Dinamik + Pembaikan Rakaman</string>

@@ -513,21 +513,39 @@
                 app:layout_constraintTop_toTopOf="parent"
                 app:layout_constraintBottom_toBottomOf="parent" />
 
-            <TextView
+            <FrameLayout
                 android:id="@+id/btnThemeToggle"
                 android:layout_width="30dp"
                 android:layout_height="30dp"
                 android:background="@drawable/theme_box_bg"
-                android:gravity="center"
-                android:text="D"
-                android:textColor="@color/text_primary"
-                android:textSize="10sp"
-                android:fontFamily="sans-serif-black"
                 android:clickable="true"
                 android:focusable="true"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
-                app:layout_constraintBottom_toBottomOf="parent" />
+                app:layout_constraintBottom_toBottomOf="parent">
+
+                <ImageView
+                    android:id="@+id/ivThemeIcon"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
+                    android:layout_gravity="center"
+                    android:scaleType="fitCenter"
+                    app:tint="@color/text_primary"
+                    android:importantForAccessibility="no" />
+
+                <TextView
+                    android:id="@+id/tvThemeBadge"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:text="A"
+                    android:textColor="@color/text_primary"
+                    android:textSize="11sp"
+                    android:fontFamily="sans-serif-black"
+                    android:includeFontPadding="false"
+                    android:visibility="gone"
+                    android:importantForAccessibility="no" />
+            </FrameLayout>
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnViewSource"

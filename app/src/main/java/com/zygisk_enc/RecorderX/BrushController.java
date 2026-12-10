@@ -25,9 +25,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class BrushController {
+    private static final int MAX_MOVABLE_WINDOWS = 40;
+
     private final Context context;
     private final WindowManager windowManager;
-    private final Runnable onDismissCallback;
+    private Runnable onDismissCallback;
 
     private DrawingOverlayView drawingView;
     private FrameLayout rootContainer;
@@ -49,13 +51,17 @@ public class BrushController {
     private ImageView btnLine;
     private ImageView btnMove;
     private ImageView btnPassthrough;
+    private ImageView btnUndo;
+    private ImageView btnClear;
+    private ImageView btnExit;
 
     private final List<View> movableItemWindows = new ArrayList<>();
     private DrawingOverlayView.CameraTouchDelegate cameraTouchDelegate;
+    private View.OnLayoutChangeListener drawingLayoutListener;
 
     public BrushController(Context context, Runnable onDismissCallback) {
-        this.context = context;
-        this.windowManager = (WindowManager) context.getSystemService(Context.WINDOW_SERVICE);
+        this.context = context.getApplicationContext();
+        this.windowManager = (WindowManager) this.context.getSystemService(Context.WINDOW_SERVICE);
         this.onDismissCallback = onDismissCallback;
     }
 
@@ -67,12 +73,12 @@ public class BrushController {
     }
 
     @SuppressLint("ClickableViewAccessibility")
-    public void show() {
+    public boolean show() {
         if (isShowing) {
             if (isDocked) {
                 undockToolbar();
             }
-            return;
+            return true;
         }
 
         int layoutType = Build.VERSION.SDK_INT >= Build.VERSION_CODES.O ? 
@@ -105,7 +111,21 @@ public class BrushController {
                     minimise();
                 }
             });
-            windowManager.addView(drawingView, drawingParams);
+            drawingLayoutListener = (v, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) -> {
+                if ((right - left) != (oldRight - oldLeft) || (bottom - top) != (oldBottom - oldTop)) {
+                    handleScreenBoundsChanged();
+                }
+            };
+            drawingView.addOnLayoutChangeListener(drawingLayoutListener);
+            try {
+                windowManager.addView(drawingView, drawingParams);
+            } catch (Exception e) {
+                drawingView.setOnDrawingTouchListener(null);
+                drawingView.setCameraTouchDelegate(null);
+                drawingView = null;
+                drawingParams = null;
+                return false;
+            }
         } else {
             syncInteractionState(drawingView.getMode());
         }
@@ -120,7 +140,7 @@ public class BrushController {
                 WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE,
                 PixelFormat.TRANSLUCENT
             );
-            toolbarParams.gravity = Gravity.TOP | Gravity.START;
+            toolbarParams.gravity = Gravity.TOP | Gravity.LEFT;
             toolbarParams.x = Math.max(0, (screen.x - dpToPx(160)) / 2);
             toolbarParams.y = Math.max(0, screen.y - dpToPx(260));
         }
@@ -163,7 +183,7 @@ public class BrushController {
 
         highlightButton(buttonForMode(drawingView.getMode()));
 
-        ImageView btnUndo = createToolbarButton(new UndoIconDrawable(), v -> {
+        btnUndo = createToolbarButton(new UndoIconDrawable(), v -> {
             if (drawingView != null) {
                 drawingView.undo();
                 if (drawingView.getMode() == DrawingOverlayView.Mode.MOVE) {
@@ -171,8 +191,10 @@ public class BrushController {
                 }
             }
         });
-        ImageView btnClear = createToolbarButton(new ClearIconDrawable(), v -> clearAndDock());
-        ImageView btnExit = createToolbarButton(new ExitIconDrawable(), v -> clearAndDismiss());
+        btnClear = createToolbarButton(new ClearIconDrawable(), v -> clearAndDock());
+        btnExit = createToolbarButton(
+                new ExitIconDrawable(GlassStyleHelper.isAmoledMonoTheme(context)),
+                v -> clearAndDismiss());
 
         // Sleek top drag header (Generous touch target area, small visual pill)
         LinearLayout dragHeader = new LinearLayout(context);
@@ -313,10 +335,16 @@ public class BrushController {
         toolbarParams.x = clampX(toolbarParams.x, measuredW);
         toolbarParams.y = clampY(toolbarParams.y, measuredH);
 
-        windowManager.addView(rootContainer, toolbarParams);
+        try {
+            windowManager.addView(rootContainer, toolbarParams);
+        } catch (Exception e) {
+            dismissQuietly();
+            return false;
+        }
         isShowing = true;
         isDocked = false;
         syncInteractionState(drawingView.getMode());
+        return true;
     }
 
     private void initDockHandle() {
@@ -384,12 +412,15 @@ public class BrushController {
 
     private void updateDockHandleStyle(boolean onRight) {
         if (dockHandleView == null) return;
+        boolean amoledMono = GlassStyleHelper.isAmoledMonoTheme(context);
         int accent = GlassStyleHelper.getActiveAccentColor(context);
-        int glassFill = Color.argb(206, 18, 21, 30);
-        int glassStroke = GlassStyleHelper.blendColors(
-                Color.argb(132, 255, 255, 255),
-                GlassStyleHelper.withAlpha(accent, 195),
-                0.28f);
+        int glassFill = amoledMono ? Color.BLACK : Color.argb(206, 18, 21, 30);
+        int glassStroke = amoledMono
+                ? Color.argb(185, 255, 255, 255)
+                : GlassStyleHelper.blendColors(
+                        Color.argb(132, 255, 255, 255),
+                        GlassStyleHelper.withAlpha(accent, 195),
+                        0.28f);
 
         GradientDrawable bg = new GradientDrawable();
         bg.setColor(glassFill);
@@ -439,12 +470,10 @@ public class BrushController {
         isDocked = false;
 
         dockHandleView.setVisibility(View.GONE);
-        toolbarView.setVisibility(View.VISIBLE);
-        int accent = GlassStyleHelper.getActiveAccentColor(context);
-        toolbarView.setBackground(GlassStyleHelper.createOverlayGlassDrawable(context, 22f, accent, false));
-        if (drawingView != null) {
-            highlightButton(buttonForMode(drawingView.getMode()));
+        if (toolbarView != null) {
+            toolbarView.setVisibility(View.VISIBLE);
         }
+        refreshTheme();
 
         Point screen = getScreenSize();
         int tw = toolbarView.getWidth() > 0 ? toolbarView.getWidth() : dpToPx(160);
@@ -464,27 +493,66 @@ public class BrushController {
     }
 
     public void dismiss() {
-        if (!isShowing && drawingView == null && movableItemWindows.isEmpty()) return;
+        dismissInternal(true);
+    }
+
+    public void dismissQuietly() {
+        dismissInternal(false);
+    }
+
+    private void dismissInternal(boolean invokeCallback) {
+        if (!isShowing && drawingView == null && rootContainer == null && movableItemWindows.isEmpty()) return;
 
         clearMoveItemWindows();
 
         if (drawingView != null) {
-            try { windowManager.removeView(drawingView); } catch (Exception ignored) {}
+            if (drawingLayoutListener != null) {
+                drawingView.removeOnLayoutChangeListener(drawingLayoutListener);
+                drawingLayoutListener = null;
+            }
+            drawingView.setOnDrawingTouchListener(null);
+            drawingView.setCameraTouchDelegate(null);
+            try {
+                if (drawingView.isAttachedToWindow()) {
+                    windowManager.removeView(drawingView);
+                }
+            } catch (Exception ignored) {}
             drawingView = null;
         }
 
         if (rootContainer != null) {
-            try { windowManager.removeView(rootContainer); } catch (Exception ignored) {}
+            try {
+                if (rootContainer.isAttachedToWindow()) {
+                    windowManager.removeView(rootContainer);
+                }
+            } catch (Exception ignored) {}
             rootContainer = null;
             toolbarView = null;
             dockHandleView = null;
         }
 
+        shapeButtons.clear();
+        btnBrush = null;
+        btnRect = null;
+        btnCircle = null;
+        btnArrow = null;
+        btnLine = null;
+        btnMove = null;
+        btnPassthrough = null;
+        btnUndo = null;
+        btnClear = null;
+        btnExit = null;
+        cameraTouchDelegate = null;
+        drawingParams = null;
+        toolbarParams = null;
+
         isShowing = false;
         isDocked = false;
 
-        if (onDismissCallback != null) {
-            onDismissCallback.run();
+        Runnable callback = onDismissCallback;
+        onDismissCallback = null;
+        if (invokeCallback && callback != null) {
+            callback.run();
         }
     }
 
@@ -512,6 +580,26 @@ public class BrushController {
         int tw = toolbarView != null && toolbarView.getWidth() > 0 ? toolbarView.getWidth() : dpToPx(160);
         boolean closerToRight = (toolbarParams != null && (toolbarParams.x + tw / 2) > screen.x / 2);
         dockToolbar(closerToRight);
+    }
+
+    private void handleScreenBoundsChanged() {
+        if (!isShowing || rootContainer == null || toolbarParams == null) return;
+        if (isDocked) {
+            dockToolbar(isDockedOnRight);
+        } else if (toolbarView != null) {
+            int tw = toolbarView.getWidth() > 0 ? toolbarView.getWidth() : dpToPx(160);
+            int th = toolbarView.getHeight() > 0 ? toolbarView.getHeight() : dpToPx(180);
+            toolbarParams.x = clampX(toolbarParams.x, tw);
+            toolbarParams.y = clampY(toolbarParams.y, th);
+            try {
+                if (rootContainer.isAttachedToWindow()) {
+                    windowManager.updateViewLayout(rootContainer, toolbarParams);
+                }
+            } catch (Exception ignored) {}
+        }
+        if (drawingView != null && drawingView.getMode() == DrawingOverlayView.Mode.MOVE) {
+            rebuildMoveItemWindows();
+        }
     }
 
     public boolean isMinimised() {
@@ -567,17 +655,43 @@ public class BrushController {
         }
     }
 
+    public void refreshTheme() {
+        boolean amoledMono = GlassStyleHelper.isAmoledMonoTheme(context);
+        int accent = GlassStyleHelper.getActiveAccentColor(context);
+        if (toolbarView != null) {
+            toolbarView.setBackground(GlassStyleHelper.createOverlayGlassDrawable(context, 22f, accent, false));
+        }
+        if (drawingView != null) {
+            highlightButton(buttonForMode(drawingView.getMode()));
+        }
+        if (btnUndo != null) {
+            btnUndo.setBackground(GlassStyleHelper.createOverlayPillDrawable(context, 17f, accent, false));
+        }
+        if (btnClear != null) {
+            btnClear.setBackground(GlassStyleHelper.createOverlayPillDrawable(context, 17f, accent, false));
+        }
+        if (btnExit != null) {
+            btnExit.setImageDrawable(new ExitIconDrawable(amoledMono));
+            btnExit.setBackground(GlassStyleHelper.createOverlayPillDrawable(context, 17f, accent, false));
+        }
+        if (isDocked && dockHandleView != null) {
+            updateDockHandleStyle(isDockedOnRight);
+        }
+    }
+
     private void syncInteractionState(DrawingOverlayView.Mode mode) {
         if (drawingView == null) return;
         if (mode == DrawingOverlayView.Mode.MOVE) {
             setDrawingTouchable(false);
-            drawingView.setVisibility(View.INVISIBLE);
+            drawingView.setVisibility(View.VISIBLE);
             rebuildMoveItemWindows();
         } else if (mode == DrawingOverlayView.Mode.PASSTHROUGH) {
+            drawingView.setHiddenFromIndex(Integer.MAX_VALUE);
             clearMoveItemWindows();
             drawingView.setVisibility(View.VISIBLE);
             setDrawingTouchable(false);
         } else {
+            drawingView.setHiddenFromIndex(Integer.MAX_VALUE);
             clearMoveItemWindows();
             drawingView.setVisibility(View.VISIBLE);
             setDrawingTouchable(true);
@@ -586,6 +700,7 @@ public class BrushController {
 
     private void clearMoveItemWindows() {
         for (View win : movableItemWindows) {
+            win.setOnTouchListener(null);
             try {
                 if (win.isAttachedToWindow()) {
                     windowManager.removeViewImmediate(win);
@@ -601,8 +716,12 @@ public class BrushController {
             if (rootContainer.isAttachedToWindow()) {
                 windowManager.removeViewImmediate(rootContainer);
             }
-            windowManager.addView(rootContainer, toolbarParams);
         } catch (Exception ignored) {}
+        try {
+            windowManager.addView(rootContainer, toolbarParams);
+        } catch (Exception e) {
+            dismissQuietly();
+        }
     }
 
     private void rebuildMoveItemWindows() {
@@ -610,7 +729,10 @@ public class BrushController {
         if (drawingView == null || !isShowing) return;
 
         List<DrawingOverlayView.DrawnItem> items = drawingView.getDrawnItems();
-        if (items.isEmpty()) return;
+        if (items.isEmpty()) {
+            drawingView.setHiddenFromIndex(Integer.MAX_VALUE);
+            return;
+        }
 
         int layoutType = Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
                 ? WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY
@@ -618,7 +740,10 @@ public class BrushController {
         int[] drawLoc = new int[2];
         drawingView.getLocationOnScreen(drawLoc);
 
-        for (DrawingOverlayView.DrawnItem item : items) {
+        int startIdx = Math.max(0, items.size() - MAX_MOVABLE_WINDOWS);
+        drawingView.setHiddenFromIndex(startIdx);
+        for (int i = startIdx; i < items.size(); i++) {
+            DrawingOverlayView.DrawnItem item = items.get(i);
             RectF bounds = new RectF();
             item.getBounds(bounds);
             if (bounds.isEmpty()) continue;
@@ -643,7 +768,7 @@ public class BrushController {
                 itemParams.layoutInDisplayCutoutMode =
                         WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
             }
-            itemParams.gravity = Gravity.TOP | Gravity.START;
+            itemParams.gravity = Gravity.TOP | Gravity.LEFT;
             itemParams.x = drawLoc[0] + localLeft;
             itemParams.y = drawLoc[1] + localTop;
 
@@ -764,6 +889,7 @@ public class BrushController {
 
     static class BrushIconDrawable extends Drawable {
         private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final Path brushPath = new Path();
         public BrushIconDrawable() {
             paint.setColor(Color.WHITE);
             paint.setStyle(Paint.Style.STROKE);
@@ -774,10 +900,10 @@ public class BrushController {
         public void draw(Canvas canvas) {
             int w = getBounds().width();
             int h = getBounds().height();
-            Path p = new Path();
-            p.moveTo(w * 0.25f, h * 0.75f);
-            p.quadTo(w * 0.45f, h * 0.35f, w * 0.75f, h * 0.25f);
-            canvas.drawPath(p, paint);
+            brushPath.rewind();
+            brushPath.moveTo(w * 0.25f, h * 0.75f);
+            brushPath.quadTo(w * 0.45f, h * 0.35f, w * 0.75f, h * 0.25f);
+            canvas.drawPath(brushPath, paint);
         }
         @Override public void setAlpha(int alpha) {}
         @Override public void setColorFilter(ColorFilter cf) {}
@@ -804,6 +930,7 @@ public class BrushController {
 
     private static class CircleIconDrawable extends Drawable {
         private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final RectF circleRect = new RectF();
         public CircleIconDrawable() {
             paint.setColor(Color.WHITE);
             paint.setStyle(Paint.Style.STROKE);
@@ -813,7 +940,8 @@ public class BrushController {
         public void draw(Canvas canvas) {
             int w = getBounds().width();
             int h = getBounds().height();
-            canvas.drawOval(new RectF(w * 0.25f, h * 0.25f, w * 0.75f, h * 0.75f), paint);
+            circleRect.set(w * 0.25f, h * 0.25f, w * 0.75f, h * 0.75f);
+            canvas.drawOval(circleRect, paint);
         }
         @Override public void setAlpha(int alpha) {}
         @Override public void setColorFilter(ColorFilter cf) {}
@@ -871,6 +999,7 @@ public class BrushController {
 
     private static class UndoIconDrawable extends Drawable {
         private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final Path undoPath = new Path();
         public UndoIconDrawable() {
             paint.setColor(Color.WHITE);
             paint.setStyle(Paint.Style.STROKE);
@@ -883,10 +1012,10 @@ public class BrushController {
             int h = getBounds().height();
             
             // Draw a beautiful curved tail curving from right to left
-            Path p = new Path();
-            p.moveTo(w * 0.7f, h * 0.65f); // Start bottom-right
-            p.quadTo(w * 0.7f, h * 0.35f, w * 0.4f, h * 0.35f); // Curve to top-left
-            canvas.drawPath(p, paint);
+            undoPath.rewind();
+            undoPath.moveTo(w * 0.7f, h * 0.65f); // Start bottom-right
+            undoPath.quadTo(w * 0.7f, h * 0.35f, w * 0.4f, h * 0.35f); // Curve to top-left
+            canvas.drawPath(undoPath, paint);
             
             // Arrowhead at (w * 0.4f, h * 0.35f) pointing left/down-left
             canvas.drawLine(w * 0.4f, h * 0.35f, w * 0.52f, h * 0.23f, paint);
@@ -899,18 +1028,27 @@ public class BrushController {
 
     private static class ClearIconDrawable extends Drawable {
         private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final RectF bodyRect = new RectF();
         public ClearIconDrawable() {
             paint.setColor(Color.WHITE);
             paint.setStyle(Paint.Style.STROKE);
-            paint.setStrokeWidth(4.5f);
+            paint.setStrokeWidth(4.0f);
             paint.setStrokeCap(Paint.Cap.ROUND);
+            paint.setStrokeJoin(Paint.Join.ROUND);
         }
         @Override
         public void draw(Canvas canvas) {
             int w = getBounds().width();
             int h = getBounds().height();
-            canvas.drawLine(w * 0.3f, h * 0.3f, w * 0.7f, h * 0.7f, paint);
-            canvas.drawLine(w * 0.7f, h * 0.3f, w * 0.3f, h * 0.7f, paint);
+            // Lid handle & bar
+            canvas.drawLine(w * 0.42f, h * 0.24f, w * 0.58f, h * 0.24f, paint);
+            canvas.drawLine(w * 0.26f, h * 0.32f, w * 0.74f, h * 0.32f, paint);
+            // Bin body
+            bodyRect.set(w * 0.32f, h * 0.32f, w * 0.68f, h * 0.76f);
+            canvas.drawRoundRect(bodyRect, 5f, 5f, paint);
+            // Slats
+            canvas.drawLine(w * 0.44f, h * 0.44f, w * 0.44f, h * 0.64f, paint);
+            canvas.drawLine(w * 0.56f, h * 0.44f, w * 0.56f, h * 0.64f, paint);
         }
         @Override public void setAlpha(int alpha) {}
         @Override public void setColorFilter(ColorFilter cf) {}
@@ -919,8 +1057,8 @@ public class BrushController {
 
     private static class ExitIconDrawable extends Drawable {
         private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
-        public ExitIconDrawable() {
-            paint.setColor(Color.RED);
+        public ExitIconDrawable(boolean amoledMono) {
+            paint.setColor(amoledMono ? Color.WHITE : Color.RED);
             paint.setStyle(Paint.Style.STROKE);
             paint.setStrokeWidth(5.5f);
             paint.setStrokeCap(Paint.Cap.ROUND);

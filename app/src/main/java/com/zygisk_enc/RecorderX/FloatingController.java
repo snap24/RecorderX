@@ -44,18 +44,22 @@ public class FloatingController {
     private ImageView btnStop;
     private ImageView btnScreenshot;
     private ImageView btnCamera;
+    private ImageView btnBrush;
+    private ImageView btnCollapse;
     private CameraOverlayController cameraController;
     private View cameraPopupView;
     private BrushController brushController;
     private boolean isExpanded = false;
     private boolean isShowing = false;
+    private volatile boolean isHidden = false;
+    private volatile boolean isDismissed = false;
     private volatile boolean isRecordingActive = false;
 
-    private final android.os.Handler timerHandler = new android.os.Handler(android.os.Looper.getMainLooper());
+    private final android.os.Handler mainHandler = new android.os.Handler(android.os.Looper.getMainLooper());
     private final Runnable timerRunnable = new Runnable() {
         @Override
         public void run() {
-            if (!isShowing) return;
+            if (isDismissed || !isShowing) return;
             if (isExpanded && tvTimer != null) {
                 long durationMs = service.getActiveRecordingDurationMs();
                 long seconds = (durationMs / 1000) % 60;
@@ -70,7 +74,7 @@ public class FloatingController {
                 }
                 tvTimer.setText(timeStr);
             }
-            timerHandler.postDelayed(this, 1000);
+            mainHandler.postDelayed(this, 1000);
         }
     };
     
@@ -83,8 +87,23 @@ public class FloatingController {
     
     @SuppressLint("ClickableViewAccessibility")
     public void show() {
+        isDismissed = false;
+        isHidden = false;
         if (rootLayout != null) {
+            if (isShowing && brushController != null) {
+                return;
+            }
             rootLayout.setVisibility(View.VISIBLE);
+            if (bubbleView != null && !isExpanded && bubbleView.getVisibility() != View.VISIBLE) {
+                bubbleView.setVisibility(View.VISIBLE);
+                bubbleView.setScaleX(1f);
+                bubbleView.setScaleY(1f);
+                bubbleView.setAlpha(1f);
+            }
+            if (isExpanded && isRecordingActive) {
+                mainHandler.removeCallbacks(timerRunnable);
+                mainHandler.post(timerRunnable);
+            }
         }
         if (isShowing) return;
         
@@ -104,15 +123,18 @@ public class FloatingController {
                 PixelFormat.TRANSLUCENT
             );
             
-            // Restore saved position or default to the right side
+            // Restore saved position or default to the physical right side (LEFT/RIGHT avoids RTL flip)
             android.content.SharedPreferences prefs = context.getSharedPreferences("floating_bubble_prefs", Context.MODE_PRIVATE);
             boolean hasSaved = prefs.getBoolean("bubble_has_saved", false);
             if (hasSaved) {
-                params.gravity = prefs.getInt("bubble_gravity", Gravity.TOP | Gravity.START);
+                int savedGravity = prefs.getInt("bubble_gravity", Gravity.TOP | Gravity.LEFT);
+                int horiz = savedGravity & Gravity.HORIZONTAL_GRAVITY_MASK;
+                boolean isRight = (horiz == Gravity.END || horiz == Gravity.RIGHT);
+                params.gravity = Gravity.TOP | (isRight ? Gravity.RIGHT : Gravity.LEFT);
                 params.x = clampX(prefs.getInt("bubble_x", 100), bubbleSize);
                 params.y = clampY(prefs.getInt("bubble_y", 500), bubbleSize);
             } else {
-                params.gravity = Gravity.TOP | Gravity.END;
+                params.gravity = Gravity.TOP | Gravity.RIGHT;
                 params.x = 0; // Snap to the right edge
                 params.y = dpToPx(150); // Initial vertical position
             }
@@ -178,7 +200,7 @@ public class FloatingController {
             tvTimer.setTypeface(android.graphics.Typeface.MONOSPACE);
             tvTimer.setText("00:00");
             
-            btnRecord = createMenuButton(new RecIconDrawable(), v -> {
+            btnRecord = createMenuButton(new RecIconDrawable(GlassStyleHelper.isAmoledMonoTheme(context)), v -> {
                 collapse();
                 try {
                     Intent intent = new Intent(context, RequestCaptureActivity.class);
@@ -208,33 +230,35 @@ public class FloatingController {
                 if (rootLayout != null) {
                     rootLayout.setVisibility(View.GONE);
                 }
-                new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(() -> {
+                mainHandler.postDelayed(() -> {
+                    if (isDismissed || rootLayout == null) return;
                     service.takeScreenshot(() -> {
-                        new android.os.Handler(android.os.Looper.getMainLooper()).post(() -> {
-                            if (rootLayout != null) {
-                                rootLayout.setVisibility(View.VISIBLE);
-                                bubbleView.setScaleX(0.5f);
-                                bubbleView.setScaleY(0.5f);
-                                bubbleView.setAlpha(0f);
-                                bubbleView.animate()
-                                    .scaleX(1f)
-                                    .scaleY(1f)
-                                    .alpha(1f)
-                                    .setDuration(150)
-                                    .start();
-                            }
+                        mainHandler.post(() -> {
+                            if (isDismissed || isHidden || !isShowing || rootLayout == null || bubbleView == null) return;
+                            rootLayout.setVisibility(View.VISIBLE);
+                            bubbleView.animate().cancel();
+                            bubbleView.setScaleX(0.5f);
+                            bubbleView.setScaleY(0.5f);
+                            bubbleView.setAlpha(0f);
+                            bubbleView.animate()
+                                .scaleX(1f)
+                                .scaleY(1f)
+                                .alpha(1f)
+                                .setDuration(150)
+                                .withEndAction(null)
+                                .start();
                         });
                     });
                 }, 250);
             });
             
-            btnMic = createMenuButton(new MicIconDrawable(service.isMicMuted()), v -> {
+            btnMic = createMenuButton(null, v -> {
                 RecorderAccessibilityService accessService = RecorderAccessibilityService.getInstance();
                 if (accessService != null) {
                     // Accessibility service active — toggle mic normally
                     boolean nextMuted = !service.isMicMuted();
                     service.setMicMuted(nextMuted);
-                    ((ImageView) v).setImageDrawable(new MicIconDrawable(nextMuted));
+                    updateMicButtonAppearance(nextMuted);
                 } else {
                     // Accessibility service not enabled — guide user to enable it
                     android.widget.Toast.makeText(context,
@@ -251,24 +275,28 @@ public class FloatingController {
                 }
             });
             
-            ImageView btnBrush = createMenuButton(new BrushController.BrushIconDrawable(), v -> {
+            btnBrush = createMenuButton(new BrushController.BrushIconDrawable(), v -> {
                 if (isExpanded) {
                     dismissFacecamPopup();
-                    timerHandler.removeCallbacks(timerRunnable);
+                    mainHandler.removeCallbacks(timerRunnable);
                     isExpanded = false;
                     menuView.setVisibility(View.GONE);
                 }
-                hide();
+                hideTemporarilyForOverlay();
                 if (brushController == null) {
                     brushController = new BrushController(context, () -> {
-                        new android.os.Handler(android.os.Looper.getMainLooper()).post(() -> {
-                            if (bubbleView != null) {
+                        mainHandler.post(() -> {
+                            if (isDismissed) return;
+                            brushController = null;
+                            if (bubbleView != null && !isExpanded) {
                                 bubbleView.setVisibility(View.VISIBLE);
                                 bubbleView.setScaleX(1f);
                                 bubbleView.setScaleY(1f);
                                 bubbleView.setAlpha(1f);
                             }
-                            show();
+                            if (!isHidden) {
+                                show();
+                            }
                         });
                     });
                     brushController.setCameraTouchDelegate(new DrawingOverlayView.CameraTouchDelegate() {
@@ -293,16 +321,23 @@ public class FloatingController {
                         }
                     });
                 }
-                brushController.show();
+                if (!brushController.show()) {
+                    brushController = null;
+                    if (bubbleView != null) {
+                        bubbleView.setVisibility(View.VISIBLE);
+                        bubbleView.setScaleX(1f);
+                        bubbleView.setScaleY(1f);
+                        bubbleView.setAlpha(1f);
+                    }
+                    show();
+                }
             });
 
-            ImageView btnCollapse = createMenuButton(new CloseIconDrawable(), v -> {
+            btnCollapse = createMenuButton(new CloseIconDrawable(), v -> {
                 collapse();
             });
             
-            boolean initialCamActive = CameraOverlayController.isOverlayShowing() ||
-                    new SettingsManager(context).isCameraOverlayEnabled();
-            btnCamera = createMenuButton(new CameraIconDrawable(initialCamActive, accentColor), v -> {
+            btnCamera = createMenuButton(null, v -> {
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M &&
                     context.checkSelfPermission(android.Manifest.permission.CAMERA) != android.content.pm.PackageManager.PERMISSION_GRANTED) {
                     try {
@@ -321,17 +356,15 @@ public class FloatingController {
 
                 if (cameraController.isShowing()) {
                     cameraController.dismiss();
-                    ((ImageView) v).setImageDrawable(new CameraIconDrawable(false, getAccentColor()));
-                    v.setBackground(GlassStyleHelper.createOverlayPillDrawable(context, 19f, getAccentColor(), false));
                 } else {
                     cameraController.show();
-                    ((ImageView) v).setImageDrawable(new CameraIconDrawable(true, getAccentColor()));
-                    v.setBackground(GlassStyleHelper.createOverlayPillDrawable(context, 19f, getAccentColor(), true));
                 }
                 new SettingsManager(context).setCameraOverlayEnabled(cameraController.isShowing());
+                updateCameraButtonAppearance();
                 ControlCenterWidgetProvider.updateAllWidgets(context);
             });
-            btnCamera.setBackground(GlassStyleHelper.createOverlayPillDrawable(context, 19f, accentColor, initialCamActive));
+            updateCameraButtonAppearance();
+            updateMicButtonAppearance(service.isMicMuted());
 
             btnCamera.setOnLongClickListener(v -> {
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M &&
@@ -350,9 +383,8 @@ public class FloatingController {
                 }
                 if (!cameraController.isShowing()) {
                     cameraController.show();
-                    btnCamera.setImageDrawable(new CameraIconDrawable(true, getAccentColor()));
-                    btnCamera.setBackground(GlassStyleHelper.createOverlayPillDrawable(context, 19f, getAccentColor(), true));
                     new SettingsManager(context).setCameraOverlayEnabled(true);
+                    updateCameraButtonAppearance();
                     ControlCenterWidgetProvider.updateAllWidgets(context);
                 }
                 showFacecamPopup();
@@ -395,13 +427,13 @@ public class FloatingController {
                 public boolean onTouch(View v, MotionEvent event) {
                     switch (event.getAction()) {
                         case MotionEvent.ACTION_DOWN:
-                            // Convert back to START-relative coordinates if currently END-aligned
-                            if (params.gravity == (Gravity.TOP | Gravity.END)) {
+                            // Convert back to LEFT-relative coordinates if currently RIGHT-aligned
+                            if ((params.gravity & Gravity.HORIZONTAL_GRAVITY_MASK) == Gravity.RIGHT) {
                                 Point screenSize = getScreenSize();
                                 params.x = screenSize.x - params.x - bubbleSize;
-                                params.gravity = Gravity.TOP | Gravity.START;
-                                windowManager.updateViewLayout(rootLayout, params);
-                              }
+                                params.gravity = Gravity.TOP | Gravity.LEFT;
+                                safeUpdateRootLayout();
+                            }
                             initialX = params.x;
                             initialY = params.y;
                             initialTouchX = event.getRawX();
@@ -414,7 +446,7 @@ public class FloatingController {
                             int targetY = initialY + (int) (event.getRawY() - initialTouchY);
                             params.x = clampX(targetX, bubbleSize);
                             params.y = clampY(targetY, bubbleSize);
-                            windowManager.updateViewLayout(rootLayout, params);
+                            safeUpdateRootLayout();
                             return true;
                             
                         case MotionEvent.ACTION_UP:
@@ -427,12 +459,12 @@ public class FloatingController {
                             boolean isRightHalf = (params.x + bubbleSize / 2) > (screenSize.x / 2);
                             
                             if (isRightHalf) {
-                                params.gravity = Gravity.TOP | Gravity.END;
+                                params.gravity = Gravity.TOP | Gravity.RIGHT;
                                 params.x = screenSize.x - params.x - bubbleSize;
                             } else {
-                                params.gravity = Gravity.TOP | Gravity.START;
+                                params.gravity = Gravity.TOP | Gravity.LEFT;
                             }
-                            windowManager.updateViewLayout(rootLayout, params);
+                            safeUpdateRootLayout();
                             
                             // Persist bubble coordinates and gravity
                             context.getSharedPreferences("floating_bubble_prefs", Context.MODE_PRIVATE)
@@ -462,13 +494,50 @@ public class FloatingController {
             windowManager.addView(rootLayout, params);
         } catch (Exception e) {
             android.util.Log.e("FloatingController", "Overlay window rejected by the system", e);
+            clearViewReferences();
+            isShowing = false;
             return;
         }
         isShowing = true;
         syncModeViews();
         if (isExpanded && isRecordingActive) {
-            timerHandler.post(timerRunnable);
+            mainHandler.removeCallbacks(timerRunnable);
+            mainHandler.post(timerRunnable);
         }
+    }
+
+    private void safeUpdateRootLayout() {
+        if (rootLayout != null && params != null && rootLayout.isAttachedToWindow()) {
+            try {
+                windowManager.updateViewLayout(rootLayout, params);
+            } catch (Exception ignored) {}
+        }
+    }
+
+    private void clearViewReferences() {
+        if (bubbleView != null) {
+            bubbleView.animate().cancel();
+            bubbleView.setOnTouchListener(null);
+            bubbleView = null;
+        }
+        if (menuView != null) {
+            menuView.animate().cancel();
+            menuView = null;
+        }
+        if (rootLayout != null) {
+            rootLayout.setOnTouchListener(null);
+            rootLayout = null;
+        }
+        tvTimer = null;
+        btnRecord = null;
+        btnMic = null;
+        btnPause = null;
+        btnStop = null;
+        btnScreenshot = null;
+        btnCamera = null;
+        btnBrush = null;
+        btnCollapse = null;
+        params = null;
     }
     
     private ImageView createMenuButton(Drawable iconDrawable, View.OnClickListener listener) {
@@ -518,7 +587,7 @@ public class FloatingController {
         if (btnMic != null) {
             btnMic.setVisibility(showMic ? View.VISIBLE : View.GONE);
             if (showMic) {
-                btnMic.setImageDrawable(new MicIconDrawable(service.isMicMuted()));
+                updateMicButtonAppearance(service.isMicMuted());
             }
         }
         if (btnScreenshot != null) {
@@ -528,58 +597,55 @@ public class FloatingController {
 
     public void setRecordingState(boolean recording) {
         this.isRecordingActive = recording;
-        new android.os.Handler(android.os.Looper.getMainLooper()).post(() -> {
+        mainHandler.post(() -> {
+            if (isDismissed || rootLayout == null) return;
             if (!recording && tvTimer != null) {
                 tvTimer.setText("00:00");
             }
             syncModeViews();
             if (isExpanded) {
-                if (recording) {
-                    timerHandler.removeCallbacks(timerRunnable);
-                    timerHandler.post(timerRunnable);
+                if (recording && rootLayout.getVisibility() == View.VISIBLE) {
+                    mainHandler.removeCallbacks(timerRunnable);
+                    mainHandler.post(timerRunnable);
                 } else {
-                    timerHandler.removeCallbacks(timerRunnable);
+                    mainHandler.removeCallbacks(timerRunnable);
                 }
-                if (rootLayout != null && isShowing) {
+                if (isShowing) {
                     int[] menuSize = getMeasuredMenuSize();
                     params.x = clampX(params.x, menuSize[0]);
                     params.y = clampY(params.y, menuSize[1]);
-                    windowManager.updateViewLayout(rootLayout, params);
+                    safeUpdateRootLayout();
                 }
             }
         });
     }
 
     private void expand() {
-        if (isExpanded) return;
+        if (isDismissed || !isShowing || isExpanded || bubbleView == null || menuView == null) return;
 
-        int accent = getAccentColor();
-        if (menuView != null) {
-            menuView.setOrientation(LinearLayout.HORIZONTAL);
-            menuView.setGravity(Gravity.CENTER_VERTICAL);
-            menuView.setBackground(GlassStyleHelper.createOverlayGlassDrawable(context, 28f, accent, false));
-            menuView.setPadding(dpToPx(8), dpToPx(6), dpToPx(8), dpToPx(6));
-        }
-        if (tvTimer != null) {
-            tvTimer.setBackground(GlassStyleHelper.createOverlayPillDrawable(context, 14f, accent, false));
-        }
+        applyOverlayChrome();
+        menuView.setOrientation(LinearLayout.HORIZONTAL);
+        menuView.setGravity(Gravity.CENTER_VERTICAL);
+        menuView.setPadding(dpToPx(8), dpToPx(6), dpToPx(8), dpToPx(6));
 
         syncModeViews();
 
-        if (btnCamera != null) {
-            boolean isCamActive = CameraOverlayController.isOverlayShowing() ||
-                    (cameraController != null && cameraController.isShowing()) ||
-                    new SettingsManager(context).isCameraOverlayEnabled();
-            btnCamera.setImageDrawable(new CameraIconDrawable(isCamActive, accent));
-            btnCamera.setBackground(GlassStyleHelper.createOverlayPillDrawable(context, 19f, accent, isCamActive));
-        }
-
         int[] menuSize = getMeasuredMenuSize();
-        // Adjust coordinate so the expanded menu stays completely on screen
-        params.x = clampX(params.x, menuSize[0]);
+        // Convert RIGHT-aligned x to LEFT-relative before clamping expanded menu width
+        Point screenSize = getScreenSize();
+        boolean wasRight = (params.gravity & Gravity.HORIZONTAL_GRAVITY_MASK) == Gravity.RIGHT;
+        int leftRelativeX = wasRight ? (screenSize.x - params.x - bubbleSize) : params.x;
+        int clampedLeftX = clampX(leftRelativeX, menuSize[0]);
+        params.x = wasRight ? Math.max(0, screenSize.x - clampedLeftX - menuSize[0]) : clampedLeftX;
         params.y = clampY(params.y, menuSize[1]);
         
         isExpanded = true;
+        bubbleView.animate().cancel();
+        menuView.animate().cancel();
+        bubbleView.setVisibility(View.VISIBLE);
+        bubbleView.setScaleX(1f);
+        bubbleView.setScaleY(1f);
+        bubbleView.setAlpha(1f);
         
         // Animate bubbleView shrinking and fading out
         bubbleView.animate()
@@ -588,7 +654,11 @@ public class FloatingController {
             .alpha(0f)
             .setDuration(120)
             .withEndAction(() -> {
+                if (isDismissed || !isShowing || !isExpanded || bubbleView == null || menuView == null) return;
                 bubbleView.setVisibility(View.GONE);
+                bubbleView.setScaleX(1f);
+                bubbleView.setScaleY(1f);
+                bubbleView.setAlpha(1f);
                 
                 // Animate menuView expanding and fading in
                 menuView.setVisibility(View.VISIBLE);
@@ -600,27 +670,33 @@ public class FloatingController {
                     .scaleY(1f)
                     .alpha(1f)
                     .setDuration(150)
+                    .withEndAction(null)
                     .start();
             })
             .start();
             
-        windowManager.updateViewLayout(rootLayout, params);
+        safeUpdateRootLayout();
         
         if (isRecordingActive) {
-            timerHandler.post(timerRunnable);
+            mainHandler.removeCallbacks(timerRunnable);
+            mainHandler.post(timerRunnable);
         }
     }
     
     public void collapse() {
-        if (!isExpanded) return;
+        if (isDismissed || !isShowing || !isExpanded || bubbleView == null || menuView == null) return;
         
         dismissFacecamPopup();
         // Stop duration timer updates
-        timerHandler.removeCallbacks(timerRunnable);
+        mainHandler.removeCallbacks(timerRunnable);
         isExpanded = false;
-        if (bubbleView != null) {
-            bubbleView.setBackground(GlassStyleHelper.createOverlayGlassDrawable(context, BUBBLE_RADIUS_DP, getAccentColor(), true));
-        }
+        bubbleView.setBackground(GlassStyleHelper.createOverlayGlassDrawable(context, BUBBLE_RADIUS_DP, getAccentColor(), true));
+        bubbleView.animate().cancel();
+        menuView.animate().cancel();
+        menuView.setVisibility(View.VISIBLE);
+        menuView.setScaleX(1f);
+        menuView.setScaleY(1f);
+        menuView.setAlpha(1f);
         
         // Animate menuView shrinking and fading out
         menuView.animate()
@@ -629,7 +705,11 @@ public class FloatingController {
             .alpha(0f)
             .setDuration(120)
             .withEndAction(() -> {
+                if (isDismissed || !isShowing || isExpanded || bubbleView == null || menuView == null) return;
                 menuView.setVisibility(View.GONE);
+                menuView.setScaleX(1f);
+                menuView.setScaleY(1f);
+                menuView.setAlpha(1f);
                 
                 // Animate bubbleView expanding and fading in
                 bubbleView.setVisibility(View.VISIBLE);
@@ -641,20 +721,36 @@ public class FloatingController {
                     .scaleY(1f)
                     .alpha(1f)
                     .setDuration(150)
+                    .withEndAction(null)
                     .start();
             })
             .start();
             
-        windowManager.updateViewLayout(rootLayout, params);
+        safeUpdateRootLayout();
     }
     
-    public void dismiss() {
-        dismissFacecamPopup();
-        timerHandler.removeCallbacks(timerRunnable);
+    /**
+     * Dismisses any active Brush overlay without triggering the async restore callback,
+     * keeping the bubble view ready when transitioning back to Standby.
+     */
+    public void dismissBrushQuietly() {
         if (brushController != null) {
-            brushController.dismiss();
+            brushController.dismissQuietly();
             brushController = null;
         }
+        if (!isDismissed && bubbleView != null && !isExpanded) {
+            bubbleView.setVisibility(View.VISIBLE);
+            bubbleView.setScaleX(1f);
+            bubbleView.setScaleY(1f);
+            bubbleView.setAlpha(1f);
+        }
+    }
+
+    public void dismiss() {
+        isDismissed = true;
+        dismissFacecamPopup();
+        mainHandler.removeCallbacksAndMessages(null);
+        dismissBrushQuietly();
         if (cameraController != null) {
             cameraController.dismiss();
             cameraController = null;
@@ -665,44 +761,121 @@ public class FloatingController {
                     windowManager.removeViewImmediate(rootLayout);
                 }
             } catch (Exception ignored) {}
-            rootLayout = null;
-            isShowing = false;
         }
+        clearViewReferences();
+        isShowing = false;
+        isExpanded = false;
     }
 
     public void hide() {
+        isHidden = true;
+        hideTemporarilyForOverlay();
+    }
+
+    /** Hides the bubble window without marking it user-hidden (used while Brush is open). */
+    private void hideTemporarilyForOverlay() {
+        dismissFacecamPopup();
+        mainHandler.removeCallbacks(timerRunnable);
         if (rootLayout != null) {
             rootLayout.setVisibility(View.GONE);
         }
     }
 
     public void updatePauseState(boolean isPaused) {
-        if (btnPause != null) {
-            new android.os.Handler(android.os.Looper.getMainLooper()).post(() -> {
+        mainHandler.post(() -> {
+            if (!isDismissed && btnPause != null) {
                 btnPause.setImageDrawable(new PauseIconDrawable(isPaused));
-            });
-        }
+            }
+        });
     }
 
     public void updateMicState() {
-        if (btnMic != null) {
-            new android.os.Handler(android.os.Looper.getMainLooper()).post(() -> {
-                btnMic.setImageDrawable(new MicIconDrawable(service.isMicMuted()));
-            });
-        }
+        mainHandler.post(() -> {
+            if (!isDismissed && btnMic != null) {
+                updateMicButtonAppearance(service.isMicMuted());
+            }
+        });
     }
 
     public void updateCameraState() {
-        if (btnCamera != null) {
-            new android.os.Handler(android.os.Looper.getMainLooper()).post(() -> {
-                boolean isCamActive = CameraOverlayController.isOverlayShowing() ||
-                        (cameraController != null && cameraController.isShowing()) ||
-                        new SettingsManager(context).isCameraOverlayEnabled();
-                int accent = getAccentColor();
-                btnCamera.setImageDrawable(new CameraIconDrawable(isCamActive, accent));
-                btnCamera.setBackground(GlassStyleHelper.createOverlayPillDrawable(context, 19f, accent, isCamActive));
-            });
+        mainHandler.post(() -> {
+            if (isDismissed || btnCamera == null) return;
+            updateCameraButtonAppearance();
+        });
+    }
+
+    public void refreshTheme() {
+        mainHandler.post(() -> {
+            if (isDismissed) return;
+            applyOverlayChrome();
+        });
+    }
+
+    private void applyOverlayChrome() {
+        int accent = getAccentColor();
+        boolean amoledMono = GlassStyleHelper.isAmoledMonoTheme(context);
+        if (bubbleView != null) {
+            bubbleView.setBackground(GlassStyleHelper.createOverlayGlassDrawable(
+                    context, BUBBLE_RADIUS_DP, accent, true));
         }
+        if (menuView != null) {
+            menuView.setBackground(GlassStyleHelper.createOverlayGlassDrawable(
+                    context, 28f, accent, false));
+        }
+        if (tvTimer != null) {
+            tvTimer.setBackground(GlassStyleHelper.createOverlayPillDrawable(
+                    context, 14f, accent, false));
+        }
+        if (btnRecord != null) {
+            btnRecord.setImageDrawable(new RecIconDrawable(amoledMono));
+            btnRecord.setBackground(GlassStyleHelper.createOverlayPillDrawable(
+                    context, 19f, accent, false));
+        }
+        if (btnPause != null) {
+            btnPause.setBackground(GlassStyleHelper.createOverlayPillDrawable(
+                    context, 19f, accent, false));
+        }
+        if (btnStop != null) {
+            btnStop.setBackground(GlassStyleHelper.createOverlayPillDrawable(
+                    context, 19f, accent, false));
+        }
+        if (btnScreenshot != null) {
+            btnScreenshot.setBackground(GlassStyleHelper.createOverlayPillDrawable(
+                    context, 19f, accent, false));
+        }
+        if (btnBrush != null) {
+            btnBrush.setBackground(GlassStyleHelper.createOverlayPillDrawable(
+                    context, 19f, accent, false));
+        }
+        if (btnCollapse != null) {
+            btnCollapse.setBackground(GlassStyleHelper.createOverlayPillDrawable(
+                    context, 19f, accent, false));
+        }
+        updateMicButtonAppearance(service.isMicMuted());
+        updateCameraButtonAppearance();
+        if (brushController != null) {
+            brushController.refreshTheme();
+        }
+    }
+
+    private void updateMicButtonAppearance(boolean muted) {
+        if (btnMic == null) return;
+        boolean amoledMono = GlassStyleHelper.isAmoledMonoTheme(context);
+        btnMic.setImageDrawable(new MicIconDrawable(muted, amoledMono));
+        btnMic.setBackground(GlassStyleHelper.createOverlayPillDrawable(
+                context, 19f, getAccentColor(), amoledMono && !muted));
+    }
+
+    private void updateCameraButtonAppearance() {
+        if (btnCamera == null) return;
+        boolean isCamActive = CameraOverlayController.isOverlayShowing() ||
+                (cameraController != null && cameraController.isShowing()) ||
+                new SettingsManager(context).isCameraOverlayEnabled();
+        int accent = getAccentColor();
+        boolean amoledMono = GlassStyleHelper.isAmoledMonoTheme(context);
+        btnCamera.setImageDrawable(new CameraIconDrawable(isCamActive, accent, amoledMono));
+        btnCamera.setBackground(GlassStyleHelper.createOverlayPillDrawable(
+                context, 19f, accent, isCamActive));
     }
     
     private Point getScreenSize() {
@@ -737,6 +910,7 @@ public class FloatingController {
         public void draw(Canvas canvas) {
             int w = getBounds().width();
             int h = getBounds().height();
+            paint.setStyle(Paint.Style.STROKE);
             if (w <= 0 || h <= 0) return;
             
             float radius = Math.min(w, h) / 2f - 4f;
@@ -775,6 +949,7 @@ public class FloatingController {
 
     private static class PauseIconDrawable extends Drawable {
         private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final Path playPath = new Path();
         private final boolean isPlay;
 
         public PauseIconDrawable(boolean isPlay) {
@@ -786,15 +961,16 @@ public class FloatingController {
         public void draw(Canvas canvas) {
             int w = getBounds().width();
             int h = getBounds().height();
+            paint.setStyle(Paint.Style.STROKE);
             
             if (isPlay) {
-                Path path = new Path();
-                path.moveTo(w * 0.35f, h * 0.25f);
-                path.lineTo(w * 0.75f, h * 0.5f);
-                path.lineTo(w * 0.35f, h * 0.75f);
-                path.close();
+                playPath.rewind();
+                playPath.moveTo(w * 0.35f, h * 0.25f);
+                playPath.lineTo(w * 0.75f, h * 0.5f);
+                playPath.lineTo(w * 0.35f, h * 0.75f);
+                playPath.close();
                 paint.setStyle(Paint.Style.FILL);
-                canvas.drawPath(path, paint);
+                canvas.drawPath(playPath, paint);
             } else {
                 paint.setStyle(Paint.Style.FILL);
                 canvas.drawRect(w * 0.3f, h * 0.25f, w * 0.42f, h * 0.75f, paint);
@@ -809,11 +985,17 @@ public class FloatingController {
 
     private static class RecIconDrawable extends Drawable {
         private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final boolean amoledMono;
+
+        public RecIconDrawable(boolean amoledMono) {
+            this.amoledMono = amoledMono;
+        }
 
         @Override
         public void draw(Canvas canvas) {
             int w = getBounds().width();
             int h = getBounds().height();
+            paint.setStyle(Paint.Style.STROKE);
             float cx = w / 2f;
             float cy = h / 2f;
             paint.setColor(Color.WHITE);
@@ -821,7 +1003,7 @@ public class FloatingController {
             paint.setStrokeWidth(3.5f);
             canvas.drawCircle(cx, cy, Math.min(w, h) * 0.30f, paint);
 
-            paint.setColor(Color.parseColor("#EF4444"));
+            paint.setColor(amoledMono ? Color.WHITE : Color.parseColor("#EF4444"));
             paint.setStyle(Paint.Style.FILL);
             canvas.drawCircle(cx, cy, Math.min(w, h) * 0.18f, paint);
         }
@@ -842,6 +1024,7 @@ public class FloatingController {
         public void draw(Canvas canvas) {
             int w = getBounds().width();
             int h = getBounds().height();
+            paint.setStyle(Paint.Style.STROKE);
             paint.setStyle(Paint.Style.FILL);
             canvas.drawRect(w * 0.3f, h * 0.3f, w * 0.7f, h * 0.7f, paint);
         }
@@ -865,6 +1048,7 @@ public class FloatingController {
         public void draw(Canvas canvas) {
             int w = getBounds().width();
             int h = getBounds().height();
+            paint.setStyle(Paint.Style.STROKE);
             canvas.drawLine(w * 0.35f, h * 0.35f, w * 0.65f, h * 0.65f, paint);
             canvas.drawLine(w * 0.65f, h * 0.35f, w * 0.35f, h * 0.65f, paint);
         }
@@ -888,6 +1072,7 @@ public class FloatingController {
         public void draw(Canvas canvas) {
             int w = getBounds().width();
             int h = getBounds().height();
+            paint.setStyle(Paint.Style.STROKE);
             
             float left = w * 0.25f;
             float right = w * 0.75f;
@@ -923,19 +1108,25 @@ public class FloatingController {
 
     private static class MicIconDrawable extends Drawable {
         private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final RectF uStandOval = new RectF();
         private final boolean isMuted;
+        private final boolean amoledMono;
 
-        public MicIconDrawable(boolean isMuted) {
+        public MicIconDrawable(boolean isMuted, boolean amoledMono) {
             this.isMuted = isMuted;
+            this.amoledMono = amoledMono;
         }
 
         @Override
         public void draw(Canvas canvas) {
             int w = getBounds().width();
             int h = getBounds().height();
+            paint.setStyle(Paint.Style.STROKE);
             
             paint.setStyle(Paint.Style.FILL);
-            if (!isMuted) {
+            if (amoledMono) {
+                paint.setColor(isMuted ? Color.argb(135, 255, 255, 255) : Color.WHITE);
+            } else if (!isMuted) {
                 paint.setColor(Color.RED);
             } else {
                 paint.setColor(Color.WHITE);
@@ -958,12 +1149,17 @@ public class FloatingController {
             float uTop = h * 0.42f;
             float uBottom = h * 0.64f;
             
-            android.graphics.RectF oval = new android.graphics.RectF(uLeft, uTop, uRight, uBottom);
-            canvas.drawArc(oval, 0, 180, false, paint);
+            uStandOval.set(uLeft, uTop, uRight, uBottom);
+            canvas.drawArc(uStandOval, 0, 180, false, paint);
             
             // 3. Stand stem & base plate
             canvas.drawLine(w * 0.5f, uBottom, w * 0.5f, h * 0.78f, paint);
             canvas.drawLine(w * 0.38f, h * 0.78f, w * 0.62f, h * 0.78f, paint);
+
+            if (amoledMono && isMuted) {
+                paint.setColor(Color.WHITE);
+                canvas.drawLine(w * 0.24f, h * 0.78f, w * 0.76f, h * 0.22f, paint);
+            }
         }
 
         @Override public void setAlpha(int alpha) {}
@@ -1080,19 +1276,21 @@ public class FloatingController {
         int[] menuSize = getMeasuredMenuSize();
         int menuWidth = (menuView != null && menuView.getWidth() > 0) ? menuView.getWidth() : menuSize[0];
         int menuHeight = (menuView != null && menuView.getHeight() > 0) ? menuView.getHeight() : menuSize[1];
+        Point screenSize = getScreenSize();
+        boolean isRightAligned = (params.gravity & Gravity.HORIZONTAL_GRAVITY_MASK) == Gravity.RIGHT;
+        int menuLeftX = isRightAligned ? (screenSize.x - params.x - menuWidth) : params.x;
 
         // Center popup horizontally relative to the floating menu
-        int menuCenterX = params.x + (menuWidth / 2);
+        int menuCenterX = menuLeftX + (menuWidth / 2);
         int popupX = menuCenterX - (popupWidth / 2);
 
         // Position popup DOWN below the floating menu
         int popupY = params.y + menuHeight + dpToPx(8);
-        Point screenSize = getScreenSize();
         if (popupY + popupHeight > screenSize.y && params.y - popupHeight - dpToPx(8) >= 0) {
             popupY = params.y - popupHeight - dpToPx(8);
         }
 
-        popupParams.gravity = Gravity.TOP | Gravity.START;
+        popupParams.gravity = Gravity.TOP | Gravity.LEFT;
         popupParams.x = clampX(popupX, popupWidth);
         popupParams.y = clampY(popupY, popupHeight);
 
@@ -1109,11 +1307,14 @@ public class FloatingController {
             windowManager.addView(cameraPopupView, popupParams);
         } catch (Exception e) {
             android.util.Log.e("FloatingController", "Failed to show camera popup", e);
+            cameraPopupView.setOnTouchListener(null);
+            cameraPopupView = null;
         }
     }
 
     private void dismissFacecamPopup() {
         if (cameraPopupView != null) {
+            cameraPopupView.setOnTouchListener(null);
             try {
                 if (cameraPopupView.isAttachedToWindow()) {
                     windowManager.removeViewImmediate(cameraPopupView);
@@ -1144,37 +1345,34 @@ public class FloatingController {
 
     private static class CameraIconDrawable extends Drawable {
         private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final RectF bumpRect = new RectF();
+        private final RectF bodyRect = new RectF();
         private final boolean isActive;
         private final int accentColor;
+        private final boolean amoledMono;
 
-        public CameraIconDrawable(boolean isActive, int accentColor) {
+        public CameraIconDrawable(boolean isActive, int accentColor, boolean amoledMono) {
             this.isActive = isActive;
             this.accentColor = accentColor;
+            this.amoledMono = amoledMono;
         }
 
         @Override
         public void draw(Canvas canvas) {
             int w = getBounds().width();
             int h = getBounds().height();
+            paint.setStyle(Paint.Style.STROKE);
             if (w <= 0 || h <= 0) return;
 
-            paint.setColor(isActive ? accentColor : Color.WHITE);
+            paint.setColor(isActive ? accentColor : (amoledMono ? Color.argb(155, 255, 255, 255) : Color.WHITE));
 
             // Camera top viewfinder bump
-            float bumpLeft = w * 0.38f;
-            float bumpTop = h * 0.22f;
-            float bumpRight = w * 0.62f;
-            float bumpBottom = h * 0.32f;
-            RectF bumpRect = new RectF(bumpLeft, bumpTop, bumpRight, bumpBottom);
+            bumpRect.set(w * 0.38f, h * 0.22f, w * 0.62f, h * 0.32f);
             paint.setStyle(Paint.Style.FILL);
             canvas.drawRoundRect(bumpRect, 4f, 4f, paint);
 
             // Camera main body
-            float bodyLeft = w * 0.18f;
-            float bodyTop = h * 0.30f;
-            float bodyRight = w * 0.82f;
-            float bodyBottom = h * 0.78f;
-            RectF bodyRect = new RectF(bodyLeft, bodyTop, bodyRight, bodyBottom);
+            bodyRect.set(w * 0.18f, h * 0.30f, w * 0.82f, h * 0.78f);
             paint.setStyle(Paint.Style.STROKE);
             paint.setStrokeWidth(3.5f);
             canvas.drawRoundRect(bodyRect, 8f, 8f, paint);

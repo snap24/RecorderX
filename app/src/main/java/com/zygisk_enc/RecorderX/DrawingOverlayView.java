@@ -12,6 +12,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class DrawingOverlayView extends View {
+    private static final int MAX_DRAWN_ITEMS = 100;
+
     public enum Mode {
         FREEHAND, RECTANGLE, CIRCLE, ARROW, LINE, MOVE, PASSTHROUGH
     }
@@ -22,14 +24,19 @@ public class DrawingOverlayView extends View {
 
     private final Paint paint = new Paint();
     private final List<DrawnItem> drawnItems = new ArrayList<>();
+    private final int[] drawLocation = new int[2];
+    private final RectF previewOvalRect = new RectF();
     
     private Path currentPath;
     private float startX, startY;
     private float currentX, currentY;
+    private float lastMoveX, lastMoveY;
+    private boolean hasMovedDuringStroke = false;
     private boolean isDrawing = false;
 
     private DrawnItem selectedItem = null;
     private float lastTouchX, lastTouchY;
+    private int hiddenFromIndex = Integer.MAX_VALUE;
 
     public interface OnDrawingTouchListener {
         void onDrawingStarted();
@@ -51,6 +58,7 @@ public class DrawingOverlayView extends View {
 
     public void setCameraTouchDelegate(CameraTouchDelegate delegate) {
         this.cameraTouchDelegate = delegate;
+        this.isInteractingWithCamera = false;
     }
 
     public DrawingOverlayView(Context context) {
@@ -63,6 +71,12 @@ public class DrawingOverlayView extends View {
     public void setMode(Mode mode) {
         this.currentMode = mode;
         this.selectedItem = null;
+        this.isInteractingWithCamera = false;
+    }
+
+    public void setHiddenFromIndex(int index) {
+        this.hiddenFromIndex = index;
+        invalidate();
     }
 
     public Mode getMode() {
@@ -100,16 +114,16 @@ public class DrawingOverlayView extends View {
         
         int saveCount = canvas.save();
         if (cameraTouchDelegate != null && cameraTouchDelegate.isCameraShowing()) {
-            int[] drawLoc = new int[2];
-            getLocationOnScreen(drawLoc);
-            Path clipPath = cameraTouchDelegate.getCameraClipPath(drawLoc[0], drawLoc[1]);
+            getLocationOnScreen(drawLocation);
+            Path clipPath = cameraTouchDelegate.getCameraClipPath(drawLocation[0], drawLocation[1]);
             if (clipPath != null) {
                 canvas.clipOutPath(clipPath);
             }
         }
 
-        for (DrawnItem item : drawnItems) {
-            item.draw(canvas, paint);
+        int limit = Math.min(drawnItems.size(), hiddenFromIndex);
+        for (int i = 0; i < limit; i++) {
+            drawnItems.get(i).draw(canvas, paint);
         }
 
         if (isDrawing && currentMode != Mode.MOVE && currentMode != Mode.PASSTHROUGH) {
@@ -131,10 +145,11 @@ public class DrawingOverlayView extends View {
                     );
                     break;
                 case CIRCLE:
-                    canvas.drawOval(new RectF(
+                    previewOvalRect.set(
                         Math.min(startX, currentX), Math.min(startY, currentY),
                         Math.max(startX, currentX), Math.max(startY, currentY)
-                    ), paint);
+                    );
+                    canvas.drawOval(previewOvalRect, paint);
                     break;
                 case LINE:
                     canvas.drawLine(startX, startY, currentX, currentY, paint);
@@ -200,7 +215,7 @@ public class DrawingOverlayView extends View {
         }
 
         if (currentMode == Mode.MOVE) {
-            switch (event.getAction()) {
+            switch (action) {
                 case MotionEvent.ACTION_DOWN:
                     selectedItem = null;
                     for (int i = drawnItems.size() - 1; i >= 0; i--) {
@@ -234,13 +249,16 @@ public class DrawingOverlayView extends View {
             return super.onTouchEvent(event);
         }
 
-        switch (event.getAction()) {
+        switch (action) {
             case MotionEvent.ACTION_DOWN:
                 isDrawing = true;
                 startX = x;
                 startY = y;
                 currentX = x;
                 currentY = y;
+                lastMoveX = x;
+                lastMoveY = y;
+                hasMovedDuringStroke = false;
                 if (currentMode == Mode.FREEHAND) {
                     currentPath = new Path();
                     currentPath.moveTo(x, y);
@@ -251,10 +269,20 @@ public class DrawingOverlayView extends View {
             case MotionEvent.ACTION_MOVE:
                 currentX = x;
                 currentY = y;
-                if (currentMode == Mode.FREEHAND && currentPath != null) {
-                    currentPath.lineTo(x, y);
+                if (currentMode == Mode.FREEHAND) {
+                    if (currentPath != null && Math.hypot(x - lastMoveX, y - lastMoveY) >= 2f) {
+                        currentPath.lineTo(x, y);
+                        lastMoveX = x;
+                        lastMoveY = y;
+                        hasMovedDuringStroke = true;
+                        invalidate();
+                    }
+                } else {
+                    if (Math.hypot(x - startX, y - startY) >= 4f) {
+                        hasMovedDuringStroke = true;
+                    }
+                    invalidate();
                 }
-                invalidate();
                 return true;
 
             case MotionEvent.ACTION_UP:
@@ -265,11 +293,30 @@ public class DrawingOverlayView extends View {
                     invalidate();
                 }
                 return true;
+
+            case MotionEvent.ACTION_CANCEL:
+                if (isDrawing) {
+                    isDrawing = false;
+                    currentPath = null;
+                    hasMovedDuringStroke = false;
+                    invalidate();
+                }
+                return true;
         }
         return super.onTouchEvent(event);
     }
 
+    private void addDrawnItem(DrawnItem item) {
+        while (drawnItems.size() >= MAX_DRAWN_ITEMS) {
+            drawnItems.remove(0);
+        }
+        drawnItems.add(item);
+    }
+
     private void commitShape() {
+        if (!hasMovedDuringStroke) {
+            return;
+        }
         switch (currentMode) {
             case FREEHAND:
                 if (currentPath != null) {
@@ -277,7 +324,7 @@ public class DrawingOverlayView extends View {
                     item.path = currentPath;
                     item.color = brushColor;
                     item.strokeWidth = strokeWidth;
-                    drawnItems.add(item);
+                    addDrawnItem(item);
                 }
                 break;
             case RECTANGLE:
@@ -288,7 +335,7 @@ public class DrawingOverlayView extends View {
                 rect.bottom = Math.max(startY, currentY);
                 rect.color = brushColor;
                 rect.strokeWidth = strokeWidth;
-                drawnItems.add(rect);
+                addDrawnItem(rect);
                 break;
             case CIRCLE:
                 CircleItem circ = new CircleItem();
@@ -298,7 +345,7 @@ public class DrawingOverlayView extends View {
                 circ.bottom = Math.max(startY, currentY);
                 circ.color = brushColor;
                 circ.strokeWidth = strokeWidth;
-                drawnItems.add(circ);
+                addDrawnItem(circ);
                 break;
             case LINE:
                 LineItem line = new LineItem();
@@ -308,7 +355,7 @@ public class DrawingOverlayView extends View {
                 line.y2 = currentY;
                 line.color = brushColor;
                 line.strokeWidth = strokeWidth;
-                drawnItems.add(line);
+                addDrawnItem(line);
                 break;
             case ARROW:
                 ArrowItem arrow = new ArrowItem();
@@ -318,7 +365,7 @@ public class DrawingOverlayView extends View {
                 arrow.y2 = currentY;
                 arrow.color = brushColor;
                 arrow.strokeWidth = strokeWidth;
-                drawnItems.add(arrow);
+                addDrawnItem(arrow);
                 break;
         }
     }
@@ -411,13 +458,15 @@ public class DrawingOverlayView extends View {
         public int color;
         public float strokeWidth;
         private final RectF bounds = new RectF();
+        private final RectF drawRect = new RectF();
 
         @Override
         public void draw(Canvas canvas, Paint paint) {
             paint.setColor(color);
             paint.setStrokeWidth(strokeWidth);
             paint.setStyle(Paint.Style.STROKE);
-            canvas.drawOval(new RectF(left, top, right, bottom), paint);
+            drawRect.set(left, top, right, bottom);
+            canvas.drawOval(drawRect, paint);
         }
 
         @Override

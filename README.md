@@ -4,7 +4,7 @@
   <img src=".github/assets/iconz.png" width="256" height="256" />
   <br>
 
-  [![Latest Version](https://img.shields.io/badge/Version-v3.2.0-FBBF24?style=flat&logo=github&logoColor=white)](https://github.com/snap24/RecorderX/releases)
+  [![Latest Version](https://img.shields.io/badge/Version-v3.2.1-FBBF24?style=flat&logo=github&logoColor=white)](https://github.com/snap24/RecorderX/releases)
   ![Java](https://img.shields.io/badge/Java-21-ED8B00?style=flat&logo=openjdk&logoColor=white)
   ![Android](https://img.shields.io/badge/API-29%2B-3DDC84?style=flat&logo=android&logoColor=white)
   [![License](https://img.shields.io/badge/License-Apache_2.0-blue?style=flat&logo=apache&logoColor=white)](LICENSE)

@@ -21,6 +21,7 @@ import android.hardware.camera2.CaptureRequest;
 import android.os.Build;
 import android.os.Handler;
 import android.os.HandlerThread;
+import android.os.Looper;
 import android.util.Log;
 import android.util.Size;
 import android.view.Gravity;
@@ -75,7 +76,7 @@ public class CameraOverlayController {
     private FrameLayout rootLayout;
     private TextureView textureView;
     private WindowManager.LayoutParams params;
-    private boolean isShowing = false;
+    private volatile boolean isShowing = false;
 
     private boolean isFrontCamera;
     private int currentShape;
@@ -86,22 +87,28 @@ public class CameraOverlayController {
     private CameraDevice cameraDevice;
     private CameraCaptureSession captureSession;
     private CaptureRequest.Builder previewRequestBuilder;
+    private Surface previewSurface;
+    private final Object cameraStateLock = new Object();
+    private volatile int cameraGeneration = 0;
     private HandlerThread backgroundThread;
     private Handler backgroundHandler;
+    private final Handler mainHandler = new Handler(Looper.getMainLooper());
+    private final int[] scratchLocation = new int[2];
+    private final Path scratchClipPath = new Path();
     private Size previewSize;
     private int sensorOrientation = 0;
 
     public CameraOverlayController(Context context) {
-        this.context = context;
-        this.windowManager = (WindowManager) context.getSystemService(Context.WINDOW_SERVICE);
-        this.prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
+        this.context = context.getApplicationContext();
+        this.windowManager = (WindowManager) this.context.getSystemService(Context.WINDOW_SERVICE);
+        this.prefs = this.context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
 
         this.isFrontCamera = prefs.getBoolean("is_front_camera", true);
         this.currentShape = prefs.getInt("shape", SHAPE_CIRCLE);
         this.currentSizeDp = prefs.getInt("size_dp", SIZE_SMALL);
         this.isPositionLocked = prefs.getBoolean("is_locked", false);
 
-        this.cameraManager = (CameraManager) context.getSystemService(Context.CAMERA_SERVICE);
+        this.cameraManager = (CameraManager) this.context.getSystemService(Context.CAMERA_SERVICE);
     }
 
     public boolean isShowing() {
@@ -115,21 +122,32 @@ public class CameraOverlayController {
         startOrientationListener();
         initWindowViews();
 
+        isShowing = true;
         try {
             windowManager.addView(rootLayout, params);
-            isShowing = true;
-            if (RecorderService.getInstance() != null) {
-                RecorderService.getInstance().updateCameraState();
-            }
-            ControlCenterWidgetProvider.updateAllWidgets(context);
         } catch (Exception e) {
             Log.e(TAG, "Failed to add camera window overlay", e);
+            isShowing = false;
+            stopOrientationListener();
+            closeCamera();
+            stopBackgroundThread();
+            clearWindowViews();
+            return;
         }
+        if (RecorderService.getInstance() != null) {
+            RecorderService.getInstance().updateCameraState();
+        }
+        ControlCenterWidgetProvider.updateAllWidgets(context);
     }
 
     public void dismiss() {
-        if (!isShowing) return;
+        if (!isShowing && rootLayout == null && cameraDevice == null && captureSession == null && backgroundThread == null) {
+            return;
+        }
 
+        isShowing = false;
+        isDragging = false;
+        mainHandler.removeCallbacksAndMessages(null);
         stopOrientationListener();
         closeCamera();
         stopBackgroundThread();
@@ -140,13 +158,24 @@ public class CameraOverlayController {
                     windowManager.removeViewImmediate(rootLayout);
                 }
             } catch (Exception ignored) {}
-            rootLayout = null;
         }
-        isShowing = false;
+        clearWindowViews();
         if (RecorderService.getInstance() != null) {
             RecorderService.getInstance().updateCameraState();
         }
         ControlCenterWidgetProvider.updateAllWidgets(context);
+    }
+
+    private void clearWindowViews() {
+        if (textureView != null) {
+            textureView.setSurfaceTextureListener(null);
+            textureView = null;
+        }
+        if (rootLayout != null) {
+            rootLayout.setOnTouchListener(null);
+            rootLayout = null;
+        }
+        params = null;
     }
 
     private void initWindowViews() {
@@ -169,9 +198,9 @@ public class CameraOverlayController {
             params.layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
         }
 
-        params.gravity = Gravity.TOP | Gravity.START;
-        params.x = prefs.getInt("cam_x", dpToPx(24));
-        params.y = prefs.getInt("cam_y", dpToPx(120));
+        params.gravity = Gravity.TOP | Gravity.LEFT;
+        params.x = clampX(prefs.getInt("cam_x", dpToPx(24)), sizePx);
+        params.y = clampY(prefs.getInt("cam_y", dpToPx(120)), sizePx);
 
         rootLayout = new FrameLayout(context);
         rootLayout.setLayoutParams(new ViewGroup.LayoutParams(sizePx, sizePx));
@@ -200,6 +229,12 @@ public class CameraOverlayController {
             @Override
             public boolean onSurfaceTextureDestroyed(SurfaceTexture surface) {
                 closeCamera();
+                if (!isShowing) {
+                    stopOrientationListener();
+                    stopBackgroundThread();
+                } else if (rootLayout == null || !rootLayout.isAttachedToWindow()) {
+                    mainHandler.post(CameraOverlayController.this::dismiss);
+                }
                 return true;
             }
 
@@ -247,18 +282,16 @@ public class CameraOverlayController {
         if (isDragging || rootLayout == null || !rootLayout.isAttachedToWindow() || rootLayout.getWidth() == 0) {
             return params != null ? params.x : 0;
         }
-        int[] loc = new int[2];
-        rootLayout.getLocationOnScreen(loc);
-        return loc[0];
+        rootLayout.getLocationOnScreen(scratchLocation);
+        return scratchLocation[0];
     }
 
     public int getVisibleY() {
         if (isDragging || rootLayout == null || !rootLayout.isAttachedToWindow() || rootLayout.getHeight() == 0) {
             return params != null ? params.y : 0;
         }
-        int[] loc = new int[2];
-        rootLayout.getLocationOnScreen(loc);
-        return loc[1];
+        rootLayout.getLocationOnScreen(scratchLocation);
+        return scratchLocation[1];
     }
 
     public int getVisibleWidth() {
@@ -324,14 +357,14 @@ public class CameraOverlayController {
         float right = left + vw + (pad * 2f);
         float bottom = top + vh + (pad * 2f);
 
-        Path path = new Path();
+        scratchClipPath.rewind();
         if (currentShape == SHAPE_CIRCLE) {
-            path.addOval(left, top, right, bottom, Path.Direction.CW);
+            scratchClipPath.addOval(left, top, right, bottom, Path.Direction.CW);
         } else {
             float r = dpToPx(16) + pad;
-            path.addRoundRect(left, top, right, bottom, r, r, Path.Direction.CW);
+            scratchClipPath.addRoundRect(left, top, right, bottom, r, r, Path.Direction.CW);
         }
-        return path;
+        return scratchClipPath;
     }
 
     public boolean handleTouchEvent(MotionEvent event) {
@@ -430,6 +463,13 @@ public class CameraOverlayController {
 
     @SuppressLint("MissingPermission")
     private void openCamera(int width, int height) {
+        if (!isShowing) return;
+        startBackgroundThread();
+        final int expectedGen;
+        synchronized (cameraStateLock) {
+            closeCameraLocked();
+            expectedGen = ++cameraGeneration;
+        }
         try {
             String targetCameraId = null;
             for (String cameraId : cameraManager.getCameraIdList()) {
@@ -454,6 +494,7 @@ public class CameraOverlayController {
 
             if (targetCameraId == null) {
                 Log.e(TAG, "No camera found on device");
+                mainHandler.post(CameraOverlayController.this::dismiss);
                 return;
             }
 
@@ -469,62 +510,116 @@ public class CameraOverlayController {
             cameraManager.openCamera(targetCameraId, new CameraDevice.StateCallback() {
                 @Override
                 public void onOpened(CameraDevice camera) {
-                    cameraDevice = camera;
-                    startPreview();
+                    synchronized (cameraStateLock) {
+                        if (!isShowing || expectedGen != cameraGeneration) {
+                            try { camera.close(); } catch (Exception ignored) {}
+                            return;
+                        }
+                        cameraDevice = camera;
+                    }
+                    startPreview(expectedGen);
                 }
 
                 @Override
                 public void onDisconnected(CameraDevice camera) {
-                    camera.close();
-                    cameraDevice = null;
+                    boolean wasActive = false;
+                    synchronized (cameraStateLock) {
+                        if (cameraDevice == camera) {
+                            closeCameraLocked();
+                            wasActive = true;
+                        }
+                    }
+                    try { camera.close(); } catch (Exception ignored) {}
+                    if (wasActive) {
+                        mainHandler.post(CameraOverlayController.this::dismiss);
+                    }
                 }
 
                 @Override
                 public void onError(CameraDevice camera, int error) {
                     Log.e(TAG, "CameraDevice error: " + error);
-                    camera.close();
-                    cameraDevice = null;
+                    boolean wasActive = false;
+                    synchronized (cameraStateLock) {
+                        if (cameraDevice == camera) {
+                            closeCameraLocked();
+                            wasActive = true;
+                        }
+                    }
+                    try { camera.close(); } catch (Exception ignored) {}
+                    if (wasActive) {
+                        mainHandler.post(CameraOverlayController.this::dismiss);
+                    }
                 }
             }, backgroundHandler);
 
         } catch (Exception e) {
             Log.e(TAG, "Error opening Camera2 device", e);
+            mainHandler.post(CameraOverlayController.this::dismiss);
         }
     }
 
-    private void startPreview() {
-        if (cameraDevice == null || textureView == null || !textureView.isAvailable()) return;
+    private void startPreview(int expectedGen) {
+        TextureView tv = textureView;
+        if (tv == null || !tv.isAvailable()) return;
 
         try {
-            SurfaceTexture texture = textureView.getSurfaceTexture();
+            SurfaceTexture texture = tv.getSurfaceTexture();
             if (texture == null) return;
             texture.setDefaultBufferSize(previewSize.getWidth(), previewSize.getHeight());
-            Surface surface = new Surface(texture);
 
-            previewRequestBuilder = cameraDevice.createCaptureRequest(CameraDevice.TEMPLATE_PREVIEW);
-            previewRequestBuilder.addTarget(surface);
+            CameraDevice activeDevice;
+            Surface surface;
+            synchronized (cameraStateLock) {
+                if (!isShowing || expectedGen != cameraGeneration || cameraDevice == null) {
+                    return;
+                }
+                releasePreviewSurfaceLocked();
+                surface = new Surface(texture);
+                previewSurface = surface;
+                activeDevice = cameraDevice;
+                previewRequestBuilder = activeDevice.createCaptureRequest(CameraDevice.TEMPLATE_PREVIEW);
+                previewRequestBuilder.addTarget(surface);
+            }
 
-            cameraDevice.createCaptureSession(Collections.singletonList(surface), new CameraCaptureSession.StateCallback() {
+            activeDevice.createCaptureSession(Collections.singletonList(surface), new CameraCaptureSession.StateCallback() {
                 @Override
                 public void onConfigured(CameraCaptureSession session) {
-                    if (cameraDevice == null) return;
-                    captureSession = session;
-                    try {
-                        previewRequestBuilder.set(CaptureRequest.CONTROL_AF_MODE, CaptureRequest.CONTROL_AF_MODE_CONTINUOUS_PICTURE);
-                        captureSession.setRepeatingRequest(previewRequestBuilder.build(), null, backgroundHandler);
-                    } catch (Exception e) {
-                        Log.e(TAG, "Error starting preview session", e);
+                    synchronized (cameraStateLock) {
+                        if (!isShowing || expectedGen != cameraGeneration || cameraDevice == null || previewRequestBuilder == null) {
+                            try { session.close(); } catch (Exception ignored) {}
+                            return;
+                        }
+                        captureSession = session;
+                        try {
+                            previewRequestBuilder.set(CaptureRequest.CONTROL_AF_MODE, CaptureRequest.CONTROL_AF_MODE_CONTINUOUS_PICTURE);
+                            captureSession.setRepeatingRequest(previewRequestBuilder.build(), null, backgroundHandler);
+                        } catch (Exception e) {
+                            Log.e(TAG, "Error starting preview session", e);
+                        }
                     }
                 }
 
                 @Override
                 public void onConfigureFailed(CameraCaptureSession session) {
                     Log.e(TAG, "Failed creating camera preview session configuration");
+                    try { session.close(); } catch (Exception ignored) {}
+                    synchronized (cameraStateLock) {
+                        if (expectedGen == cameraGeneration && captureSession == null) {
+                            releasePreviewSurfaceLocked();
+                            previewRequestBuilder = null;
+                        }
+                    }
                 }
             }, backgroundHandler);
 
         } catch (Exception e) {
             Log.e(TAG, "Failed creating camera preview session", e);
+            synchronized (cameraStateLock) {
+                if (expectedGen == cameraGeneration && captureSession == null) {
+                    releasePreviewSurfaceLocked();
+                    previewRequestBuilder = null;
+                }
+            }
         }
     }
 
@@ -570,14 +665,16 @@ public class CameraOverlayController {
             }
         }
 
-        matrix.setScale(scaleX, scaleY, centerX, centerY);
-
         if (rotation == Surface.ROTATION_90) {
-            matrix.postRotate(270, centerX, centerY);
+            matrix.setRotate(270, centerX, centerY);
         } else if (rotation == Surface.ROTATION_180) {
-            matrix.postRotate(180, centerX, centerY);
+            matrix.setRotate(180, centerX, centerY);
         } else if (rotation == Surface.ROTATION_270) {
-            matrix.postRotate(90, centerX, centerY);
+            matrix.setRotate(90, centerX, centerY);
+        }
+
+        if (scaleX != 1.0f || scaleY != 1.0f) {
+            matrix.postScale(scaleX, scaleY, centerX, centerY);
         }
 
         if (isFrontCamera) {
@@ -649,8 +746,15 @@ public class CameraOverlayController {
                     int curRotation = windowManager.getDefaultDisplay().getRotation();
                     if (curRotation != lastRotation) {
                         lastRotation = curRotation;
-                        new Handler(android.os.Looper.getMainLooper()).post(() -> {
+                        mainHandler.post(() -> {
                             if (isShowing && rootLayout != null && params != null) {
+                                params.x = clampX(params.x, params.width);
+                                params.y = clampY(params.y, params.height);
+                                if (rootLayout.isAttachedToWindow()) {
+                                    try {
+                                        windowManager.updateViewLayout(rootLayout, params);
+                                    } catch (Exception ignored) {}
+                                }
                                 configureTransform(params.width, params.height);
                             }
                         });
@@ -670,19 +774,31 @@ public class CameraOverlayController {
         }
     }
 
-    private void closeCamera() {
+    private void releasePreviewSurfaceLocked() {
+        if (previewSurface != null) {
+            try { previewSurface.release(); } catch (Exception ignored) {}
+            previewSurface = null;
+        }
+    }
+
+    private void closeCameraLocked() {
+        cameraGeneration++;
         if (captureSession != null) {
-            try {
-                captureSession.stopRepeating();
-                captureSession.close();
-            } catch (Exception ignored) {}
+            try { captureSession.stopRepeating(); } catch (Exception ignored) {}
+            try { captureSession.close(); } catch (Exception ignored) {}
             captureSession = null;
         }
         if (cameraDevice != null) {
-            try {
-                cameraDevice.close();
-            } catch (Exception ignored) {}
+            try { cameraDevice.close(); } catch (Exception ignored) {}
             cameraDevice = null;
+        }
+        previewRequestBuilder = null;
+        releasePreviewSurfaceLocked();
+    }
+
+    private void closeCamera() {
+        synchronized (cameraStateLock) {
+            closeCameraLocked();
         }
     }
 

@@ -14,6 +14,7 @@ import android.graphics.RadialGradient;
 import android.graphics.Rect;
 import android.graphics.RectF;
 import android.graphics.Shader;
+import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -26,6 +27,10 @@ import com.google.android.material.slider.Slider;
  * and Android 12+ cross-window blur configuration with safe fallback on older/restricted devices.
  */
 public final class GlassStyleHelper {
+
+    public static final int THEME_MODE_LIGHT = 0;
+    public static final int THEME_MODE_DARK = 1;
+    public static final int THEME_MODE_AMOLED_MONO = 2;
 
     public static final int DEFAULT_ACCENT_INDEX = 0;
 
@@ -66,14 +71,36 @@ public final class GlassStyleHelper {
         return ACCENT_COLORS[index];
     }
 
+    public static int getResolvedThemeMode(@NonNull Context context) {
+        android.content.SharedPreferences prefs =
+                context.getSharedPreferences("theme_prefs", Context.MODE_PRIVATE);
+        if (prefs.getBoolean("is_manual_theme", false)) {
+            int mode = prefs.getInt("theme_mode", THEME_MODE_DARK);
+            if (mode >= THEME_MODE_LIGHT && mode <= THEME_MODE_AMOLED_MONO) {
+                return mode;
+            }
+            return THEME_MODE_DARK;
+        }
+        int nightMask = context.getResources().getConfiguration().uiMode
+                & Configuration.UI_MODE_NIGHT_MASK;
+        return nightMask == Configuration.UI_MODE_NIGHT_YES
+                ? THEME_MODE_DARK
+                : THEME_MODE_LIGHT;
+    }
+
+    public static boolean isAmoledMonoTheme(@NonNull Context context) {
+        return getResolvedThemeMode(context) == THEME_MODE_AMOLED_MONO;
+    }
+
     public static int getActiveAccentColor(@NonNull Context context) {
+        if (isAmoledMonoTheme(context)) {
+            return Color.WHITE;
+        }
         return ACCENT_COLORS[getActiveAccentIndex(context)];
     }
 
     public static boolean isDarkTheme(@NonNull Context context) {
-        int nightMask = context.getResources().getConfiguration().uiMode
-                & Configuration.UI_MODE_NIGHT_MASK;
-        return nightMask == Configuration.UI_MODE_NIGHT_YES;
+        return getResolvedThemeMode(context) != THEME_MODE_LIGHT;
     }
 
     public static int dpToPx(@NonNull Context context, float dp) {
@@ -95,13 +122,27 @@ public final class GlassStyleHelper {
         return Color.argb(a, r, g, b);
     }
 
-    /** Creates a frosted glass card/pill drawable with a single-pass translucent fill and top-lit specular border. */
+    /** Creates a frosted glass card/pill drawable, or pure pitch-black bordered surface in AMOLED Mono mode. */
     @NonNull
     public static Drawable createGlassDrawable(
             @NonNull Context context,
             float cornerRadiusDp,
             int accentColor,
             boolean strongSurface) {
+        float density = context.getResources().getDisplayMetrics().density;
+        float radiusPx = cornerRadiusDp * density;
+        float strokePx = Math.max(1f, 1.1f * density);
+        if (isAmoledMonoTheme(context)) {
+            return new SpecularGlassDrawable(
+                    radiusPx,
+                    strokePx,
+                    Color.BLACK,
+                    Color.TRANSPARENT,
+                    Color.argb(strongSurface ? 175 : 130, 255, 255, 255),
+                    Color.argb(86, 255, 255, 255),
+                    Color.argb(64, 255, 255, 255));
+        }
+
         int surfaceColor = ContextCompat.getColor(
                 context, strongSurface ? R.color.glass_surface_strong : R.color.glass_surface);
         int sheenTopColor = ContextCompat.getColor(context, R.color.glass_sheen_top);
@@ -110,18 +151,30 @@ public final class GlassStyleHelper {
         int bottomBorder = ContextCompat.getColor(context, R.color.glass_border_bottom);
 
         int topBorder = blendColors(topBorderBase, withAlpha(accentColor, Color.alpha(topBorderBase)), 0.14f);
-        float radiusPx = cornerRadiusDp * context.getResources().getDisplayMetrics().density;
-        float strokePx = Math.max(1f, 1.1f * context.getResources().getDisplayMetrics().density);
         return new SpecularGlassDrawable(
                 radiusPx, strokePx, surfaceColor, sheenTopColor, topBorder, midBorder, bottomBorder);
     }
 
-    /** Creates a compact glass pill drawable with a subtle accent-tinted specular highlight. */
+    /** Creates a compact glass pill drawable, or pure pitch-black outlined pill in AMOLED Mono mode. */
     @NonNull
     public static Drawable createGlassPillDrawable(
             @NonNull Context context,
             float cornerRadiusDp,
             int accentColor) {
+        float density = context.getResources().getDisplayMetrics().density;
+        float radiusPx = cornerRadiusDp * density;
+        float strokePx = Math.max(1f, density);
+        if (isAmoledMonoTheme(context)) {
+            return new SpecularGlassDrawable(
+                    radiusPx,
+                    strokePx,
+                    Color.BLACK,
+                    Color.TRANSPARENT,
+                    Color.argb(175, 255, 255, 255),
+                    Color.argb(115, 255, 255, 255),
+                    Color.argb(88, 255, 255, 255));
+        }
+
         int fillColor = ContextCompat.getColor(context, R.color.glass_pill_fill);
         int sheenTopColor = ContextCompat.getColor(context, R.color.glass_sheen_top);
         int topBorder = blendColors(
@@ -131,19 +184,31 @@ public final class GlassStyleHelper {
         int midBorder = ContextCompat.getColor(context, R.color.glass_pill_border);
         int bottomBorder = ContextCompat.getColor(context, R.color.glass_border_bottom);
 
-        float radiusPx = cornerRadiusDp * context.getResources().getDisplayMetrics().density;
-        float strokePx = Math.max(1f, context.getResources().getDisplayMetrics().density);
         return new SpecularGlassDrawable(
                 radiusPx, strokePx, fillColor, sheenTopColor, topBorder, midBorder, bottomBorder);
     }
 
-    /** Creates a dark translucent glass surface for floating overlay menus (bubble, facecam, brush). */
+    /** Creates a dark translucent glass surface for floating overlay menus, or pure pitch black in AMOLED Mono mode. */
     @NonNull
     public static Drawable createOverlayGlassDrawable(
             @NonNull Context context,
             float cornerRadiusDp,
             int accentColor,
             boolean compactGlow) {
+        float density = context.getResources().getDisplayMetrics().density;
+        float radiusPx = cornerRadiusDp * density;
+        float strokePx = Math.max(1f, 1.25f * density);
+        if (isAmoledMonoTheme(context)) {
+            return new SpecularGlassDrawable(
+                    radiusPx,
+                    strokePx,
+                    Color.BLACK,
+                    Color.TRANSPARENT,
+                    Color.argb(190, 255, 255, 255),
+                    Color.argb(125, 255, 255, 255),
+                    Color.argb(95, 255, 255, 255));
+        }
+
         int surfaceColor = compactGlow
                 ? Color.argb(198, 20, 23, 32)
                 : Color.argb(212, 18, 21, 30);
@@ -152,19 +217,31 @@ public final class GlassStyleHelper {
         int midBorder = Color.argb(68, 255, 255, 255);
         int bottomBorder = Color.argb(34, 255, 255, 255);
 
-        float radiusPx = cornerRadiusDp * context.getResources().getDisplayMetrics().density;
-        float strokePx = Math.max(1f, 1.25f * context.getResources().getDisplayMetrics().density);
         return new SpecularGlassDrawable(
                 radiusPx, strokePx, surfaceColor, sheenTopColor, topBorder, midBorder, bottomBorder);
     }
 
-    /** Creates a sleek frosted glass pill button background for floating dark-glass overlays. */
+    /** Creates a sleek frosted glass pill button background, or pitch-black monochrome pill in AMOLED Mono mode. */
     @NonNull
     public static Drawable createOverlayPillDrawable(
             @NonNull Context context,
             float cornerRadiusDp,
             int accentColor,
             boolean active) {
+        float density = context.getResources().getDisplayMetrics().density;
+        float radiusPx = cornerRadiusDp * density;
+        if (isAmoledMonoTheme(context)) {
+            float strokePx = Math.max(1f, (active ? 1.6f : 1.0f) * density);
+            return new SpecularGlassDrawable(
+                    radiusPx,
+                    strokePx,
+                    Color.BLACK,
+                    Color.TRANSPARENT,
+                    active ? Color.WHITE : Color.argb(115, 255, 255, 255),
+                    active ? Color.argb(230, 255, 255, 255) : Color.argb(75, 255, 255, 255),
+                    active ? Color.argb(200, 255, 255, 255) : Color.argb(58, 255, 255, 255));
+        }
+
         int baseFill = Color.argb(active ? 54 : 34, 255, 255, 255);
         int fillColor = active
                 ? blendColors(baseFill, withAlpha(accentColor, 76), 0.55f)
@@ -178,15 +255,17 @@ public final class GlassStyleHelper {
                 : Color.argb(44, 255, 255, 255);
         int bottomBorder = Color.argb(24, 255, 255, 255);
 
-        float radiusPx = cornerRadiusDp * context.getResources().getDisplayMetrics().density;
-        float strokePx = Math.max(1f, 1.0f * context.getResources().getDisplayMetrics().density);
+        float strokePx = Math.max(1f, 1.0f * density);
         return new SpecularGlassDrawable(
                 radiusPx, strokePx, fillColor, sheenTopColor, topBorder, midBorder, bottomBorder);
     }
 
-    /** Creates a multi-orb ambient backdrop tinted by the active swipe accent color. */
+    /** Creates a multi-orb ambient backdrop tinted by the active swipe accent color, or solid pitch black in AMOLED Mono mode. */
     @NonNull
     public static Drawable createAmbientBackdropDrawable(@NonNull Context context, int accentColor) {
+        if (isAmoledMonoTheme(context)) {
+            return new ColorDrawable(Color.BLACK);
+        }
         int baseColor = ContextCompat.getColor(context, R.color.glass_backdrop_base);
         boolean darkMode = isDarkTheme(context);
         return new AmbientBackdropDrawable(baseColor, accentColor, darkMode);
@@ -200,14 +279,84 @@ public final class GlassStyleHelper {
             @NonNull Slider slider,
             int accentColor,
             boolean isDark) {
-        int inactiveTrackColor = isDark
-                ? Color.argb(46, 255, 255, 255)
-                : Color.argb(38, 15, 23, 42);
-        slider.setTrackActiveTintList(ColorStateList.valueOf(accentColor));
-        slider.setTrackInactiveTintList(ColorStateList.valueOf(inactiveTrackColor));
-        slider.setHaloTintList(ColorStateList.valueOf(withAlpha(accentColor, isDark ? 64 : 52)));
+        Context context = slider.getContext();
+        if (isAmoledMonoTheme(context)) {
+            slider.setTrackActiveTintList(ColorStateList.valueOf(Color.WHITE));
+            slider.setTrackInactiveTintList(ColorStateList.valueOf(Color.TRANSPARENT));
+            slider.setThumbTintList(ColorStateList.valueOf(Color.WHITE));
+            slider.setThumbStrokeColor(ColorStateList.valueOf(Color.BLACK));
+            slider.setThumbStrokeWidth(Math.max(1f, 1.5f * context.getResources().getDisplayMetrics().density));
+            slider.setHaloTintList(ColorStateList.valueOf(withAlpha(Color.WHITE, 44)));
+            slider.setBackground(new AmoledSliderTrackOutlineDrawable(slider));
+        } else {
+            slider.setBackground(null);
+            slider.setThumbStrokeWidth(0f);
+            slider.setThumbStrokeColor(null);
+            slider.setThumbTintList(ColorStateList.valueOf(
+                    ContextCompat.getColor(context, R.color.text_primary)));
+            int inactiveTrackColor = isDark
+                    ? Color.argb(46, 255, 255, 255)
+                    : Color.argb(38, 15, 23, 42);
+            slider.setTrackActiveTintList(ColorStateList.valueOf(accentColor));
+            slider.setTrackInactiveTintList(ColorStateList.valueOf(inactiveTrackColor));
+            slider.setHaloTintList(ColorStateList.valueOf(withAlpha(accentColor, isDark ? 64 : 52)));
+        }
         slider.setTickVisible(false);
         slider.setLabelBehavior(LabelFormatter.LABEL_GONE);
+    }
+
+    private static final class AmoledSliderTrackOutlineDrawable extends Drawable {
+        private final Slider slider;
+        private final Paint outlinePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final RectF outlineRect = new RectF();
+
+        AmoledSliderTrackOutlineDrawable(@NonNull Slider slider) {
+            this.slider = slider;
+            float density = slider.getContext().getResources().getDisplayMetrics().density;
+            outlinePaint.setStyle(Paint.Style.STROKE);
+            outlinePaint.setStrokeWidth(Math.max(1f, density));
+            outlinePaint.setColor(Color.argb(145, 255, 255, 255));
+        }
+
+        @Override
+        public void draw(@NonNull Canvas canvas) {
+            Rect bounds = getBounds();
+            int trackWidth = slider.getTrackWidth();
+            int trackHeight = slider.getTrackHeight();
+            int sidePad = slider.getTrackSidePadding();
+            if (bounds.width() <= 0 || bounds.height() <= 0 || trackWidth <= 0 || trackHeight <= 0) {
+                return;
+            }
+            float halfStroke = outlinePaint.getStrokeWidth() / 2f;
+            float radius = trackHeight / 2f;
+            float cy = bounds.top + bounds.height() / 2f;
+            float left = Math.max(bounds.left + halfStroke, sidePad - radius + halfStroke);
+            float right = Math.min(bounds.right - halfStroke, sidePad + trackWidth + radius - halfStroke);
+            float top = cy - radius + halfStroke;
+            float bottom = cy + radius - halfStroke;
+            if (right <= left || bottom <= top) {
+                return;
+            }
+            outlineRect.set(left, top, right, bottom);
+            canvas.drawRoundRect(outlineRect, radius, radius, outlinePaint);
+        }
+
+        @Override
+        public void setAlpha(int alpha) {
+            outlinePaint.setAlpha(alpha);
+            invalidateSelf();
+        }
+
+        @Override
+        public void setColorFilter(@Nullable ColorFilter colorFilter) {
+            outlinePaint.setColorFilter(colorFilter);
+            invalidateSelf();
+        }
+
+        @Override
+        public int getOpacity() {
+            return PixelFormat.TRANSLUCENT;
+        }
     }
 
     private static final class SpecularGlassDrawable extends Drawable {
@@ -270,10 +419,14 @@ public final class GlassStyleHelper {
                 return;
             }
 
-            float sheenEndY = bounds.top + bounds.height() * 0.45f;
-            sheenShader = new LinearGradient(
-                    0f, bounds.top, 0f, sheenEndY,
-                    sheenTopColor, Color.TRANSPARENT, Shader.TileMode.CLAMP);
+            if (sheenTopColor != Color.TRANSPARENT) {
+                float sheenEndY = bounds.top + bounds.height() * 0.45f;
+                sheenShader = new LinearGradient(
+                        0f, bounds.top, 0f, sheenEndY,
+                        sheenTopColor, Color.TRANSPARENT, Shader.TileMode.CLAMP);
+            } else {
+                sheenShader = null;
+            }
 
             borderShader = new LinearGradient(
                     0f, bounds.top, 0f, bounds.bottom,

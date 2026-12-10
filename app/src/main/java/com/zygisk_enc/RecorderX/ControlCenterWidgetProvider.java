@@ -97,6 +97,13 @@ public class ControlCenterWidgetProvider extends AppWidgetProvider {
             Toast.makeText(localizedContext, next == 1 ? R.string.toast_orientation_portrait : R.string.toast_orientation_landscape, Toast.LENGTH_SHORT).show();
             updateAllWidgets(localizedContext);
         } else if (ACTION_TOGGLE_AUDIO.equals(action)) {
+            if (RecorderService.isRecording()) {
+                RecorderService service = RecorderService.getInstance();
+                if (service != null && !service.isAudioSourceSystem()) {
+                    updateAllWidgets(localizedContext);
+                    return;
+                }
+            }
             int current = settingsManager.getAudioSource();
             int next;
             if (current == 3) {
@@ -161,14 +168,9 @@ public class ControlCenterWidgetProvider extends AppWidgetProvider {
 
             Intent stopIntent = new Intent(localizedContext, RecorderService.class);
             stopIntent.setAction(RecorderService.ACTION_STOP);
-            PendingIntent pendingIntent;
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                pendingIntent = PendingIntent.getForegroundService(localizedContext, 201, stopIntent,
-                        PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
-            } else {
-                pendingIntent = PendingIntent.getService(localizedContext, 201, stopIntent,
-                        PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
-            }
+            PendingIntent pendingIntent = PendingIntent.getService(
+                    localizedContext, 201, stopIntent,
+                    PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
             views.setOnClickPendingIntent(R.id.widgetBtnRec, pendingIntent);
         } else {
             views.setImageViewResource(R.id.widgetRecIcon, R.drawable.ic_widget_record);
@@ -203,7 +205,8 @@ public class ControlCenterWidgetProvider extends AppWidgetProvider {
         views.setTextColor(R.id.widgetOpenAppLabel, Color.parseColor("#E0E0E0"));
 
         // 4. Audio Source toggle button (SYS vs SYS+MIC)
-        int audioSource = settingsManager.getAudioSource();
+        int sessionSource = RecorderService.isRecording() ? RecorderService.getActiveSessionAudioSource() : -1;
+        int audioSource = sessionSource != -1 ? sessionSource : settingsManager.getAudioSource();
         int audioIconRes;
         String audioText;
         boolean audioActive = (audioSource != 0);
@@ -261,13 +264,21 @@ public class ControlCenterWidgetProvider extends AppWidgetProvider {
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
         views.setOnClickPendingIntent(R.id.widgetBtnBubble, bubblePendingIntent);
 
-        // 7. Orientation toggle button (Portrait vs Landscape)
+        // 7. Orientation toggle button (Auto / Portrait / Landscape)
         int orientation = settingsManager.getOrientation();
         boolean isPortrait = (orientation == 1);
         views.setImageViewResource(R.id.widgetOrientIcon,
                 isPortrait ? R.drawable.ic_widget_portrait : R.drawable.ic_widget_landscape);
-        views.setTextViewText(R.id.widgetOrientLabel,
-                isPortrait ? localizedContext.getString(R.string.widget_btn_portrait) : localizedContext.getString(R.string.widget_btn_landscape));
+        String orientLabel;
+        if (orientation == 0) {
+            String[] opts = localizedContext.getResources().getStringArray(R.array.orientation_options);
+            orientLabel = (opts.length > 0) ? opts[0] : "AUTO";
+        } else if (isPortrait) {
+            orientLabel = localizedContext.getString(R.string.widget_btn_portrait);
+        } else {
+            orientLabel = localizedContext.getString(R.string.widget_btn_landscape);
+        }
+        views.setTextViewText(R.id.widgetOrientLabel, orientLabel);
         views.setInt(R.id.widgetBtnOrient, "setBackgroundResource", R.drawable.bg_widget_btn_active);
         views.setTextColor(R.id.widgetOrientLabel, Color.parseColor("#FFFFFF"));
 

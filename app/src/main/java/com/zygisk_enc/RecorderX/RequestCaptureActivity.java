@@ -23,6 +23,7 @@ public class RequestCaptureActivity extends Activity {
     private static final int REQUEST_CODE = 2000;
     private static final int REQUEST_CODE_CAMERA = 2001;
     private static boolean isRequesting = false;
+    private boolean ownsProjectionRequest = false;
     private int overrideResolution = -1;
 
     public static boolean isRequesting() {
@@ -63,12 +64,14 @@ public class RequestCaptureActivity extends Activity {
         }
 
         isRequesting = true;
-        
+        ownsProjectionRequest = true;
+
         // Immediately request permission
         MediaProjectionManager projectionManager = (MediaProjectionManager) getSystemService(Context.MEDIA_PROJECTION_SERVICE);
         if (projectionManager != null) {
             startActivityForResult(projectionManager.createScreenCaptureIntent(), REQUEST_CODE);
         } else {
+            ownsProjectionRequest = false;
             isRequesting = false;
             finish();
         }
@@ -77,7 +80,10 @@ public class RequestCaptureActivity extends Activity {
     @Override
     protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
-        isRequesting = false;
+        if (ownsProjectionRequest) {
+            ownsProjectionRequest = false;
+            isRequesting = false;
+        }
         if (requestCode == REQUEST_CODE && resultCode == RESULT_OK && data != null) {
             // Permission granted, start the service
             RecorderService.setProjectionData(resultCode, data);
@@ -103,27 +109,28 @@ public class RequestCaptureActivity extends Activity {
             if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
                 enableAndShowCamera();
             } else {
-                Toast.makeText(this, R.string.toast_camera_permission_required, Toast.LENGTH_SHORT).show();
+                Toast.makeText(getApplicationContext(), R.string.toast_camera_permission_required, Toast.LENGTH_SHORT).show();
             }
             finish();
         }
     }
 
     private void enableAndShowCamera() {
-        SettingsManager settingsManager = new SettingsManager(this);
+        Context appContext = getApplicationContext();
+        SettingsManager settingsManager = new SettingsManager(appContext);
         settingsManager.setCameraOverlayEnabled(true);
 
         if (RecorderService.isRecording()) {
-            CameraOverlayController.getInstance(this).show();
+            CameraOverlayController.getInstance(appContext).show();
             RecorderService service = RecorderService.getInstance();
             if (service != null) {
                 service.updateCameraState();
             }
-            Toast.makeText(this, R.string.toast_camera_on, Toast.LENGTH_SHORT).show();
+            Toast.makeText(appContext, R.string.toast_camera_on, Toast.LENGTH_SHORT).show();
         } else {
-            Toast.makeText(this, R.string.toast_camera_armed, Toast.LENGTH_SHORT).show();
+            Toast.makeText(appContext, R.string.toast_camera_armed, Toast.LENGTH_SHORT).show();
         }
-        ControlCenterWidgetProvider.updateAllWidgets(this);
+        ControlCenterWidgetProvider.updateAllWidgets(appContext);
     }
 
     @Override
@@ -137,7 +144,10 @@ public class RequestCaptureActivity extends Activity {
     @Override
     protected void onDestroy() {
         super.onDestroy();
-        isRequesting = false;
+        if (ownsProjectionRequest && (!isChangingConfigurations() || isFinishing())) {
+            ownsProjectionRequest = false;
+            isRequesting = false;
+        }
     }
 
     @Override

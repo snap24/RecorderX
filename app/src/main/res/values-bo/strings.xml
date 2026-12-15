@@ -92,7 +92,7 @@
     <string name="dialog_language_title">སྐད་ཡིག་འདེམས། (80)</string>
     <string name="search_language_hint">འཚོལ་ཞིབ་སྐད་ཡིག</string>
     <string name="lang_system_default">མ་ལག་སྔོན་སྒྲིག</string>
-    <string name="naming_template_helper">ཁྱེད་རང་གིས་འདོད་པའི་སྔོན་འཇུག་དེ་ཊེམ་པེལེཊ་སྒྲོམ་ནང་ལ་ཡིག་འཇུག་བྱས་ནས་ཁྱེད་རང་གི་བརྙན་འཕྲིན་གྱི་མིང་དེ་ཚོ་སྒེར་གྱི་ཆེད་དུ་བཟོས་རོགས། (དཔེར་ན། ༢༠༢༦༠༧༡༢_༡༤༣༠༠༠)</string>
+    <string name="naming_template_helper">ཁྱེད་རང་གིས་འདོད་པའི་སྔོན་འཇུག་དེ་ཊེམ་པེལེཊ་སྒྲོམ་ནང་ལ་ཡིག་འཇུག་བྱས་ནས་ཁྱེད་རང་གིས་བརྙན་འཕྲིན་གྱི་མིང་དེ་ཚོ་སྒེར་གྱི་ཆེད་དུ་བཟོས་རོགས། {timestamp} (དཔེར་ན། ༢༠༢༦༠༧༡༢_༡༤༣༠༠༠)</string>
     <string name="onboarding_swipe_title">🎨 ཚོན་མདོག་བསྐྱར་དུ་བསྒྱུར།</string>
     <string name="onboarding_swipe_description">གཡོན་དང་གཡས་གང་རུང་ཞིག་ལ་སྒྲ་འཇུག་བྱེད་མཁན་Xཡི་མིང་བྱང་ས་ཁུལ་གྱི་སྟེང་ནས་བརྗོད་གཞིའི་ཚོན་མདོག་མཛེས་སྡུག་ལྡན་པ་༡༢བར་འཁོར་སྐྱོད་བྱེད་རོགས།</string>
     <string name="btn_got_it">ཧ་གོ་སོང</string>

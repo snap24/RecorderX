@@ -68,7 +68,7 @@
                     android:layout_height="48dp"
                     android:src="@drawable/ic_swipe_arrows"
                     android:layout_gravity="center"
-                    android:tint="@color/accent_lavender" />
+                    app:tint="@color/accent_lavender" />
             </FrameLayout>
 
             <com.google.android.material.button.MaterialButton

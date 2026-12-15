@@ -79,7 +79,7 @@
     <string name="guide_audio_source_desc">Bularyň ikisini bilelikde ýazdyrmak üçin Sessizlik (OFF), Mikrofon (MIC), Ulgam Içerki Loopback (SYS) ýa-da MIX (SYS + MIC) saýlaň.</string>
     <string name="guide_audio_quality_desc">Ses nusgasynyň tizligini we kodlaýyş bitratyny sazlaň. Has ýokary gatlaklar has arassa, sessiz ses jikme-jikliklerini üpjün edýär.</string>
     <string name="dialog_auto_orientation_title">⚠ Awto ugrukdyryş duýduryşy</string>
-    <string name="dialog_auto_orientation_message">“Auto Orientation” ýalňyş pikirdir we ýazgylaryňyzyň hilini peselder. \ N \ n Androýd wirtual displeýiň orta ýazgysyny dinamiki öwrüp, köplenç çözgüt gabat gelmezligine, gara çyzyklara we kodlaýjynyň durnuksyzlygyna sebäp bolýar.</string>
+    <string name="dialog_auto_orientation_message">“Auto Orientation” ýalňyş pikirdir we ýazgylaryňyzyň hilini peselder.\n\nAndroýd wirtual displeýiň orta ýazgysyny dinamiki öwrüp, köplenç çözgüt gabat gelmezligine, gara çyzyklara we kodlaýjynyň durnuksyzlygyna sebäp bolýar.</string>
     <string name="dialog_auto_orientation_button_timer">Düşünýärin (%d)</string>
     <string name="dialog_auto_orientation_button">Men düşündim</string>
     <string name="dialog_overlay_permission_title">Örtük rugsady talap edilýär</string>
@@ -87,12 +87,12 @@
     <string name="btn_grant">Rugsat ber</string>
     <string name="btn_cancel">Elatyr</string>
     <string name="dialog_av1_software_title">⚠ AV1 programma üpjünçiligini kodlamak</string>
-    <string name="dialog_av1_software_message">Enjam AV1 kodlamagy bu enjamda goldanylmaýar. \ N \ n ordingazga almak programma üpjünçiligi AV1 (CPU kodlamagy) arkaly amala aşyrylar. Bu CPU ulanylyşynyň artmagyna, batareýanyň has köp sarp edilmegine we has ýokary çözgütlerde potensial çarçuwanyň peselmegine sebäp bolup biler.</string>
+    <string name="dialog_av1_software_message">Enjam AV1 kodlamagy bu enjamda goldanylmaýar.\n\nÝazga almak programma üpjünçiligi AV1 (CPU kodlamagy) arkaly amala aşyrylar. Bu CPU ulanylyşynyň artmagyna, batareýanyň has köp sarp edilmegine we has ýokary çözgütlerde potensial çarçuwanyň peselmegine sebäp bolup biler.</string>
     <string name="dialog_av1_software_button">Düşündim</string>
     <string name="dialog_language_title">DILI SAYLASY ((80)</string>
     <string name="search_language_hint">Gözleg dili…</string>
     <string name="lang_system_default">Ulgam standarty</string>
-    <string name="naming_template_helper">Saklanan wideo atlaryňyzy şahsylaşdyrmak üçin şablon gutusyna islän prefiksiňizi ýazyň. \ N Her faýlyň senesi boýunça yzygiderli tertipleşdirilmegini üpjün etmek üçin {timestamp} ýer eýesini goşuň.</string>
+    <string name="naming_template_helper">Saklanan wideo atlaryňyzy şahsylaşdyrmak üçin şablon gutusyna islän prefiksiňizi ýazyň.\nHer faýlyň senesi boýunça yzygiderli tertipleşdirilmegini üpjün etmek üçin {timestamp} ýer eýesini goşuň.</string>
     <string name="onboarding_swipe_title">Rec Recolora süýşüriň</string>
     <string name="onboarding_swipe_description">12 sany ajaýyp mowzuk aksent reňkiniň arasynda aýlanmak üçin “RecorderX” adynyň çäginden çepe ýa-da saga süýşüriň!</string>
     <string name="btn_got_it">Düşündim</string>

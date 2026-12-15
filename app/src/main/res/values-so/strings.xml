@@ -92,7 +92,7 @@
     <string name="dialog_language_title">XUL LANGUAGE (80)</string>
     <string name="search_language_hint">Raadi luqadda…</string>
     <string name="lang_system_default">Nidaamka Default</string>
-    <string name="naming_template_helper">Ku qor horgalaha aad doorbidayso sanduuqa template-ka si aad u shakhsiyayso ciwaanada fiidyaha ee kaydsan</string>
+    <string name="naming_template_helper">Ku qor horgalaha aad doorbidayso sanduuqa template-ka si aad u shakhsiyayso ciwaanada fiidyaha ee kaydsan ({timestamp})</string>
     <string name="onboarding_swipe_title">🎨 Ku dhufo si aad u midabayso</string>
     <string name="onboarding_swipe_description">U leexo bidix ama midig meel kasta oo ka sarreeya aagga ciwaanka ee RecorderX si aad u wareegto inta u dhaxaysa 12 midab mawduuc oo qurux badan!</string>
     <string name="btn_got_it">Helay</string>

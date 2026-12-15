@@ -215,7 +215,8 @@ public final class RecordingStorageHelper {
         return null;
     }
 
-    private static boolean isVideoCandidate(@Nullable String name, @Nullable String mime) {
+    @androidx.annotation.VisibleForTesting
+    static boolean isVideoCandidate(@Nullable String name, @Nullable String mime) {
         if (name != null && name.startsWith(".pending")) {
             return false;
         }
@@ -225,7 +226,8 @@ public final class RecordingStorageHelper {
         return name != null && isVideoExtension(name);
     }
 
-    private static boolean isVideoExtension(@NonNull String name) {
+    @androidx.annotation.VisibleForTesting
+    static boolean isVideoExtension(@NonNull String name) {
         String lower = name.toLowerCase(Locale.US);
         return lower.endsWith(".mp4") || lower.endsWith(".mkv") || lower.endsWith(".webm") || lower.endsWith(".ts");
     }

@@ -112,6 +112,22 @@ public class RecorderService extends Service {
         }
     }
 
+    @androidx.annotation.VisibleForTesting
+    static void setRecordingForTesting(boolean recording) {
+        isRecording = recording;
+    }
+
+    @androidx.annotation.VisibleForTesting
+    static void resetForTesting() {
+        isRecording = false;
+        resultCode = 0;
+        projectionData = null;
+        activeInstance = null;
+        synchronized (stateListeners) {
+            stateListeners.clear();
+        }
+    }
+
     private void notifyStateChanged() {
         mainHandler.post(() -> {
             synchronized (stateListeners) {
@@ -182,22 +198,32 @@ public class RecorderService extends Service {
         }
     }
 
+    @androidx.annotation.VisibleForTesting
+    static int resolveRecordingForegroundServiceTypes(Context context, int audioSource) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
+            return 0;
+        }
+        int type = ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            // Include SYS (2) so live mid-recording mic unmute has microphone FGS capability on A14+
+            if ((audioSource == 1 || audioSource == 2 || audioSource == 3)
+                    && androidx.core.content.ContextCompat.checkSelfPermission(context, android.Manifest.permission.RECORD_AUDIO)
+                    == android.content.pm.PackageManager.PERMISSION_GRANTED) {
+                type |= ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE;
+            }
+        }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE
+                && androidx.core.content.ContextCompat.checkSelfPermission(context, android.Manifest.permission.CAMERA)
+                == android.content.pm.PackageManager.PERMISSION_GRANTED) {
+            type |= ServiceInfo.FOREGROUND_SERVICE_TYPE_CAMERA;
+        }
+        return type;
+    }
+
     private void startRecordingForeground(Notification notification) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            int type = ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION;
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-                SettingsManager settings = new SettingsManager(this);
-                int audioSource = settings.getAudioSource();
-                // Include SYS (2) so live mid-recording mic unmute has microphone FGS capability on A14+
-                if ((audioSource == 1 || audioSource == 2 || audioSource == 3)
-                        && checkSelfPermission(android.Manifest.permission.RECORD_AUDIO) == android.content.pm.PackageManager.PERMISSION_GRANTED) {
-                    type |= ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE;
-                }
-            }
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE
-                    && checkSelfPermission(android.Manifest.permission.CAMERA) == android.content.pm.PackageManager.PERMISSION_GRANTED) {
-                type |= ServiceInfo.FOREGROUND_SERVICE_TYPE_CAMERA;
-            }
+            SettingsManager settings = new SettingsManager(this);
+            int type = resolveRecordingForegroundServiceTypes(this, settings.getAudioSource());
             startForeground(NOTIFICATION_ID, notification, type);
         } else {
             startForeground(NOTIFICATION_ID, notification);

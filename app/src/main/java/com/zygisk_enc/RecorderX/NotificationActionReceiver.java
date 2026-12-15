@@ -9,6 +9,9 @@ import android.os.Handler;
 import android.os.Looper;
 import android.util.Log;
 import android.widget.Toast;
+import androidx.annotation.Nullable;
+import androidx.annotation.VisibleForTesting;
+import java.util.concurrent.Executor;
 
 /**
  * Handles saved-notification actions safely in the background via BroadcastReceiver + goAsync(),
@@ -20,6 +23,26 @@ public class NotificationActionReceiver extends BroadcastReceiver {
     public static final String EXTRA_DELETE_URI = "delete_uri";
     public static final String EXTRA_DELETE_PATH = "delete_path";
     public static final int SAVED_NOTIFICATION_ID = 2;
+
+    private static final Executor DEFAULT_BACKGROUND_EXECUTOR =
+            runnable -> new Thread(runnable, "NotifDeleteThread").start();
+    private static final Executor DEFAULT_MAIN_EXECUTOR =
+            runnable -> new Handler(Looper.getMainLooper()).post(runnable);
+
+    private static volatile Executor backgroundExecutor = DEFAULT_BACKGROUND_EXECUTOR;
+    private static volatile Executor mainExecutor = DEFAULT_MAIN_EXECUTOR;
+
+    @VisibleForTesting
+    static void setExecutorsForTesting(@Nullable Executor bgExecutor, @Nullable Executor uiExecutor) {
+        backgroundExecutor = bgExecutor != null ? bgExecutor : DEFAULT_BACKGROUND_EXECUTOR;
+        mainExecutor = uiExecutor != null ? uiExecutor : DEFAULT_MAIN_EXECUTOR;
+    }
+
+    @VisibleForTesting
+    static void resetForTesting() {
+        backgroundExecutor = DEFAULT_BACKGROUND_EXECUTOR;
+        mainExecutor = DEFAULT_MAIN_EXECUTOR;
+    }
 
     @Override
     public void onReceive(Context context, Intent intent) {
@@ -36,20 +59,22 @@ public class NotificationActionReceiver extends BroadcastReceiver {
         }
 
         final PendingResult pendingResult = goAsync();
-        new Thread(() -> {
+        backgroundExecutor.execute(() -> {
             try {
                 Uri uri = (uriStr != null && !uriStr.isEmpty()) ? Uri.parse(uriStr) : null;
                 boolean deleted = RecordingStorageHelper.deleteOutput(appContext, uri, path);
                 Log.i(TAG, "Delete recording result=" + deleted + ", uri=" + uriStr + ", path=" + path);
                 if (deleted) {
-                    new Handler(Looper.getMainLooper()).post(() ->
+                    mainExecutor.execute(() ->
                             Toast.makeText(appContext, R.string.toast_recording_deleted, Toast.LENGTH_SHORT).show());
                 }
             } catch (Exception e) {
                 Log.e(TAG, "Failed to delete recording file", e);
             } finally {
-                pendingResult.finish();
+                if (pendingResult != null) {
+                    pendingResult.finish();
+                }
             }
-        }, "NotifDeleteThread").start();
+        });
     }
 }

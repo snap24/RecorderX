@@ -11,6 +11,7 @@ import android.os.Bundle;
 import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.annotation.VisibleForTesting;
 import androidx.core.content.ContextCompat;
 
 /**
@@ -26,7 +27,31 @@ public class RequestCaptureActivity extends Activity {
     private boolean ownsProjectionRequest = false;
     private int overrideResolution = -1;
 
+    interface PermissionChecker {
+        boolean hasPermission(Context context, String permission);
+    }
+
+    private static final PermissionChecker DEFAULT_PERMISSION_CHECKER =
+            (context, permission) -> ContextCompat.checkSelfPermission(context, permission) == PackageManager.PERMISSION_GRANTED;
+    private static volatile PermissionChecker permissionChecker = DEFAULT_PERMISSION_CHECKER;
+
     public static boolean isRequesting() {
+        return isRequesting;
+    }
+
+    @VisibleForTesting
+    static void setPermissionCheckerForTesting(@Nullable PermissionChecker checker) {
+        permissionChecker = checker != null ? checker : DEFAULT_PERMISSION_CHECKER;
+    }
+
+    @VisibleForTesting
+    static void resetForTesting() {
+        isRequesting = false;
+        permissionChecker = DEFAULT_PERMISSION_CHECKER;
+    }
+
+    @VisibleForTesting
+    static boolean isRequestingForTesting() {
         return isRequesting;
     }
 
@@ -48,7 +73,7 @@ public class RequestCaptureActivity extends Activity {
         }
         if (ACTION_REQUEST_CAMERA.equals(action)) {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-                if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) {
+                if (!permissionChecker.hasPermission(this, Manifest.permission.CAMERA)) {
                     requestPermissions(new String[]{Manifest.permission.CAMERA}, REQUEST_CODE_CAMERA);
                     return;
                 }

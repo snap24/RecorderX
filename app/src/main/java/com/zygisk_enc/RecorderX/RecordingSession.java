@@ -1,12 +1,16 @@
 package com.zygisk_enc.RecorderX;
 
+import android.Manifest;
 import android.content.ContentResolver;
 import android.content.ContentValues;
 import android.content.Context;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.app.PendingIntent;
 import android.app.NotificationManager;
+import androidx.annotation.VisibleForTesting;
 import androidx.core.app.NotificationCompat;
+import androidx.core.content.ContextCompat;
 import android.hardware.display.DisplayManager;
 import android.hardware.display.VirtualDisplay;
 import android.media.AudioAttributes;
@@ -272,7 +276,22 @@ public class RecordingSession {
         }
     }
 
-    private long adjustForPausesUs(long sampleMonoUs) {
+    @VisibleForTesting
+    void addPauseIntervalForTesting(long startUs, long endUs) {
+        synchronized (pauseLock) {
+            pauseIntervals.add(new PauseInterval(startUs, endUs));
+        }
+    }
+
+    @VisibleForTesting
+    void setActivePauseStartUsForTesting(long startUs) {
+        synchronized (pauseLock) {
+            activePauseStartUs = startUs;
+        }
+    }
+
+    @VisibleForTesting
+    long adjustForPausesUs(long sampleMonoUs) {
         long pauseOffsetUs = 0L;
         synchronized (pauseLock) {
             for (int i = 0; i < pauseIntervals.size(); i++) {
@@ -429,7 +448,8 @@ public class RecordingSession {
         return false;
     }
 
-    private int alignDimensionDown(int value, int alignment) {
+    @VisibleForTesting
+    static int alignDimensionDown(int value, int alignment) {
         if (alignment <= 1) return value;
         int aligned = (value / alignment) * alignment;
         return aligned > 0 ? aligned : value;
@@ -664,7 +684,8 @@ public class RecordingSession {
     }
 
     /** Computes a balanced bitrate in bps for dynamic bitrate mode based on final dimensions, FPS, and codec. */
-    private int computeDynamicBitrate(int width, int height, int fps, String mime) {
+    @VisibleForTesting
+    static int computeDynamicBitrate(int width, int height, int fps, String mime) {
         long pixels = Math.max(1L, (long) width * height);
         int safeFps = Math.max(1, fps);
         double resScale = Math.pow(pixels / 2_073_600.0d, 0.85d);
@@ -1997,7 +2018,8 @@ public class RecordingSession {
         return silencePtsUs;
     }
 
-    private int mixPcmBuffers(
+    @VisibleForTesting
+    static int mixPcmBuffers(
             ByteBuffer primaryOut,
             byte[] primaryBytes,
             int read,
@@ -2066,7 +2088,8 @@ public class RecordingSession {
         drainAudioOutput(false, expectedGen);
     }
 
-    private boolean isFatalAudioReadError(int readResult, int consecutiveErrors) {
+    @VisibleForTesting
+    static boolean isFatalAudioReadError(int readResult, int consecutiveErrors) {
         if (readResult == AudioRecord.ERROR_DEAD_OBJECT || readResult == AudioRecord.ERROR_INVALID_OPERATION) {
             return consecutiveErrors >= 3;
         }
@@ -2937,6 +2960,12 @@ public class RecordingSession {
                         int audioFormat = android.media.AudioFormat.ENCODING_PCM_16BIT;
                         int minBuf = AudioRecord.getMinBufferSize(sampleRate, channelConfig, audioFormat);
                         int bufferSize = Math.max(minBuf > 0 ? minBuf * 4 : 8192, 8192);
+
+                        if (ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO)
+                                != PackageManager.PERMISSION_GRANTED) {
+                            Log.w(TAG, "Unmuting mic aborted: RECORD_AUDIO permission not granted");
+                            return;
+                        }
 
                         candidate = new AudioRecord(android.media.MediaRecorder.AudioSource.MIC, sampleRate, channelConfig, audioFormat, bufferSize);
                         if (candidate.getState() == AudioRecord.STATE_INITIALIZED) {

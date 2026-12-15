@@ -1,0 +1,3 @@
+- Build & Packaging: Disabled non-deterministic ArtProfile/StartupProfile generation so Android Studio signed APKs match reproducible F-Droid builds.
+- Lint & Locale Fixes: Fixed RECORD_AUDIO permission guard, onboarding layout app:tint, and broken format/escape placeholders across Serbian, Turkmen, Tibetan, and Somali strings.
+- Automated Testing: Added JUnit4/Robolectric unit test suite and Espresso/AndroidX instrumentation tests.

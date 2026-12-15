@@ -38,7 +38,7 @@ public class MainActivityLayoutInstrumentationTest {
                 .commit();
         context.getSharedPreferences("app_version_prefs", Context.MODE_PRIVATE)
                 .edit()
-                .putString("last_seen_whats_new", "3.2.1")
+                .putString("last_seen_whats_new", "3.2.2")
                 .putBoolean("support_dialog_shown", true)
                 .commit();
     }

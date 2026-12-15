@@ -67,7 +67,7 @@ public class MainActivityRobolectricTest {
             btnUnderstood.performClick();
 
             SharedPreferences prefs = context.getSharedPreferences("app_version_prefs", Context.MODE_PRIVATE);
-            assertEquals("3.2.1", prefs.getString("last_seen_whats_new", ""));
+            assertEquals("3.2.2", prefs.getString("last_seen_whats_new", ""));
         }
     }
 
@@ -79,7 +79,7 @@ public class MainActivityRobolectricTest {
                 .commit();
         context.getSharedPreferences("app_version_prefs", Context.MODE_PRIVATE)
                 .edit()
-                .putString("last_seen_whats_new", "3.2.1")
+                .putString("last_seen_whats_new", "3.2.2")
                 .putBoolean("support_dialog_shown", true)
                 .commit();
         context.getSharedPreferences("theme_prefs", Context.MODE_PRIVATE)

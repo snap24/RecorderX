@@ -1665,7 +1665,7 @@ public class MainActivity extends AppCompatActivity {
                 return versionName.trim();
             }
         } catch (Exception ignored) {}
-        return "3.2.1";
+        return "3.2.2";
     }
 
     private void checkAndShowWhatsNew() {

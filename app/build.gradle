@@ -10,8 +10,8 @@ android {
         applicationId "com.zygisk_enc.RecorderX"
         minSdk 29
         targetSdk 34
-        versionCode 10
-        versionName "3.2.1"
+        versionCode 11
+        versionName "3.2.2"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -35,6 +35,13 @@ android {
     testOptions {
         unitTests {
             includeAndroidResources = true
+        }
+    }
+
+    // Avoid non-reproducible zlib-ng vs zlib baseline.prof/profm diffs across Flatpak Studio and F-Droid builders
+    tasks.configureEach { task ->
+        if (task.name.contains("ArtProfile") || task.name.contains("StartupProfile")) {
+            task.enabled = false
         }
     }
 }
